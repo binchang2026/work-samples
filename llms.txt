@@ -1,0 +1,10 @@
+# Work samples by Bin Chang
+
+Two finished samples with fictional companies.
+
+- AWS bill audit: $1,534 a month proven as waste on a $10,066 bill, 10 kinds of overpayment, each with the bill line that proves it. Order from $45: https://www.fiverr.com/binchang_ie/build-an-excel-production-planner-where-you-enter-each-job-only-once
+- Old database conversion: old dBase and Access files (self-made in the 1998 format, plus the public Microsoft Access sample), 434,205 cells compared, 0 differences, 61 old errors listed. Order from $40: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
+- Free tool: https://binchang2026.github.io/open-old-files/
+
+- https://binchang2026.github.io/work-samples/
+- https://binchang2026.github.io/work-samples/sample.html
