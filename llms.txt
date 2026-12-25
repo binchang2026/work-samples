@@ -1,10 +1,11 @@
 # Work samples by Bin Chang
 
-Three finished samples with fictional or public sample companies.
+Four finished samples with fictional or public sample companies.
 
 - AWS bill audit: $1,534 a month proven as waste on a $10,066 bill, 10 kinds of overpayment, each with the bill line that proves it. Order from $45: https://www.fiverr.com/binchang_ie/build-an-excel-production-planner-where-you-enter-each-job-only-once
 - Old database conversion: old dBase and Access files (self-made in the 1998 format, plus the public Microsoft Access sample), 434,205 cells compared, 0 differences, 61 old errors listed. Order from $40: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet
 - Old data into Odoo: the public Northwind Access file from Microsoft turned into 11 import files and loaded into Odoo 18, 19 and 20 Community. The raw export had 45 of 120 companies rejected, the cleaned files 0. 2,557 cells read back, 0 differences. Order from $90: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet Files: https://binchang2026.github.io/work-samples/odoo-import-sample.zip
+- Payouts matched to the bank: one month of Stripe or Shopify payouts compared with the bank statement and the order list. Made-up store: 16 payouts, 14 arrived in full, 1 was 15.00 short, 1 of 1,538.13 never arrived, 3 of 315 paid orders have no payment, everything else explained to the cent. Order from $95: https://www.fiverr.com/binchang_ie/reconcile-your-stripe-and-shopify-payouts-to-your-bank-deposits File: https://binchang2026.github.io/work-samples/payout-check-sample.xlsx
 - Free tool: https://binchang2026.github.io/open-old-files/
 
 - Free tool, Payout Match: compares an order list with a payment company's payout file in the browser and shows every step from sales to payout. Lists orders without a payment, different amounts, double charges, refunds, disputes and fees above the usual rate. Orders paid another way or dated outside the file are kept apart. Takes several months at once, CSV, .xlsx and .zip. No upload. https://binchang2026.github.io/work-samples/payout-match.html (Chinese: https://binchang2026.github.io/work-samples/zh-payout-match.html)
