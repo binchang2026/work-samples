@@ -1,241 +1,245 @@
-﻿Name,Created at,Financial Status,Total
-#1001,2026-11-01,paid,113.49
-#1002,2026-11-01,paid,157.46
-#1003,2026-11-01,paid,303.97
-#1004,2026-11-01,paid,268.93
-#1005,2026-11-01,paid,233.5
-#1006,2026-11-01,paid,294.44
-#1007,2026-11-01,paid,291.94
-#1008,2026-11-01,paid,213.78
-#1009,2026-11-01,paid,199.93
-#1010,2026-11-02,paid,35.28
-#1011,2026-11-02,paid,93.28
-#1012,2026-11-02,paid,136.28
-#1013,2026-11-02,paid,153.35
-#1014,2026-11-02,paid,178.96
-#1015,2026-11-02,paid,206.02
-#1016,2026-11-02,paid,84.43
-#1017,2026-11-02,paid,264.57
-#1018,2026-11-02,paid,92.83
-#1019,2026-11-03,paid,55.93
-#1020,2026-11-03,paid,178.86
-#1021,2026-11-03,paid,225.26
-#1022,2026-11-03,paid,116.13
-#1023,2026-11-03,paid,74.04
-#1024,2026-11-03,paid,297.44
-#1025,2026-11-03,paid,200.07
-#1026,2026-11-03,paid,53.09
-#1027,2026-11-04,paid,242.05
-#1028,2026-11-04,paid,45.97
-#1029,2026-11-04,voided,312.34
-#1030,2026-11-04,paid,79.14
-#1031,2026-11-04,paid,229.24
-#1032,2026-11-04,paid,113.97
-#1033,2026-11-04,paid,100.13
-#1034,2026-11-04,paid,195.96
-#1035,2026-11-04,paid,219.03
-#1036,2026-11-05,paid,71.23
-#1037,2026-11-05,paid,86.79
-#1038,2026-11-05,paid,215.16
-#1039,2026-11-05,paid,215.42
-#1040,2026-11-05,paid,34.54
-#1041,2026-11-05,paid,278.95
-#1042,2026-11-05,paid,243.03
-#1043,2026-11-05,paid,67.68
-#1044,2026-11-06,voided,185.84
-#1045,2026-11-06,paid,237.49
-#1046,2026-11-06,paid,319.25
-#1047,2026-11-06,paid,137.94
-#1048,2026-11-06,paid,37.57
-#1049,2026-11-06,paid,51.56
-#1050,2026-11-06,paid,213.97
-#1051,2026-11-06,paid,160.94
-#1052,2026-11-06,paid,41.42
-#1053,2026-11-07,paid,78.89
-#1054,2026-11-07,paid,37.78
-#1055,2026-11-07,paid,94.81
-#1056,2026-11-07,paid,123.19
-#1057,2026-11-07,paid,153.47
-#1058,2026-11-07,paid,260.73
-#1059,2026-11-07,paid,80.53
-#1060,2026-11-07,paid,65.65
-#1061,2026-11-08,paid,163.19
-#1062,2026-11-08,paid,57.71
-#1063,2026-11-08,paid,318.9
-#1064,2026-11-08,paid,297.33
-#1065,2026-11-08,paid,257.32
-#1066,2026-11-08,paid,180.3
-#1067,2026-11-08,paid,111.13
-#1068,2026-11-08,paid,108.76
-#1069,2026-11-08,paid,196.75
-#1070,2026-11-09,paid,207.32
-#1071,2026-11-09,paid,178.08
-#1072,2026-11-09,paid,169.9
-#1073,2026-11-09,paid,30.59
-#1074,2026-11-09,paid,310.72
-#1075,2026-11-09,paid,164.04
-#1076,2026-11-09,paid,151.1
-#1077,2026-11-09,paid,44.59
-#1078,2026-11-09,paid,312.19
-#1079,2026-11-10,paid,20.67
-#1080,2026-11-10,paid,12.87
-#1081,2026-11-10,paid,246.11
-#1082,2026-11-10,paid,43.36
-#1083,2026-11-10,paid,288.15
-#1084,2026-11-10,paid,244.17
-#1085,2026-11-10,paid,16.61
-#1086,2026-11-10,paid,279.39
-#1087,2026-11-11,paid,185.35
-#1088,2026-11-11,paid,182.54
-#1089,2026-11-11,paid,85.23
-#1090,2026-11-11,paid,308.76
-#1091,2026-11-11,paid,251.73
-#1092,2026-11-11,paid,304.78
-#1093,2026-11-11,paid,300.84
-#1094,2026-11-11,paid,299.82
-#1095,2026-11-11,paid,52.43
-#1096,2026-11-12,paid,136.1
-#1097,2026-11-12,paid,187.02
-#1098,2026-11-12,paid,140.98
-#1099,2026-11-12,paid,40.47
-#1100,2026-11-12,paid,307.63
-#1101,2026-11-12,paid,173.75
-#1102,2026-11-12,paid,272.07
-#1103,2026-11-12,paid,16.96
-#1104,2026-11-13,paid,57.02
-#1105,2026-11-13,paid,75.81
-#1106,2026-11-13,paid,101.76
-#1107,2026-11-13,paid,312.72
-#1108,2026-11-13,paid,53.05
-#1109,2026-11-13,paid,259.58
-#1110,2026-11-13,paid,40.69
-#1111,2026-11-13,paid,148.73
-#1112,2026-11-13,paid,77.84
-#1113,2026-11-14,paid,216.75
-#1114,2026-11-14,paid,68.39
-#1115,2026-11-14,paid,251.26
-#1116,2026-11-14,paid,207.2
-#1117,2026-11-14,paid,115.06
-#1118,2026-11-14,paid,195.67
-#1119,2026-11-14,paid,272.72
-#1120,2026-11-14,paid,252.93
-#1121,2026-11-15,paid,275.94
-#1122,2026-11-15,paid,297.3
-#1123,2026-11-15,paid,260.41
-#1124,2026-11-15,paid,141.95
-#1125,2026-11-15,paid,32.11
-#1126,2026-11-15,paid,42.05
-#1127,2026-11-15,paid,218.29
-#1128,2026-11-15,paid,98.44
-#1129,2026-11-15,paid,79.79
-#1130,2026-11-16,paid,183.67
-#1131,2026-11-16,paid,219.45
-#1132,2026-11-16,paid,258.6
-#1133,2026-11-16,paid,46.6
-#1134,2026-11-16,paid,93.09
-#1135,2026-11-16,voided,258.46
-#1136,2026-11-16,paid,73.04
-#1137,2026-11-16,paid,41.25
-#1138,2026-11-16,paid,305.76
-#1139,2026-11-17,paid,179.61
-#1140,2026-11-17,paid,218.06
-#1141,2026-11-17,paid,189.03
-#1142,2026-11-17,paid,135.62
-#1143,2026-11-17,paid,64.41
-#1144,2026-11-17,paid,149.76
-#1145,2026-11-17,paid,181.6
-#1146,2026-11-17,paid,128.79
-#1147,2026-11-18,paid,223.66
-#1148,2026-11-18,paid,226.44
-#1149,2026-11-18,paid,200.95
-#1150,2026-11-18,paid,142.95
-#1151,2026-11-18,paid,303.1
-#1152,2026-11-18,paid,25.43
-#1153,2026-11-18,paid,33.08
-#1154,2026-11-18,paid,91.22
-#1155,2026-11-18,paid,316.12
-#1156,2026-11-19,paid,206.79
-#1157,2026-11-19,paid,213.55
-#1158,2026-11-19,paid,75.73
-#1159,2026-11-19,paid,49.73
-#1160,2026-11-19,paid,227.85
-#1161,2026-11-19,paid,218.58
-#1162,2026-11-19,paid,128.28
-#1163,2026-11-19,paid,104.06
-#1164,2026-11-20,paid,166.64
-#1165,2026-11-20,paid,266
-#1166,2026-11-20,paid,99.03
-#1167,2026-11-20,paid,216.45
-#1168,2026-11-20,paid,71.19
-#1169,2026-11-20,voided,296.95
-#1170,2026-11-20,paid,232.86
-#1171,2026-11-20,paid,12.1
-#1172,2026-11-20,paid,17.81
-#1173,2026-11-21,paid,81.92
-#1174,2026-11-21,paid,256.65
-#1175,2026-11-21,paid,189.42
-#1176,2026-11-21,paid,78.02
-#1177,2026-11-21,paid,253.06
-#1178,2026-11-21,paid,271.88
-#1179,2026-11-21,paid,154.6
-#1180,2026-11-21,paid,136.83
-#1181,2026-11-22,paid,104.31
-#1182,2026-11-22,paid,149.13
-#1183,2026-11-22,paid,160.39
-#1184,2026-11-22,paid,150.55
-#1185,2026-11-22,paid,276.15
-#1186,2026-11-22,paid,278.84
-#1187,2026-11-22,paid,78.88
-#1188,2026-11-22,paid,246.56
-#1189,2026-11-22,paid,297.91
-#1190,2026-11-23,paid,224.37
-#1191,2026-11-23,paid,305.96
-#1192,2026-11-23,paid,195.53
-#1193,2026-11-23,paid,152.52
-#1194,2026-11-23,paid,159.16
-#1195,2026-11-23,paid,315.27
-#1196,2026-11-23,paid,16.9
-#1197,2026-11-23,paid,200.63
-#1198,2026-11-23,paid,251.1
-#1199,2026-11-24,paid,186.13
-#1200,2026-11-24,paid,66.86
-#1201,2026-11-24,paid,297.65
-#1202,2026-11-24,paid,81.49
-#1203,2026-11-24,paid,194.94
-#1204,2026-11-24,paid,29.99
-#1205,2026-11-24,paid,267.23
-#1206,2026-11-24,paid,35.76
-#1207,2026-11-25,paid,303.6
-#1208,2026-11-25,paid,216.79
-#1209,2026-11-25,paid,253.38
-#1210,2026-11-25,paid,242.37
-#1211,2026-11-25,paid,259.57
-#1212,2026-11-25,paid,273.52
-#1213,2026-11-25,paid,170.76
-#1214,2026-11-25,paid,241.04
-#1215,2026-11-25,paid,288.67
-#1216,2026-11-26,paid,282.22
-#1217,2026-11-26,paid,186.38
-#1218,2026-11-26,paid,241.68
-#1219,2026-11-26,paid,147.15
-#1220,2026-11-26,paid,89.51
-#1221,2026-11-26,paid,233.15
-#1222,2026-11-26,paid,136.57
-#1223,2026-11-26,paid,98.79
-#1224,2026-11-27,paid,248.45
-#1225,2026-11-27,paid,263.25
-#1226,2026-11-27,paid,255.78
-#1227,2026-11-27,paid,306.95
-#1228,2026-11-27,paid,73.75
-#1229,2026-11-27,paid,201.79
-#1230,2026-11-27,paid,203.89
-#1231,2026-11-27,paid,69.61
-#1232,2026-11-27,paid,307.41
-#1233,2026-11-28,paid,288.63
-#1234,2026-11-28,paid,308.58
-#1235,2026-11-28,paid,167.14
-#1236,2026-11-28,paid,80.24
-#1237,2026-11-28,paid,181.87
-#1238,2026-11-28,paid,267.1
-#1239,2026-11-28,paid,301.35
-#1240,2026-11-28,paid,305.62
+﻿Name,Created at,Financial Status,Total,Payment Method
+#1001,2026-11-01,paid,113.49,Shopify Payments
+#1002,2026-11-01,paid,157.46,Shopify Payments
+#1003,2026-11-01,paid,303.97,Shopify Payments
+#1004,2026-11-01,paid,268.93,Shopify Payments
+#1005,2026-11-01,paid,233.5,Shopify Payments
+#1006,2026-11-01,paid,294.44,Shopify Payments
+#1007,2026-11-01,paid,291.94,Shopify Payments
+#1008,2026-11-01,paid,213.78,Shopify Payments
+#1009,2026-11-01,paid,199.93,Shopify Payments
+#1010,2026-11-02,paid,35.28,Shopify Payments
+#1011,2026-11-02,paid,93.28,Shopify Payments
+#1012,2026-11-02,paid,136.28,Shopify Payments
+#1013,2026-11-02,paid,153.35,Shopify Payments
+#1014,2026-11-02,paid,178.96,Shopify Payments
+#1015,2026-11-02,paid,206.02,Shopify Payments
+#1016,2026-11-02,paid,84.43,Shopify Payments
+#1017,2026-11-02,paid,264.57,Shopify Payments
+#1018,2026-11-02,paid,92.83,Shopify Payments
+#1019,2026-11-03,paid,55.93,Shopify Payments
+#1020,2026-11-03,paid,178.86,Shopify Payments
+#1021,2026-11-03,paid,225.26,Shopify Payments
+#1022,2026-11-03,paid,116.13,Shopify Payments
+#1023,2026-11-03,paid,74.04,Shopify Payments
+#1024,2026-11-03,paid,297.44,Shopify Payments
+#1025,2026-11-03,paid,200.07,Shopify Payments
+#1026,2026-11-03,paid,53.09,Shopify Payments
+#1027,2026-11-04,paid,242.05,Shopify Payments
+#1028,2026-11-04,paid,45.97,Shopify Payments
+#1029,2026-11-04,voided,312.34,Shopify Payments
+#1030,2026-11-04,paid,79.14,Shopify Payments
+#1031,2026-11-04,paid,229.24,Shopify Payments
+#1032,2026-11-04,paid,113.97,Shopify Payments
+#1033,2026-11-04,paid,100.13,Shopify Payments
+#1034,2026-11-04,paid,195.96,Shopify Payments
+#1035,2026-11-04,paid,219.03,Shopify Payments
+#1036,2026-11-05,paid,71.23,Shopify Payments
+#1037,2026-11-05,paid,86.79,Shopify Payments
+#1038,2026-11-05,paid,215.16,Shopify Payments
+#1039,2026-11-05,paid,215.42,Shopify Payments
+#1040,2026-11-05,paid,34.54,Shopify Payments
+#1041,2026-11-05,paid,278.95,Shopify Payments
+#1042,2026-11-05,paid,243.03,Shopify Payments
+#1043,2026-11-05,paid,67.68,Shopify Payments
+#1044,2026-11-06,voided,185.84,Shopify Payments
+#1045,2026-11-06,paid,237.49,Shopify Payments
+#1046,2026-11-06,paid,319.25,Shopify Payments
+#1047,2026-11-06,paid,137.94,Shopify Payments
+#1048,2026-11-06,paid,37.57,Shopify Payments
+#1049,2026-11-06,paid,51.56,Shopify Payments
+#1050,2026-11-06,paid,213.97,Shopify Payments
+#1051,2026-11-06,paid,160.94,Shopify Payments
+#1052,2026-11-06,paid,41.42,PayPal Express Checkout
+#1053,2026-11-07,paid,245.56,Shopify Payments
+#1054,2026-11-07,paid,78.89,Shopify Payments
+#1055,2026-11-07,paid,37.78,Shopify Payments
+#1056,2026-11-07,paid,94.81,Shopify Payments
+#1057,2026-11-07,paid,123.19,Shopify Payments
+#1058,2026-11-07,paid,153.47,Shopify Payments
+#1059,2026-11-07,paid,260.73,Shopify Payments
+#1060,2026-11-07,paid,80.53,Shopify Payments
+#1061,2026-11-08,paid,65.65,Shopify Payments
+#1062,2026-11-08,paid,183.69,Shopify Payments
+#1063,2026-11-08,paid,163.19,Shopify Payments
+#1064,2026-11-08,paid,57.71,Shopify Payments
+#1065,2026-11-08,paid,318.9,Shopify Payments
+#1066,2026-11-08,paid,281.35,Shopify Payments
+#1067,2026-11-08,paid,180.3,Shopify Payments
+#1068,2026-11-08,paid,228.97,Shopify Payments
+#1069,2026-11-08,paid,108.76,Shopify Payments
+#1070,2026-11-09,paid,143.7,Shopify Payments
+#1071,2026-11-09,paid,207.32,Shopify Payments
+#1072,2026-11-09,paid,178.08,Shopify Payments
+#1073,2026-11-09,paid,169.9,Shopify Payments
+#1074,2026-11-09,paid,30.59,Shopify Payments
+#1075,2026-11-09,paid,310.72,Shopify Payments
+#1076,2026-11-09,paid,164.04,Shopify Payments
+#1077,2026-11-09,paid,151.1,Shopify Payments
+#1078,2026-11-09,paid,44.59,Shopify Payments
+#1079,2026-11-10,paid,312.19,Shopify Payments
+#1080,2026-11-10,paid,20.67,Shopify Payments
+#1081,2026-11-10,paid,12.87,Shopify Payments
+#1082,2026-11-10,paid,246.11,Shopify Payments
+#1083,2026-11-10,paid,43.36,Shopify Payments
+#1084,2026-11-10,paid,288.15,Shopify Payments
+#1085,2026-11-10,paid,244.17,Shopify Payments
+#1086,2026-11-10,paid,16.61,Shopify Payments
+#1087,2026-11-11,paid,279.39,Shopify Payments
+#1088,2026-11-11,paid,185.35,Shopify Payments
+#1089,2026-11-11,paid,182.54,Shopify Payments
+#1090,2026-11-11,paid,79.83,Shopify Payments
+#1091,2026-11-11,paid,287.94,Shopify Payments
+#1092,2026-11-11,paid,85.23,Shopify Payments
+#1093,2026-11-11,paid,304.78,Shopify Payments
+#1094,2026-11-11,paid,300.84,Shopify Payments
+#1095,2026-11-11,paid,299.82,Shopify Payments
+#1096,2026-11-12,paid,52.43,PayPal Express Checkout
+#1097,2026-11-12,paid,247.08,Shopify Payments
+#1098,2026-11-12,paid,40.79,Shopify Payments
+#1099,2026-11-12,paid,187.02,Shopify Payments
+#1100,2026-11-12,paid,140.98,Shopify Payments
+#1101,2026-11-12,paid,40.47,Shopify Payments
+#1102,2026-11-12,paid,307.63,Shopify Payments
+#1103,2026-11-12,paid,173.75,Shopify Payments
+#1104,2026-11-13,paid,272.07,Shopify Payments
+#1105,2026-11-13,paid,16.96,Shopify Payments
+#1106,2026-11-13,paid,57.02,Shopify Payments
+#1107,2026-11-13,paid,71.11,Shopify Payments
+#1108,2026-11-13,paid,65.52,Shopify Payments
+#1109,2026-11-13,paid,198.98,Shopify Payments
+#1110,2026-11-13,paid,29.29,Shopify Payments
+#1111,2026-11-13,paid,34.42,Shopify Payments
+#1112,2026-11-13,paid,162.01,Shopify Payments
+#1113,2026-11-14,paid,149.92,Shopify Payments
+#1114,2026-11-14,paid,13.34,Shopify Payments
+#1115,2026-11-14,paid,285.64,Shopify Payments
+#1116,2026-11-14,paid,157.75,Shopify Payments
+#1117,2026-11-14,paid,141.8,Shopify Payments
+#1118,2026-11-14,paid,40.06,Shopify Payments
+#1119,2026-11-14,paid,115.06,Shopify Payments
+#1120,2026-11-14,paid,195.67,Shopify Payments
+#1121,2026-11-15,paid,272.72,Shopify Payments
+#1122,2026-11-15,paid,252.93,Shopify Payments
+#1123,2026-11-15,paid,275.94,Shopify Payments
+#1124,2026-11-15,paid,297.3,Shopify Payments
+#1125,2026-11-15,paid,260.41,Shopify Payments
+#1126,2026-11-15,paid,141.95,Shopify Payments
+#1127,2026-11-15,paid,32.11,Shopify Payments
+#1128,2026-11-15,paid,42.05,Shopify Payments
+#1129,2026-11-15,paid,218.29,Shopify Payments
+#1130,2026-11-16,paid,98.44,Shopify Payments
+#1131,2026-11-16,paid,79.79,Shopify Payments
+#1132,2026-11-16,paid,183.67,Shopify Payments
+#1133,2026-11-16,paid,219.45,Shopify Payments
+#1134,2026-11-16,paid,258.6,Shopify Payments
+#1135,2026-11-16,voided,46.6,Shopify Payments
+#1136,2026-11-16,paid,210.65,Shopify Payments
+#1137,2026-11-16,paid,93.09,Shopify Payments
+#1138,2026-11-16,paid,258.46,Shopify Payments
+#1139,2026-11-17,paid,12.53,Shopify Payments
+#1140,2026-11-17,paid,99.33,Shopify Payments
+#1141,2026-11-17,paid,179.61,Shopify Payments
+#1142,2026-11-17,paid,218.06,Shopify Payments
+#1143,2026-11-17,paid,189.03,Shopify Payments
+#1144,2026-11-17,paid,135.62,Shopify Payments
+#1145,2026-11-17,paid,64.41,Shopify Payments
+#1146,2026-11-17,paid,149.76,Shopify Payments
+#1147,2026-11-18,paid,181.6,PayPal Express Checkout
+#1148,2026-11-18,paid,139.6,Shopify Payments
+#1149,2026-11-18,paid,223.66,Shopify Payments
+#1150,2026-11-18,paid,226.44,Shopify Payments
+#1151,2026-11-18,paid,17.8,Shopify Payments
+#1152,2026-11-18,paid,200.95,Shopify Payments
+#1153,2026-11-18,paid,142.95,Shopify Payments
+#1154,2026-11-18,paid,303.1,Shopify Payments
+#1155,2026-11-18,paid,25.43,Shopify Payments
+#1156,2026-11-19,paid,149.74,PayPal Express Checkout
+#1157,2026-11-19,paid,244.64,Shopify Payments
+#1158,2026-11-19,paid,23.88,Shopify Payments
+#1159,2026-11-19,paid,56.3,Shopify Payments
+#1160,2026-11-19,paid,25.51,Shopify Payments
+#1161,2026-11-19,paid,47.65,Shopify Payments
+#1162,2026-11-19,paid,125.88,Shopify Payments
+#1163,2026-11-19,paid,128.04,Shopify Payments
+#1164,2026-11-20,paid,158.27,Shopify Payments
+#1165,2026-11-20,paid,128.28,Shopify Payments
+#1166,2026-11-20,paid,104.06,Shopify Payments
+#1167,2026-11-20,paid,166.64,Shopify Payments
+#1168,2026-11-20,paid,266,Shopify Payments
+#1169,2026-11-20,voided,99.03,Shopify Payments
+#1170,2026-11-20,paid,97.96,Shopify Payments
+#1171,2026-11-20,paid,216.45,Shopify Payments
+#1172,2026-11-20,paid,71.19,Shopify Payments
+#1173,2026-11-21,paid,296.95,Shopify Payments
+#1174,2026-11-21,paid,12.1,Shopify Payments
+#1175,2026-11-21,paid,17.81,Shopify Payments
+#1176,2026-11-21,paid,32.75,Shopify Payments
+#1177,2026-11-21,paid,189.42,Shopify Payments
+#1178,2026-11-21,paid,167.6,Shopify Payments
+#1179,2026-11-21,paid,119.83,Shopify Payments
+#1180,2026-11-21,paid,283.77,Shopify Payments
+#1181,2026-11-22,paid,154.6,Shopify Payments
+#1182,2026-11-22,paid,136.83,Shopify Payments
+#1183,2026-11-22,paid,223.19,Shopify Payments
+#1184,2026-11-22,paid,188.76,Shopify Payments
+#1185,2026-11-22,paid,149.13,Shopify Payments
+#1186,2026-11-22,paid,160.39,Shopify Payments
+#1187,2026-11-22,paid,150.55,Shopify Payments
+#1188,2026-11-22,paid,278.84,Shopify Payments
+#1189,2026-11-22,paid,78.88,Shopify Payments
+#1190,2026-11-23,paid,236.77,Shopify Payments
+#1191,2026-11-23,paid,101.7,Shopify Payments
+#1192,2026-11-23,paid,224.37,Shopify Payments
+#1193,2026-11-23,paid,305.96,PayPal Express Checkout
+#1194,2026-11-23,paid,47.46,Shopify Payments
+#1195,2026-11-23,paid,195.53,Shopify Payments
+#1196,2026-11-23,paid,159.16,Shopify Payments
+#1197,2026-11-23,paid,315.27,Shopify Payments
+#1198,2026-11-23,paid,36.61,Shopify Payments
+#1199,2026-11-24,paid,16.9,Shopify Payments
+#1200,2026-11-24,paid,200.63,Shopify Payments
+#1201,2026-11-24,paid,251.1,Shopify Payments
+#1202,2026-11-24,paid,186.13,Shopify Payments
+#1203,2026-11-24,paid,66.86,Shopify Payments
+#1204,2026-11-24,paid,297.65,Shopify Payments
+#1205,2026-11-24,paid,81.49,Shopify Payments
+#1206,2026-11-24,paid,194.94,Shopify Payments
+#1207,2026-11-25,paid,29.99,Shopify Payments
+#1208,2026-11-25,paid,267.23,Shopify Payments
+#1209,2026-11-25,paid,35.76,Shopify Payments
+#1210,2026-11-25,paid,303.6,Shopify Payments
+#1211,2026-11-25,paid,216.79,Shopify Payments
+#1212,2026-11-25,paid,89.42,Shopify Payments
+#1213,2026-11-25,paid,259.79,Shopify Payments
+#1214,2026-11-25,paid,138.23,Shopify Payments
+#1215,2026-11-25,paid,229.32,Shopify Payments
+#1216,2026-11-26,paid,185.07,Shopify Payments
+#1217,2026-11-26,paid,143.54,Shopify Payments
+#1218,2026-11-26,paid,273.07,PayPal Express Checkout
+#1219,2026-11-26,paid,132.85,Shopify Payments
+#1220,2026-11-26,paid,186.38,Shopify Payments
+#1221,2026-11-26,paid,241.68,Shopify Payments
+#1222,2026-11-26,paid,147.15,Shopify Payments
+#1223,2026-11-26,paid,89.51,PayPal Express Checkout
+#1224,2026-11-27,paid,251.88,Shopify Payments
+#1225,2026-11-27,paid,233.15,Shopify Payments
+#1226,2026-11-27,paid,136.57,Shopify Payments
+#1227,2026-11-27,paid,98.79,Shopify Payments
+#1228,2026-11-27,paid,248.45,PayPal Express Checkout
+#1229,2026-11-27,paid,46.62,Shopify Payments
+#1230,2026-11-27,paid,263.25,Shopify Payments
+#1231,2026-11-27,paid,255.78,Shopify Payments
+#1232,2026-11-27,paid,306.95,Shopify Payments
+#1233,2026-11-28,paid,73.75,Shopify Payments
+#1234,2026-11-28,paid,201.79,Shopify Payments
+#1235,2026-11-28,paid,203.89,Shopify Payments
+#1236,2026-11-28,paid,69.61,Shopify Payments
+#1237,2026-11-28,paid,307.41,Shopify Payments
+#1238,2026-11-28,paid,288.63,PayPal Express Checkout
+#1239,2026-11-28,paid,94.34,Shopify Payments
+#1240,2026-11-28,paid,308.58,Shopify Payments
+#1241,2026-11-30,paid,167.14,Shopify Payments
+#1242,2026-11-30,paid,291.64,Shopify Payments
+#1243,2026-11-30,paid,81.41,Shopify Payments
+#1244,2026-11-30,paid,139.88,Shopify Payments

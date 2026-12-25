@@ -7,7 +7,7 @@ Three finished samples with fictional or public sample companies.
 - Old data into Odoo: the public Northwind Access file from Microsoft turned into 11 import files and loaded into Odoo 18, 19 and 20 Community. The raw export had 45 of 120 companies rejected, the cleaned files 0. 2,557 cells read back, 0 differences. Order from $90: https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet Files: https://binchang2026.github.io/work-samples/odoo-import-sample.zip
 - Free tool: https://binchang2026.github.io/open-old-files/
 
-- Free tool, Payout Match: compares an order list with a payment company's payout file in the browser. Lists orders without a payment, different amounts, double charges, refunds and fees above the usual rate. No upload. https://binchang2026.github.io/work-samples/payout-match.html (Chinese: https://binchang2026.github.io/work-samples/zh-payout-match.html)
+- Free tool, Payout Match: compares an order list with a payment company's payout file in the browser and shows every step from sales to payout. Lists orders without a payment, different amounts, double charges, refunds, disputes and fees above the usual rate. Orders paid another way or dated outside the file are kept apart. Takes several months at once, CSV, .xlsx and .zip. No upload. https://binchang2026.github.io/work-samples/payout-match.html (Chinese: https://binchang2026.github.io/work-samples/zh-payout-match.html)
 
 - https://binchang2026.github.io/work-samples/
 - https://binchang2026.github.io/work-samples/sample.html
