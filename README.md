@@ -1,11 +1,12 @@
 # Work samples
 
-Look at finished work before you order. The companies are made up, every check is real.
+Look at finished work before you order. The companies are made up or public samples, every check is real.
 
 **[Open the samples](https://binchang2026.github.io/work-samples/)**
 
 - **AWS bill audit:** $1,534 a month proven as waste on a $10,066 bill, each item with the line that proves it.
 - **Old database conversion:** old dBase and Access files, 434,205 cells compared with the originals, 0 differences.
+- **Old data into Odoo:** an old Access file loaded into Odoo 18, 19 and 20. 45 rejected rows down to 0, 2,557 cells read back, 0 differences. [Download the import files](https://binchang2026.github.io/work-samples/odoo-import-sample.zip)
 
 Free tool: [Open Old Files](https://binchang2026.github.io/open-old-files/)
 
