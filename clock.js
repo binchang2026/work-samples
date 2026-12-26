@@ -25,8 +25,8 @@ function time(s){s=String(s??'').trim();if(!s||/^[-–—xX無]+$/.test(s))retur
 function cell(s){const o=[];const re=/(\d{1,2})(?:[:：]?([0-5]\d))?\s*(?:-|–|—|~|～|至|到)\s*(\d{1,2})(?:[:：]?([0-5]\d))?/g;let m;while(m=re.exec(s)){let a=+m[1]*60+ +(m[2]||0),b=+m[3]*60+ +(m[4]||0);if(+m[1]>30||+m[3]>36)return[];if(b<=a)b+=DAY;o.push([a,b])}
   for(let i=1;i<o.length;i++)while(o[i][0]<o[i-1][1]){o[i][0]+=DAY;o[i][1]+=DAY}return o}
 const OFF=/^(休|例|例假|休假|休息日?|國|國定(假日)?|特休?|年假|事假?|病假?|公假?|喪假?|婚假?|補休|off|x|－|-|—|\/|空班?|)$/i;
-const NM=/姓名|^員工(名稱)?$|^人員$|^同仁$|^name$|employee ?name/i,ID=/工號|(員工|人員)(編號|代號)|^編號$|employee ?(id|no)|^id$/i,ST=/門市|店別|店名|分店|部門|單位|^store$|department/i,DT=/日期|^date$|^日$/i,
-  PLAN=/應|表定|排定|預定|班別|規定/,IN=/上班|簽到|^進|clock ?in|check ?in|^in ?\d*$|開始/i,OUT=/下班|簽退|^退|^出|clock ?out|check ?out|^out ?\d*$|結束/i,TP=/類別|類型|進出|上下班|狀態|^type$/i,TM=/(打卡|刷卡|簽到)?(日期)?時間|^time$|timestamp/i,BR=/休息.*(分|時|長)|break/i;
+const NM=/姓名|^員工(名稱)?$|^人員$|^同仁$|^name$|^employee$|^staff$|(employee|staff) ?name/i,ID=/工號|員編|考勤號碼|(員工|人員)(編號|代號|代碼)|^編號$|(employee|staff) ?(id|no|code|number)|^(ac.?)?no\.?$|^id$/i,ST=/門市|店別|店名|分店|部門|單位|^store$|department|branch/i,DT=/日期|^date$|^日$|^(出勤|歸屬|刷卡|打卡|工作|上班)日$/i,
+  PLAN=/應|表定|排定|預定|班別|規定/,IN=/上班|簽到|^進|(clock|check|punch)(ed)? ?in|^(time )?in ?\d*$|開始/i,OUT=/下班|簽退|^退|^出|(clock|check|punch)(ed)? ?out|^(time )?out ?\d*$|結束/i,TP=/類別|類型|進出|上下班|狀態|^type$/i,TM=/(打卡|刷卡|簽到)?(日期)?時間|時分$|^time$|timestamp|date ?.? ?time/i,BR=/休息.*(分|時|長)|break/i;
 const lab=(r,p)=>{for(let i=0;i<r.length;i++){const m=r[i].match(p);if(m)return m[1]||r.slice(i+1).find(c=>c)||''}return null},LN=/^(?:員工)?姓\s*名\s*[:：]?\s*(.*)$/,LI=/^(?:工號|員工編號|員工代號)\s*[:：]?\s*(.*)$/,LS=/^(?:門市|店別|分店|部門|單位)\s*[:：]?\s*(.*)$/;
 const TIMES=/^(?:\s*(?:[01]?\d|2[0-3])[:：][0-5]\d(?::[0-5]\d)?[\s,;、/]*)+$/;
 function read(tables,opt={}){const P={},need=new Set(),note=[];let kind='',lo=1e9,hi=-1e9,bad=0,rows=0;
