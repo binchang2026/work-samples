@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>打卡和班表健檢：哪個人、哪一天，超過勞基法</title><meta name="description" content="打卡檔或班表放進來，看哪一天超過 12 小時、連上七天、換班休息不夠、加班費至少多少。檔案不離開電腦。"><meta name="theme-color" content="#ffcb14"><link rel="icon" href="icon.svg" type="image/svg+xml"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"><style>:root{--b:#ffcb14;--k:#15120b;--r:#b00020;--f:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%;overflow:hidden}body{font:500 16px/1.4 var(--f);background:var(--b);color:var(--k)}button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+#w{height:100dvh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0 clamp(16px,3vw,52px);padding:0 clamp(14px,3.2vw,60px)}
+.top{grid-column:span 2;display:flex;gap:24px;align-items:center;height:clamp(40px,8vh,68px);font-weight:700;font-size:15px}.top b{font-weight:900;font-size:18px;margin-right:auto}.top a{text-decoration:none;padding:10px 0;white-space:nowrap}
+.a{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2.4vh,26px);min-width:0;min-height:0}h1{font-size:clamp(28px,min(4.7vw,10vh),92px);line-height:1.08;font-weight:900;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--r)}h1 span{display:inline-block}.lead{font-weight:700;font-size:clamp(14px,min(1.35vw,2.6vh),20px)}
+#lead.er{background:var(--r);color:#fff;padding:8px 12px;border-radius:10px}#g{overflow:auto;min-height:0;padding:5px;margin:-5px -5px 0;display:grid;gap:clamp(2px,.45vh,5px);font-weight:800;font-size:clamp(12px,min(1.05vw,2.1vh),16px)}#g>div{display:grid;grid-template-columns:4.2em repeat(var(--d,30),minmax(0,1fr));gap:clamp(1px,.2vw,4px);align-items:stretch;height:clamp(20px,5.2vh,50px)}#g span{align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#g i,#g button{display:block;border-radius:3px;background:#fff3b8;min-width:0;padding:0}#g .bk i{background:#ffe27a}#g button.r{background:var(--r)}#g button.y{background:#8a6a00}#g button.on{outline:3px solid var(--k);outline-offset:2px;z-index:1;position:relative}#g .hot span{color:var(--r);text-decoration:underline;text-underline-offset:3px}
+.c{background:#fff;align-self:center;padding:clamp(14px,3.4vh,36px) clamp(16px,2.2vw,36px) clamp(26px,5vh,50px);display:grid;gap:clamp(6px,1.7vh,18px);min-width:0;max-height:100%;overflow:hidden;--z:14px;-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*2) var(--z) repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - var(--z)) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(var(--z)*2) var(--z) repeat-x}
+.c small{font-size:clamp(13px,min(1.1vw,2.2vh),16px);font-weight:700}.c h2{font-size:clamp(20px,min(2.3vw,4.4vh),38px);font-weight:900;line-height:1.1}.c .n{font-size:clamp(34px,min(5vw,10.5vh),88px);font-weight:900;line-height:1;color:var(--r);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.c dl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-block:2px dashed #cfc6a6;padding:clamp(4px,1.2vh,12px) 0;font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(14px,min(1.25vw,2.5vh),19px)}.c dd{text-align:right}.c p{font-weight:700;font-size:clamp(14px,min(1.2vw,2.4vh),18px);line-height:1.35}.nv{display:flex;gap:8px;align-items:center;font-weight:800}.nv button{background:var(--k);color:#fff;border-radius:10px;min-width:52px;height:44px;font-weight:900;font-size:18px}.nv span{margin-left:auto}
+.f{grid-column:span 2;display:flex;gap:10px 12px;align-items:center;flex-wrap:wrap;padding:clamp(6px,1.6vh,18px) 0;font-weight:700;font-size:14px}.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--k);color:#fff}.b.o{background:none;color:var(--k);box-shadow:inset 0 0 0 2.5px var(--k)}.f .m{margin-left:auto;line-height:1.3;text-align:right}
+#q{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 16px);background:var(--k);color:#fff;border-radius:18px;padding:20px 24px;z-index:9;display:grid;gap:10px}#q h2{font-size:22px;padding-right:40px}#q form{display:grid;gap:10px}#q label{display:grid;gap:4px;font-size:14px;font-weight:700}#q textarea,#q input{background:#fff;color:var(--k);border:0;border-radius:10px;padding:9px 12px;font-size:16px;width:100%;resize:none}#q .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:26px;font-weight:900}#q .b{background:var(--b);color:var(--k)}#q small{font-size:13px}
+@media(max-width:820px) and (orientation:portrait){#w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px}.top,.f{grid-column:auto}.top{gap:14px}h1{font-size:clamp(28px,min(8.6vw,5.6vh),60px)}.a{gap:10px}#g>div{height:clamp(17px,2.9vh,34px);grid-template-columns:3.6em repeat(var(--d,30),minmax(0,1fr));gap:1px}#g i,#g button{border-radius:2px}#g{font-size:12.5px}.c{align-self:stretch;align-content:space-evenly;padding:12px 16px 24px;gap:6px}.c .n{font-size:clamp(34px,min(12vw,6.4vh),84px)}.c h2{font-size:clamp(20px,2.9vh,34px)}.c dl,.c p{font-size:clamp(14px,1.9vh,20px)}.f{padding:0 0 10px;gap:8px}.f .b{flex:1 1 auto;padding:0 7px;font-size:14.5px}#g{max-height:26dvh}.f .m{display:none}}
+@media(max-height:720px) and (orientation:portrait){#w{gap:6px}.top{height:42px}h1{font-size:24px}.lead{font-size:13px;line-height:1.3}.a{gap:6px}#g{gap:2px;font-size:12px}#g>div{height:15px}.c{padding:8px 14px 18px;gap:2px;--z:9px}.c h2{font-size:18px}.c .n{font-size:30px}.c dl{font-size:13px;padding:2px 0}.c p{font-size:13px;line-height:1.3}.nv button{height:38px}.nv{font-size:13px}.f{padding:0 0 6px}.f .b{min-height:42px}}
+@media(max-height:500px) and (orientation:landscape){.top{height:36px;font-size:13px}.top a{padding:4px 0}h1{font-size:clamp(22px,min(3.7vw,9vh),36px)}.lead{font-size:13px}.a{gap:7px}.c{padding:10px 14px 20px;gap:4px;--z:9px}.c .n{font-size:clamp(28px,9vh,40px)}.c h2{font-size:18px}.c dl{font-size:13px;padding:3px 0}.c p{font-size:13px;line-height:1.25}.nv button{height:36px}.nv{font-size:13px}.b{min-height:38px;font-size:14px;padding:0 14px}.f{padding:5px 0;font-size:12.5px}#q{padding:12px 18px;gap:6px}#q form{gap:6px}}#g>div{height:clamp(13px,calc((100dvh - 21rem)/var(--n,16)),40px)}#g i.o{background:rgba(21,18,11,.09)}#g button.g,#g button.p{background:#fff3b8;box-shadow:inset 0 0 0 2px var(--k)}.c .n{font-size:clamp(30px,min(4vw,9vh),70px)}.c .n.g,.c .n.p{color:var(--k)}.c .n.y{color:#7a5d00}#st{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--k);color:#fff;border-radius:18px;padding:18px 24px;z-index:9;display:grid;gap:10px}#st h2{font-size:22px;padding-right:40px}#st form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:end}#st label{display:grid;gap:4px;font-size:14px;font-weight:700}#st .w2{grid-column:span 2}#cd{display:contents}#st input,#st select{background:#fff;color:var(--k);border:0;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;width:100%;min-width:0;height:42px}#st .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:26px;font-weight:900}#st .b{background:var(--b);color:var(--k);min-height:42px}
+@media(max-width:820px) and (orientation:portrait){#g{max-height:29dvh}#g>div{height:clamp(13px,1.6dvh,26px)}.c .n{font-size:clamp(28px,min(9vw,4.6vh),66px)}.c{padding:10px 16px 22px;gap:4px}.c dl{padding:4px 0}}@media(max-height:720px) and (orientation:portrait){#g>div{height:12px}#g{font-size:12px;gap:1px;max-height:27dvh}#g span{line-height:12px}.c .n{font-size:27px}}@media(max-height:500px) and (orientation:landscape){#g>div{height:14px}#g span{line-height:14px}#g{gap:1px}.c .n{font-size:clamp(22px,7vh,30px)}.c{gap:1px;padding:8px 14px 16px}#st{padding:10px 18px;gap:5px}#st form{grid-template-columns:1fr 1fr 1fr;gap:5px 12px}#st .w2{grid-column:span 1}#st h2{font-size:18px}#st input,#st select,#st .b{height:36px;min-height:36px;padding:4px 10px}}</style></head>
+<body><div id="w"><header class="top"><b>打卡和班表健檢</b><a href="./">做好的樣本</a><a href="zh-store-match.html">門市對帳</a></header>
+<main class="a"><h1><span>哪個人、哪一天，</span><em><span>超過勞基法？</span></em></h1><p class="lead" id="lead" role="status">打卡檔、或下個月的班表放進來，紅格子就是超過的。現在是編的範例。</p><div id="g" role="group" aria-label="每個人每一天"></div></main>
+<section class="c" aria-live="polite"><small id="sub"></small><h2 id="h"></h2><div class="n" id="n"></div><dl id="l"></dl><p id="p"></p><div class="nv"><button id="pv" aria-label="上一件">‹</button><button id="nx" aria-label="下一件">›</button><span id="k"></span></div></section>
+<footer class="f"><button class="b" id="try">放我們的檔</button><button class="b o" id="set">換算法</button><button class="b o" id="ask">幫我們看</button><a class="b o" id="xl" href="punch-check-sample.xlsx" download>整份 Excel</a><input type="file" id="fi" multiple hidden accept=".csv,.txt,.tsv,.xls,.xlsx,.zip"><span class="m">照勞動基準法第 24、30、32、34、35、36、39 條，用對公司最寬的算法。不是法律意見。用 AI 工具做，另一支程式重算過。Bin Chang</span></footer></div>
+<section id="st" hidden><button class="x" aria-label="關閉">×</button><h2>用哪一種算法</h2><form><div id="cd"></div><label id="mw" hidden>班表是哪個月<input type="month" id="mon"></label><label class="w2">工時制度<select id="mode"><option value="std">一般：每七天休兩天</option><option value="4w">四週變形：餐飲、零售，勞資會議同意過</option></select></label><label id="cw" hidden>這四週從哪天開始<input type="date" id="cyc"></label><label>沒打卡的休息，一班扣幾分<input type="number" id="brk" value="60" min="0" max="240"></label><label>一個月加班上限<select id="cap"><option value="46">46 小時</option><option value="54">54 小時（同意過）</option></select></label><label>每小時工資<input type="number" id="wage" value="196" min="1" max="5000"></label><button class="b">重算</button></form></section>
+<section id="q" hidden><button class="x" aria-label="關閉">×</button><h2>先試讀，再談價錢</h2><form><label>幾家店、幾個人？打卡用哪一套？<textarea name="need" rows="2" maxlength="600" required></textarea></label><label>怎麼回你（LINE ID 或 Email）<input name="con" maxlength="120" required autocomplete="email"></label><button class="b">送出</button><small>只送出這兩格和這一頁的網址。檔案先不用給，姓名可以先換成代號。</small></form><p id="er" hidden>沒有送出去。請寄到 bin@flowchaintech.com。</p><p id="ok" hidden>收到了，謝謝。我會照你留的方式回你。</p></section>
+<script type="text/plain" id="demo">門市,員工編號,姓名,日期,上班1,下班1,上班2,下班2
+三民店,A101,謝品翰,2026/10/01,10:28,14:37,16:58,21:05
+三民店,A101,謝品翰,2026/10/02,10:27,14:31,16:53,21:01
+三民店,A101,謝品翰,2026/10/03,10:28,14:33,16:58,21:05
+三民店,A101,謝品翰,2026/10/04,10:30,14:35,16:57,21:00
+三民店,A101,謝品翰,2026/10/07,10:28,14:34,16:54,21:02
+三民店,A101,謝品翰,2026/10/08,10:26,14:36,16:59,21:06
+三民店,A101,謝品翰,2026/10/09,10:30,14:36,17:00,21:00
+三民店,A101,謝品翰,2026/10/10,10:30,14:37,16:57,21:00
+三民店,A101,謝品翰,2026/10/11,10:29,14:36,17:00,21:05
+三民店,A101,謝品翰,2026/10/14,10:27,14:33,16:56,21:00
+三民店,A101,謝品翰,2026/10/15,10:29,14:35,16:58,21:02
+三民店,A101,謝品翰,2026/10/16,10:27,14:31,16:59,21:05
+三民店,A101,謝品翰,2026/10/17,10:25,14:34,16:55,21:01
+三民店,A101,謝品翰,2026/10/18,10:26,14:36,16:54,21:04
+三民店,A101,謝品翰,2026/10/21,10:27,14:35,16:53,21:06
+三民店,A101,謝品翰,2026/10/22,10:24,14:34,16:54,21:06
+三民店,A101,謝品翰,2026/10/23,10:23,14:37,17:00,21:06
+三民店,A101,謝品翰,2026/10/24,10:25,14:34,16:57,21:03
+三民店,A101,謝品翰,2026/10/25,10:29,14:33,16:59,21:07
+三民店,A101,謝品翰,2026/10/28,10:23,14:31,16:56,21:01
+三民店,A101,謝品翰,2026/10/29,10:28,14:32,16:56,21:02
+三民店,A101,謝品翰,2026/10/30,10:23,14:37,16:55,21:06
+三民店,A101,謝品翰,2026/10/31,10:27,14:37,16:54,21:06
+前鎮店,A102,許玲雅,2026/10/01,09:24,18:31,,
+前鎮店,A102,許玲雅,2026/10/03,09:29,18:35,,
+前鎮店,A102,許玲雅,2026/10/04,09:23,18:36,,
+前鎮店,A102,許玲雅,2026/10/06,09:27,18:36,,
+前鎮店,A102,許玲雅,2026/10/07,12:53,22:06,,
+前鎮店,A102,許玲雅,2026/10/08,12:53,22:01,,
+前鎮店,A102,許玲雅,2026/10/10,12:59,22:07,,
+前鎮店,A102,許玲雅,2026/10/11,12:58,22:03,,
+前鎮店,A102,許玲雅,2026/10/13,12:53,22:02,,
+前鎮店,A102,許玲雅,2026/10/14,09:27,18:31,,
+前鎮店,A102,許玲雅,2026/10/15,09:26,18:31,,
+前鎮店,A102,許玲雅,2026/10/17,09:30,18:36,,
+前鎮店,A102,許玲雅,2026/10/18,09:29,18:35,,
+前鎮店,A102,許玲雅,2026/10/20,09:25,18:35,,
+前鎮店,A102,許玲雅,2026/10/21,12:53,22:07,,
+前鎮店,A102,許玲雅,2026/10/22,12:59,22:05,,
+前鎮店,A102,許玲雅,2026/10/24,12:57,22:05,,
+前鎮店,A102,許玲雅,2026/10/25,12:57,22:03,,
+前鎮店,A102,許玲雅,2026/10/27,12:59,22:01,,
+前鎮店,A102,許玲雅,2026/10/28,09:29,18:32,,
+前鎮店,A102,許玲雅,2026/10/29,09:23,18:35,,
+前鎮店,A102,許玲雅,2026/10/31,09:28,18:37,,
+小港店,A103,羅妤明,2026/10/02,09:23,18:35,,
+小港店,A103,羅妤明,2026/10/03,12:55,22:02,,
+小港店,A103,羅妤明,2026/10/04,12:59,22:07,,
+小港店,A103,羅妤明,2026/10/06,12:54,22:02,,
+小港店,A103,羅妤明,2026/10/07,12:59,22:03,,
+小港店,A103,羅妤明,2026/10/09,12:53,22:03,,
+小港店,A103,羅妤明,2026/10/10,09:24,18:34,,
+小港店,A103,羅妤明,2026/10/11,09:29,18:36,,
+小港店,A103,羅妤明,2026/10/13,09:23,18:35,,
+小港店,A103,羅妤明,2026/10/14,09:25,18:31,,
+小港店,A103,羅妤明,2026/10/16,09:29,18:33,,
+小港店,A103,羅妤明,2026/10/17,12:59,22:05,,
+小港店,A103,羅妤明,2026/10/18,12:53,22:05,,
+小港店,A103,羅妤明,2026/10/20,12:53,22:02,,
+小港店,A103,羅妤明,2026/10/21,12:59,22:02,,
+小港店,A103,羅妤明,2026/10/23,12:53,22:04,,
+小港店,A103,羅妤明,2026/10/24,09:28,18:36,,
+小港店,A103,羅妤明,2026/10/25,09:29,18:37,,
+小港店,A103,羅妤明,2026/10/27,09:29,18:34,,
+小港店,A103,羅妤明,2026/10/28,09:25,18:30,,
+小港店,A103,羅妤明,2026/10/30,09:29,18:37,,
+小港店,A103,羅妤明,2026/10/31,12:59,22:07,,
+三民店,A104,洪珊芬,2026/10/01,09:23,18:32,,
+三民店,A104,洪珊芬,2026/10/02,09:30,18:31,,
+三民店,A104,洪珊芬,2026/10/03,09:30,18:33,,
+三民店,A104,洪珊芬,2026/10/04,09:29,18:37,,
+三民店,A104,洪珊芬,2026/10/05,09:27,18:34,,
+三民店,A104,洪珊芬,2026/10/08,13:00,22:06,,
+三民店,A104,洪珊芬,2026/10/09,12:56,22:06,,
+三民店,A104,洪珊芬,2026/10/10,12:54,22:04,,
+三民店,A104,洪珊芬,2026/10/11,12:59,22:05,,
+三民店,A104,洪珊芬,2026/10/12,12:55,22:06,,
+三民店,A104,洪珊芬,2026/10/15,09:28,18:35,,
+三民店,A104,洪珊芬,2026/10/16,09:28,18:36,,
+三民店,A104,洪珊芬,2026/10/17,09:26,18:31,,
+三民店,A104,洪珊芬,2026/10/18,09:25,18:35,,
+三民店,A104,洪珊芬,2026/10/19,09:24,18:35,,
+三民店,A104,洪珊芬,2026/10/22,12:55,22:03,,
+三民店,A104,洪珊芬,2026/10/23,12:56,22:06,,
+三民店,A104,洪珊芬,2026/10/24,12:57,22:07,,
+三民店,A104,洪珊芬,2026/10/25,13:00,03:36,,
+三民店,A104,洪珊芬,2026/10/26,12:56,22:07,,
+三民店,A104,洪珊芬,2026/10/29,09:27,18:35,,
+三民店,A104,洪珊芬,2026/10/30,09:23,18:32,,
+三民店,A104,洪珊芬,2026/10/31,09:24,18:36,,
+前鎮店,A105,黃詩雅,2026/10/01,09:30,18:31,,
+前鎮店,A105,黃詩雅,2026/10/03,09:30,18:37,,
+前鎮店,A105,黃詩雅,2026/10/04,13:00,22:01,,
+前鎮店,A105,黃詩雅,2026/10/05,13:00,22:03,,
+前鎮店,A105,黃詩雅,2026/10/07,12:59,22:01,,
+前鎮店,A105,黃詩雅,2026/10/08,12:59,22:00,,
+前鎮店,A105,黃詩雅,2026/10/10,12:58,22:00,,
+前鎮店,A105,黃詩雅,2026/10/11,09:24,18:34,,
+前鎮店,A105,黃詩雅,2026/10/12,09:29,18:30,,
+前鎮店,A105,黃詩雅,2026/10/14,09:27,18:31,,
+前鎮店,A105,黃詩雅,2026/10/15,09:23,18:35,,
+前鎮店,A105,黃詩雅,2026/10/17,09:25,18:31,,
+前鎮店,A105,黃詩雅,2026/10/18,12:55,22:02,,
+前鎮店,A105,黃詩雅,2026/10/19,12:54,22:05,,
+前鎮店,A105,黃詩雅,2026/10/21,12:53,22:00,,
+前鎮店,A105,黃詩雅,2026/10/22,12:56,22:00,,
+前鎮店,A105,黃詩雅,2026/10/24,13:00,22:11,,
+前鎮店,A105,黃詩雅,2026/10/25,07:53,17:00,,
+前鎮店,A105,黃詩雅,2026/10/26,09:27,18:37,,
+前鎮店,A105,黃詩雅,2026/10/28,09:28,18:36,,
+前鎮店,A105,黃詩雅,2026/10/29,09:28,18:30,,
+前鎮店,A105,黃詩雅,2026/10/31,09:29,18:33,,
+小港店,A106,劉怡詩,2026/10/03,10:28,14:36,16:57,21:02
+小港店,A106,劉怡詩,2026/10/04,10:28,14:33,16:55,21:07
+小港店,A106,劉怡詩,2026/10/05,10:25,14:36,16:54,21:00
+小港店,A106,劉怡詩,2026/10/06,10:28,14:31,16:58,21:05
+小港店,A106,劉怡詩,2026/10/07,10:30,14:36,16:58,21:07
+小港店,A106,劉怡詩,2026/10/10,10:30,14:30,16:56,21:06
+小港店,A106,劉怡詩,2026/10/11,10:27,14:33,16:53,21:03
+小港店,A106,劉怡詩,2026/10/12,10:25,14:30,16:55,21:07
+小港店,A106,劉怡詩,2026/10/13,10:25,14:30,17:00,21:01
+小港店,A106,劉怡詩,2026/10/14,10:26,14:32,16:55,21:03
+小港店,A106,劉怡詩,2026/10/17,10:23,14:36,16:54,21:06
+小港店,A106,劉怡詩,2026/10/18,10:28,14:37,16:59,21:00
+小港店,A106,劉怡詩,2026/10/19,10:28,14:35,17:00,21:00
+小港店,A106,劉怡詩,2026/10/20,10:29,14:33,16:57,21:07
+小港店,A106,劉怡詩,2026/10/21,10:26,14:33,16:55,21:03
+小港店,A106,劉怡詩,2026/10/24,10:30,14:34,16:59,21:02
+小港店,A106,劉怡詩,2026/10/25,10:28,14:31,16:59,21:03
+小港店,A106,劉怡詩,2026/10/26,10:29,14:34,16:55,21:04
+小港店,A106,劉怡詩,2026/10/27,10:24,14:30,16:57,21:06
+小港店,A106,劉怡詩,2026/10/28,10:28,14:35,16:56,21:04
+小港店,A106,劉怡詩,2026/10/31,10:23,14:36,16:53,21:06
+三民店,A107,吳冠雅,2026/10/02,12:57,22:05,,
+三民店,A107,吳冠雅,2026/10/03,12:57,22:05,,
+三民店,A107,吳冠雅,2026/10/04,12:56,22:06,,
+三民店,A107,吳冠雅,2026/10/05,13:00,22:05,,
+三民店,A107,吳冠雅,2026/10/06,12:54,22:05,,
+三民店,A107,吳冠雅,2026/10/07,12:56,22:04,,
+三民店,A107,吳冠雅,2026/10/08,12:57,22:05,,
+三民店,A107,吳冠雅,2026/10/09,12:57,22:05,,
+三民店,A107,吳冠雅,2026/10/10,09:29,18:37,,
+三民店,A107,吳冠雅,2026/10/11,09:28,18:33,,
+三民店,A107,吳冠雅,2026/10/12,09:24,18:35,,
+三民店,A107,吳冠雅,2026/10/13,09:26,18:31,,
+三民店,A107,吳冠雅,2026/10/14,09:26,18:35,,
+三民店,A107,吳冠雅,2026/10/17,12:58,22:03,,
+三民店,A107,吳冠雅,2026/10/18,13:00,22:03,,
+三民店,A107,吳冠雅,2026/10/19,12:54,22:04,,
+三民店,A107,吳冠雅,2026/10/20,12:59,22:05,,
+三民店,A107,吳冠雅,2026/10/21,12:57,22:05,,
+三民店,A107,吳冠雅,2026/10/24,09:26,18:37,,
+三民店,A107,吳冠雅,2026/10/25,09:27,18:31,,
+三民店,A107,吳冠雅,2026/10/26,09:30,18:32,,
+三民店,A107,吳冠雅,2026/10/27,09:24,18:30,,
+三民店,A107,吳冠雅,2026/10/28,09:28,18:31,,
+三民店,A107,吳冠雅,2026/10/31,12:57,22:00,,
+前鎮店,A108,邱欣翰,2026/10/01,09:24,18:35,,
+前鎮店,A108,邱欣翰,2026/10/02,09:24,18:34,,
+前鎮店,A108,邱欣翰,2026/10/03,09:27,18:35,,
+前鎮店,A108,邱欣翰,2026/10/04,09:24,23:14,,
+前鎮店,A108,邱欣翰,2026/10/05,09:25,18:37,,
+前鎮店,A108,邱欣翰,2026/10/08,12:55,22:02,,
+前鎮店,A108,邱欣翰,2026/10/09,13:00,22:04,,
+前鎮店,A108,邱欣翰,2026/10/10,12:58,22:01,,
+前鎮店,A108,邱欣翰,2026/10/11,13:00,22:06,,
+前鎮店,A108,邱欣翰,2026/10/12,12:55,22:03,,
+前鎮店,A108,邱欣翰,2026/10/15,09:26,18:30,,
+前鎮店,A108,邱欣翰,2026/10/16,09:28,18:34,,
+前鎮店,A108,邱欣翰,2026/10/17,09:25,18:37,,
+前鎮店,A108,邱欣翰,2026/10/18,09:24,18:35,,
+前鎮店,A108,邱欣翰,2026/10/19,09:24,18:32,,
+前鎮店,A108,邱欣翰,2026/10/22,13:00,22:02,,
+前鎮店,A108,邱欣翰,2026/10/23,13:00,22:05,,
+前鎮店,A108,邱欣翰,2026/10/24,12:55,22:03,,
+前鎮店,A108,邱欣翰,2026/10/25,12:55,22:00,,
+前鎮店,A108,邱欣翰,2026/10/26,12:57,22:01,,
+前鎮店,A108,邱欣翰,2026/10/29,09:27,18:34,,
+前鎮店,A108,邱欣翰,2026/10/30,09:30,18:37,,
+前鎮店,A108,邱欣翰,2026/10/31,09:23,18:31,,
+小港店,A109,江佩欣,2026/10/01,10:29,14:33,16:56,23:35
+小港店,A109,江佩欣,2026/10/02,10:29,14:35,16:53,23:49
+小港店,A109,江佩欣,2026/10/04,10:27,14:35,16:58,23:37
+小港店,A109,江佩欣,2026/10/05,10:26,14:36,16:54,23:48
+小港店,A109,江佩欣,2026/10/07,10:30,14:30,16:56,23:49
+小港店,A109,江佩欣,2026/10/08,10:29,14:31,17:00,23:47
+小港店,A109,江佩欣,2026/10/09,10:29,14:32,16:58,23:47
+小港店,A109,江佩欣,2026/10/11,10:29,14:34,16:58,23:50
+小港店,A109,江佩欣,2026/10/12,10:28,14:36,16:58,23:49
+小港店,A109,江佩欣,2026/10/14,10:26,14:36,16:58,23:38
+小港店,A109,江佩欣,2026/10/15,10:27,14:33,16:55,23:40
+小港店,A109,江佩欣,2026/10/16,10:28,14:30,17:00,23:48
+小港店,A109,江佩欣,2026/10/18,10:30,14:36,16:56,23:46
+小港店,A109,江佩欣,2026/10/19,10:26,14:31,16:59,23:41
+小港店,A109,江佩欣,2026/10/21,10:23,14:35,16:56,23:49
+小港店,A109,江佩欣,2026/10/22,10:26,14:35,16:57,23:45
+小港店,A109,江佩欣,2026/10/23,10:25,14:35,16:59,23:39
+小港店,A109,江佩欣,2026/10/25,10:28,14:37,16:56,23:43
+小港店,A109,江佩欣,2026/10/26,10:25,14:30,16:53,23:38
+小港店,A109,江佩欣,2026/10/28,10:24,14:33,16:55,23:52
+小港店,A109,江佩欣,2026/10/29,10:25,14:30,17:00,23:30
+小港店,A109,江佩欣,2026/10/30,10:29,14:31,16:57,23:37
+三民店,A110,林志怡,2026/10/01,09:28,18:31,,
+三民店,A110,林志怡,2026/10/02,09:29,18:33,,
+三民店,A110,林志怡,2026/10/05,12:57,22:00,,
+三民店,A110,林志怡,2026/10/06,12:59,22:07,,
+三民店,A110,林志怡,2026/10/07,12:57,22:03,,
+三民店,A110,林志怡,2026/10/08,13:00,22:01,,
+三民店,A110,林志怡,2026/10/09,12:56,22:00,,
+三民店,A110,林志怡,2026/10/12,09:29,18:33,,
+三民店,A110,林志怡,2026/10/13,09:28,18:36,,
+三民店,A110,林志怡,2026/10/14,09:30,18:35,,
+三民店,A110,林志怡,2026/10/15,09:23,18:30,,
+三民店,A110,林志怡,2026/10/16,09:26,18:33,,
+三民店,A110,林志怡,2026/10/19,12:56,22:02,,
+三民店,A110,林志怡,2026/10/20,12:56,22:01,,
+三民店,A110,林志怡,2026/10/21,12:56,22:00,,
+三民店,A110,林志怡,2026/10/22,12:57,22:02,,
+三民店,A110,林志怡,2026/10/23,12:54,22:00,,
+三民店,A110,林志怡,2026/10/26,09:30,18:34,,
+三民店,A110,林志怡,2026/10/27,09:25,18:35,,
+三民店,A110,林志怡,2026/10/28,09:23,18:35,,
+三民店,A110,林志怡,2026/10/29,09:25,18:34,,
+三民店,A110,林志怡,2026/10/30,09:23,18:35,,
+前鎮店,A111,許家君,2026/10/03,10:23,14:37,16:58,21:01
+前鎮店,A111,許家君,2026/10/04,10:27,14:31,16:58,21:01
+前鎮店,A111,許家君,2026/10/05,10:29,14:35,17:00,21:07
+前鎮店,A111,許家君,2026/10/06,10:29,14:35,16:53,21:03
+前鎮店,A111,許家君,2026/10/07,10:30,14:35,16:53,21:05
+前鎮店,A111,許家君,2026/10/10,10:24,14:35,16:53,21:04
+前鎮店,A111,許家君,2026/10/11,10:25,14:35,16:56,21:00
+前鎮店,A111,許家君,2026/10/12,10:25,14:32,16:53,21:04
+前鎮店,A111,許家君,2026/10/13,10:29,14:35,16:55,21:07
+前鎮店,A111,許家君,2026/10/14,10:23,14:34,16:56,21:06
+前鎮店,A111,許家君,2026/10/17,10:27,14:31,16:53,21:05
+前鎮店,A111,許家君,2026/10/18,10:28,14:31,16:59,21:02
+前鎮店,A111,許家君,2026/10/19,10:24,14:35,16:59,21:02
+前鎮店,A111,許家君,2026/10/20,10:25,14:34,16:53,21:00
+前鎮店,A111,許家君,2026/10/21,10:23,14:32,16:53,21:07
+前鎮店,A111,許家君,2026/10/24,10:25,14:37,16:57,21:05
+前鎮店,A111,許家君,2026/10/25,10:30,14:33,16:55,21:06
+前鎮店,A111,許家君,2026/10/26,10:28,14:37,16:59,21:01
+前鎮店,A111,許家君,2026/10/27,10:25,14:36,16:59,21:05
+前鎮店,A111,許家君,2026/10/28,10:25,14:32,16:55,
+前鎮店,A111,許家君,2026/10/31,10:26,14:31,16:56,21:04
+小港店,A112,周詩豪,2026/10/01,10:29,14:32,17:00,21:05
+小港店,A112,周詩豪,2026/10/02,10:23,14:36,16:53,21:04
+小港店,A112,周詩豪,2026/10/05,10:28,14:37,16:56,21:04
+小港店,A112,周詩豪,2026/10/06,10:27,14:30,16:56,21:05
+小港店,A112,周詩豪,2026/10/07,10:26,14:34,17:00,21:01
+小港店,A112,周詩豪,2026/10/08,10:25,14:37,16:58,21:07
+小港店,A112,周詩豪,2026/10/09,10:24,14:33,16:57,21:03
+小港店,A112,周詩豪,2026/10/12,10:26,14:34,16:55,21:06
+小港店,A112,周詩豪,2026/10/13,10:26,14:34,16:53,21:02
+小港店,A112,周詩豪,2026/10/14,10:26,14:33,16:56,21:03
+小港店,A112,周詩豪,2026/10/15,10:25,14:33,16:56,21:05
+小港店,A112,周詩豪,2026/10/16,10:30,14:32,16:54,21:05
+小港店,A112,周詩豪,2026/10/19,10:28,14:35,16:58,21:06
+小港店,A112,周詩豪,2026/10/20,10:30,14:33,16:55,21:03
+小港店,A112,周詩豪,2026/10/21,10:29,14:31,16:54,21:02
+小港店,A112,周詩豪,2026/10/22,10:23,14:37,16:56,21:01
+小港店,A112,周詩豪,2026/10/23,10:23,14:32,16:57,21:02
+小港店,A112,周詩豪,2026/10/26,10:24,14:36,16:55,21:01
+小港店,A112,周詩豪,2026/10/27,10:28,14:37,17:00,21:04
+小港店,A112,周詩豪,2026/10/28,10:26,14:36,16:58,21:04
+小港店,A112,周詩豪,2026/10/29,10:27,14:35,16:59,21:00
+小港店,A112,周詩豪,2026/10/30,10:26,14:30,16:59,21:05
+三民店,A113,劉欣珊,2026/10/01,09:26,18:37,,
+三民店,A113,劉欣珊,2026/10/04,12:56,22:04,,
+三民店,A113,劉欣珊,2026/10/05,12:58,22:06,,
+三民店,A113,劉欣珊,2026/10/06,12:57,22:06,,
+三民店,A113,劉欣珊,2026/10/07,12:57,22:05,,
+三民店,A113,劉欣珊,2026/10/08,12:55,22:03,,
+三民店,A113,劉欣珊,2026/10/11,09:25,18:32,,
+三民店,A113,劉欣珊,2026/10/12,09:27,18:31,,
+三民店,A113,劉欣珊,2026/10/13,09:23,18:35,,
+三民店,A113,劉欣珊,2026/10/14,09:30,18:30,,
+三民店,A113,劉欣珊,2026/10/15,09:25,18:35,,
+三民店,A113,劉欣珊,2026/10/18,12:58,22:02,,
+三民店,A113,劉欣珊,2026/10/19,12:53,22:07,,
+三民店,A113,劉欣珊,2026/10/20,12:57,22:01,,
+三民店,A113,劉欣珊,2026/10/21,13:00,22:06,,
+三民店,A113,劉欣珊,2026/10/22,12:53,22:01,,
+三民店,A113,劉欣珊,2026/10/25,09:27,18:37,,
+三民店,A113,劉欣珊,2026/10/26,09:25,18:33,,
+三民店,A113,劉欣珊,2026/10/27,09:27,18:33,,
+三民店,A113,劉欣珊,2026/10/28,09:28,18:34,,
+三民店,A113,劉欣珊,2026/10/29,09:23,18:35,,
+前鎮店,A114,莊宗翰,2026/10/02,09:26,18:36,,
+前鎮店,A114,莊宗翰,2026/10/03,09:24,18:37,,
+前鎮店,A114,莊宗翰,2026/10/04,09:24,18:32,,
+前鎮店,A114,莊宗翰,2026/10/05,12:57,22:06,,
+前鎮店,A114,莊宗翰,2026/10/06,12:54,22:04,,
+前鎮店,A114,莊宗翰,2026/10/07,09:26,18:36,,
+前鎮店,A114,莊宗翰,2026/10/08,09:26,18:36,,
+前鎮店,A114,莊宗翰,2026/10/09,12:53,22:05,,
+前鎮店,A114,莊宗翰,2026/10/10,12:57,22:00,,
+前鎮店,A114,莊宗翰,2026/10/11,12:57,22:04,,
+前鎮店,A114,莊宗翰,2026/10/12,09:28,18:36,,
+前鎮店,A114,莊宗翰,2026/10/13,09:27,18:37,,
+前鎮店,A114,莊宗翰,2026/10/14,09:26,18:36,,
+前鎮店,A114,莊宗翰,2026/10/16,09:29,18:35,,
+前鎮店,A114,莊宗翰,2026/10/17,09:26,18:34,,
+前鎮店,A114,莊宗翰,2026/10/18,09:24,18:34,,
+前鎮店,A114,莊宗翰,2026/10/19,12:54,22:03,,
+前鎮店,A114,莊宗翰,2026/10/20,12:59,22:04,,
+前鎮店,A114,莊宗翰,2026/10/23,12:57,22:00,,
+前鎮店,A114,莊宗翰,2026/10/24,12:58,22:07,,
+前鎮店,A114,莊宗翰,2026/10/25,12:58,22:03,,
+前鎮店,A114,莊宗翰,2026/10/26,09:27,18:35,,
+前鎮店,A114,莊宗翰,2026/10/27,09:28,18:33,,
+前鎮店,A114,莊宗翰,2026/10/30,09:26,18:31,,
+前鎮店,A114,莊宗翰,2026/10/31,09:24,18:35,,
+小港店,A115,高宏美,2026/10/02,09:26,18:31,,
+小港店,A115,高宏美,2026/10/03,13:00,22:01,,
+小港店,A115,高宏美,2026/10/04,12:53,22:00,,
+小港店,A115,高宏美,2026/10/06,12:54,22:03,,
+小港店,A115,高宏美,2026/10/07,12:59,22:06,,
+小港店,A115,高宏美,2026/10/09,12:58,22:06,,
+小港店,A115,高宏美,2026/10/10,09:24,18:36,,
+小港店,A115,高宏美,2026/10/11,09:23,18:35,,
+小港店,A115,高宏美,2026/10/13,09:30,18:35,,
+小港店,A115,高宏美,2026/10/14,09:26,18:30,,
+小港店,A115,高宏美,2026/10/16,09:29,18:37,,
+小港店,A115,高宏美,2026/10/17,12:59,22:07,,
+小港店,A115,高宏美,2026/10/18,12:58,22:06,,
+小港店,A115,高宏美,2026/10/20,13:00,22:01,,
+小港店,A115,高宏美,2026/10/21,12:56,22:07,,
+小港店,A115,高宏美,2026/10/23,12:58,22:02,,
+小港店,A115,高宏美,2026/10/24,09:26,18:36,,
+小港店,A115,高宏美,2026/10/25,09:25,18:31,,
+小港店,A115,高宏美,2026/10/27,09:29,18:32,,
+小港店,A115,高宏美,2026/10/28,09:24,18:32,,
+小港店,A115,高宏美,2026/10/30,09:26,18:34,,
+小港店,A115,高宏美,2026/10/31,12:55,22:01,,
+三民店,A116,羅淑芬,2026/10/02,10:26,14:35,16:55,21:05
+三民店,A116,羅淑芬,2026/10/03,10:24,14:36,16:55,21:04
+三民店,A116,羅淑芬,2026/10/04,10:25,14:33,16:54,21:01
+三民店,A116,羅淑芬,2026/10/06,10:23,14:36,16:54,21:02
+三民店,A116,羅淑芬,2026/10/07,10:30,14:36,16:58,21:04
+三民店,A116,羅淑芬,2026/10/09,10:28,14:33,17:00,21:05
+三民店,A116,羅淑芬,2026/10/10,10:28,14:37,16:53,21:00
+三民店,A116,羅淑芬,2026/10/11,10:29,14:34,16:55,
+三民店,A116,羅淑芬,2026/10/13,10:28,14:32,16:54,21:06
+三民店,A116,羅淑芬,2026/10/14,10:23,14:32,17:00,21:06
+三民店,A116,羅淑芬,2026/10/16,10:26,14:35,16:53,21:04
+三民店,A116,羅淑芬,2026/10/17,10:28,14:33,16:58,21:05
+三民店,A116,羅淑芬,2026/10/18,10:25,14:35,16:59,21:00
+三民店,A116,羅淑芬,2026/10/20,10:24,14:30,17:00,21:01
+三民店,A116,羅淑芬,2026/10/21,10:28,14:37,16:54,21:04
+三民店,A116,羅淑芬,2026/10/23,10:26,14:33,16:55,21:01
+三民店,A116,羅淑芬,2026/10/24,10:27,14:34,16:54,21:07
+三民店,A116,羅淑芬,2026/10/25,10:29,14:31,16:54,21:00
+三民店,A116,羅淑芬,2026/10/27,10:23,14:31,16:56,21:06
+三民店,A116,羅淑芬,2026/10/28,10:30,14:35,16:59,21:04
+三民店,A116,羅淑芬,2026/10/30,10:29,14:33,16:54,21:01
+三民店,A116,羅淑芬,2026/10/31,10:26,14:34,16:54,21:07</script><script src="read.js?v=fa750e87"></script><script src="clock.js?v=bebaf9ea"></script><script>const $=s=>document.querySelector(s),C=CK,G=$('#g'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nf=n=>Math.round(n).toLocaleString('en-US');
+let T=null,mine=false,J=null,i=0,codes={},F0=null;
+const opt=()=>{const o={mode:$('#mode').value,brk:+$('#brk').value||0,cap:+$('#cap').value,wage:+$('#wage').value||196,hol:C.HOL,month:$('#mon').value,codes};const c=$('#cyc').value;if(o.mode==='4w'&&c)o.cyc=C.date(c);return o};
+/* 每一件寫成人看得懂的話 */
+function card(x){const at=t=>C.md(Math.floor(t/1440))+' '+C.hm(t),b=`${x.p}${x.s?'・'+x.s:''}・${C.md(x.d)}・${x.law}`,E={row:x.p,rs:x.s,rid:x.id,day:x.d,ds:x.ds||[x.d],c:x.c,sub:b};
+  if(x.k==='off')return x.win?{...E,h:`${x.win/7} 週裡休不夠`,n:`上了 ${x.n} 天`,L:[['這一輪',`${C.md(x.a)} 到 ${C.md(x.b)}`],['至少要休',x.win===14?'2 天例假':'8 天']],next:x.win===14?'每兩週排兩天例假，換給別人上。':'四週裡例假加休息日要有 8 天，少的補排。'}:{...E,h:'連續上班，沒有例假',n:`${x.n} 天`,L:[['從',C.md(x.a)],['到',C.md(x.b)]],next:'連上 6 天，第 7 天一定要休，員工同意也不行。已經上的，要算加倍的工資。'};
+  if(x.k==='d12')return{...E,h:'一天做超過 12 小時',n:C.hrs(x.m),L:[['上班',at(x.a)],['下班',at(x.b)+(x.cut?`（扣休息 ${x.cut} 分）`:'')]],next:'加班算進去，一天最多 12 小時。關店那一段找人接。'};
+  if(x.k==='gap')return{...E,h:'換班中間休息不夠',n:`只隔 ${C.hrs(x.m)}`,L:[['前一班下班',at(x.a)],['這一班上班',at(x.b)]],next:`換班次要隔 11 小時，這天最早 ${C.hm(x.a+660)} 才能上班。`};
+  if(x.k==='m46')return{...E,sub:`${x.p}${x.s?'・'+x.s:''}・${x.mon%100} 月・${x.law}`,h:`一個月加班超過 ${x.cap} 小時`,n:C.hrs(x.m),L:[['上限',`${x.cap} 小時`],['超過',C.hrs(x.m-x.cap*60)]],next:x.cap<54?'工會或勞資會議同意過，一個月可以到 54 小時，三個月合計 138。沒有同意就要分給別人。':'已經是最寬的上限了，要分給別人做。'};
+  if(x.k==='rest')return{...E,h:'做太久沒有休息',n:C.hrs(x.m),L:[['從',at(x.a)],['到',at(x.b)]],next:`${x.cnt>1?`這個月有 ${x.cnt} 天這樣，這天最久。`:''}做 4 小時至少休 30 分鐘。輪班的可以挪時間，但要真的休到。`};
+  if(x.k==='hol')return{...E,h:'國定假日有上班',n:`${nf(x.amt)} 元`,L:[['上班的假日',x.ds.map(C.md).join('、')],['要多給',`${x.cnt} 天工資`]],next:'多給一天工資，或先跟他講好換哪一天放，寫下來。'};
+  if(x.k==='miss')return{...E,h:'少一次打卡',n:x.v,L:[['有打的那次',at(x.t)],['這天工時','沒辦法算']],next:'請他補寫時間、簽名。出勤要記到幾點幾分，保存 5 年。'};
+  if(x.k==='same')return{...E,sub:`${x.p}${x.s?'・'+x.s:''}・整個月・${x.law}`,h:'打卡都剛好整點',n:`${Math.round(x.k2/x.n*100)}%`,L:[['一共',`${x.n} 次`],['剛好整點或半點',`${x.k2} 次`]],next:'看起來像照班表抄的。出勤要記到真正的幾點幾分。'};
+  return{...E,sub:`${x.p}${x.s?'・'+x.s:''}・整個月・${x.law}`,h:'加班費至少要給',n:`${nf(x.amt)} 元`,L:[['加班',C.hrs(x.ot)],['休息日上班',`${x.rd} 天`]],next:`拿薪資單比，給得比這少就是少給。用每小時 ${$('#wage').value} 元算，他的時薪更高就要更多。`}}
+function calc(){const o=opt(),D=C.read(T,o);if(mine&&D.hi>0&&C.ymd(D.lo)[0]>=2027&&$('#wage').value==='196'){$('#wage').value=205;o.wage=205}const R=C.run(D,o),E=R.I.map(card);if(!E.length)E.push({row:'',day:-2,c:'g',sub:D.P.length?`${D.P.length} 人・${C.md(D.lo)} 到 ${C.md(D.hi)}`:'',h:D.P.length?'沒有超過的':'沒有讀到人',n:D.P.length?'0 件':'—',L:[['檢查過',`${D.rows} 列`],['算法','用最寬的算']],next:D.P.length?'這個月不用改。':'請放有姓名、日期、上下班時間的檔。'});J={R,D,E};
+  const red=R.I.filter(x=>x.c==='r').length;$('#lead').classList.remove('er');
+  if(mine)say(`${D.P.length} 人、${C.md(D.lo)} 到 ${C.md(D.hi)}（${D.kind}）：${red} 件超過，加班費至少 ${nf(R.pay)} 元。檔案留在這台電腦裡。${D.bad?`有 ${D.bad} 列讀不出時間，沒有算。`:''}`);
+  const ask=D.need.length||D.note.includes('no-month');$('#mw').hidden=!D.note.includes('no-month')&&!$('#mon').value;if(ask){$('#cd').innerHTML=D.need.slice(0,8).map(c=>`<label>「${esc(c)}」幾點到幾點<input data-c="${esc(c)}" placeholder="10:00-19:00" value="${codes[c]?.t||''}"></label>`).join('');$('#st h2').textContent=D.note.includes('no-month')?'這張班表是哪個月？':'班表上的代號是幾點？';$('#st').hidden=false}
+  grid();go(0);return{D,R}}
+const say=(t,er)=>{const p=$('#lead');p.textContent=t;p.classList.toggle('er',!!er)};
+function grid(){const{R,D,E}=J;G.textContent='';if(!R.S.length)return;const n=D.hi-D.lo+1;G.style.setProperty('--d',n);G.style.setProperty('--n',R.S.length);const w=new Map(R.S.map(s=>[s.p+'|'+s.id+'|'+s.s,0]));for(const e of E)if(e.c==='r')w.set(e.row+'|'+e.rid+'|'+e.rs,(w.get(e.row+'|'+e.rid+'|'+e.rs)||0)+1);
+  const S=[...R.S].map((s,k)=>({s,k,r:w.get(s.p+'|'+s.id+'|'+s.s)||0})).sort((a,b)=>b.r-a.r||a.k-b.k);
+  for(const{s}of S){const d=document.createElement('div');d.innerHTML=`<span title="${esc(s.p)}">${esc(s.p)}</span>`;const on=new Set(s.X.map(x=>x.d)),mineE=E.map((e,i)=>[e,i]).filter(([e])=>e.row===s.p&&e.rid===s.id&&e.rs===s.s);
+    for(let k=0;k<n;k++){const day=D.lo+k,q=mineE.filter(([e])=>e.ds&&e.ds.includes(day)).sort((a,b)=>'rypg'.indexOf(a[0].c)-'rypg'.indexOf(b[0].c))[0],b=document.createElement(q?'button':'i');if(q){b.className=q[0].c;b.dataset.n=q[1];b.dataset.all=mineE.filter(([e])=>e.ds&&e.ds.includes(day)).map(x=>x[1]).join(' ');b.setAttribute('aria-label',q[0].sub+' '+q[0].h);b.onclick=()=>go(q[1])}else if(!on.has(day))b.className='o';d.append(b)}G.append(d)}}
+function go(n){const E=J.E;i=(n+E.length)%E.length;const e=E[i];$('#sub').textContent=e.sub;$('#h').textContent=e.h;$('#n').textContent=e.n;$('#n').className='n '+e.c;$('#l').innerHTML=e.L.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');$('#p').textContent=e.next;$('#k').textContent=`第 ${i+1} 件，共 ${E.length} 件`;let o=null;document.querySelectorAll('#g button').forEach(b=>{const y=b.dataset.all.split(' ').includes(String(i));b.classList.toggle('on',y);if(y)o=b});if(o){const a=o.getBoundingClientRect(),g=G.getBoundingClientRect();if(a.top<g.top||a.bottom>g.bottom)G.scrollTop+=a.top-g.top-g.height/2}}
+$('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#q').hidden=true;$('#st').hidden=true}if($('#q').hidden&&$('#st').hidden){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)}});
+/* 自己的檔：全部在這台電腦裡算 */
+async function rd(f){const ab=await f.arrayBuffer(),u=new Uint8Array(ab);if(u[0]===0x50&&u[1]===0x4b){const L=await X.zip(ab);if(L.length){const o=[];for(const z of L)o.push(...await rd(z));return o}const o=[];for(let k=0,n=1;k<n;k++){const A=await X.xlsx(ab,k);n=Math.min(X.sheets||1,80);if(A.length>1){if(n>1)A.name=X.sheet;o.push(A)}}return o}if(u[0]===0xd0&&u[1]===0xcf)throw f.name+' 是舊的 .xls，請先用 Excel 另存成 .xlsx。';const t=X.text(u);if(/<table/i.test(t.slice(0,20000))){const m=/charset=["']?big5/i.test(t.slice(0,3000))?new TextDecoder('big5').decode(u):t,A=[...new DOMParser().parseFromString(m,'text/html').querySelectorAll('table')].filter(t=>!t.querySelector('table')).map(t=>[...t.rows].map(r=>[...r.cells].flatMap(c=>[c.textContent.trim(),...Array(Math.max(0,c.colSpan-1)).fill('')])));return[A.sort((a,b)=>b.length-a.length)[0]||[]]}return[X.csv(t).map(r=>r.map(c=>String(c).replace(/^\ufeff/,'')))]}
+async function take(fs){if(!fs.length)return;say('檢查中…');try{const L=[];for(const f of fs)L.push(...await rd(f));const o=C.read(L,{month:'2026-01'});if(!o.P.length&&!o.need.length)throw'讀不出人和時間。要有姓名、日期、上班、下班，或是一人一列的班表。';T=L;mine=true;codes={};const x=$('#xl');x.textContent='存成清單';x.removeAttribute('download');x.href='#';calc()}catch(e){say(typeof e==='string'?e:'這個檔讀不懂。請放 CSV 或 .xlsx。',1)}}
+const fi=$('#fi');$('#try').onclick=()=>fi.click();fi.onchange=()=>{take([...fi.files]);fi.value=''};addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();take([...e.dataTransfer.files])});
+$('#xl').onclick=e=>{if(!mine)return;e.preventDefault();const q=v=>{v=String(v);if(/^[=+@]/.test(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[['門市','姓名','日期','法條','問題','多少','對照 1','對照 2','怎麼改'],...J.R.I.map((x,k)=>{const e=J.E[k];return[x.s,x.p,C.iso(x.d),x.law,e.h,e.n,e.L[0].join(' '),e.L[1].join(' '),e.next]})].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='打卡健檢.csv';a.click()};
+$('#set').onclick=()=>{$('#st h2').textContent='用哪一種算法';$('#cd').innerHTML='';$('#st').hidden=false};const md4=()=>{$('#cw').hidden=$('#mode').value!=='4w'};$('#mode').onchange=md4;
+$('#st form').onsubmit=e=>{e.preventDefault();document.querySelectorAll('#cd input').forEach(x=>{const q=C.cell(x.value);if(q.length){q.t=x.value;codes[x.dataset.c]=q}});$('#st').hidden=true;calc()};$('#st .x').onclick=()=>{$('#st').hidden=true};
+$('#ask').onclick=()=>{$('#q').hidden=false;if(mine&&!$('#q textarea').value){const I=J.R.I;$('#q textarea').value=`打卡健檢：${J.D.P.length} 人，自己試過，${I.filter(x=>x.c==='r').length} 件超過。`}$('#q textarea').focus()};$('#q .x').onclick=()=>{$('#q').hidden=true;$('#ask').focus()};
+$('#q form').onsubmit=async e=>{e.preventDefault();const f=e.target,p=new URLSearchParams();p.set('entry.1282845691','punch-zh');p.set('entry.247358043',f.need.value.trim());p.set('entry.3847731',f.con.value.trim());p.set('entry.930361812',location.pathname);const g=f.querySelector('.b');g.disabled=true;try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSefnhy8OAuxWYs9EIIqsj6Qk1U4A0egaFuQIaAKckP57VCfiQ/formResponse',{method:'POST',mode:'no-cors',body:p});f.hidden=true;$('#er').hidden=true;$('#ok').hidden=false;f.reset()}catch(x){$('#er').hidden=false}g.disabled=false};
+T=[X.csv($('#demo').textContent.trim())];md4();calc();
+</script></body></html>
