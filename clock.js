@@ -116,7 +116,7 @@ function remap(T,f,k,M){const C=NEED[k][0].filter(c=>M[c]>=0),o=[...f.top.map(r=
 /* ---------- 錢 ---------- */
 const payDay=m=>Math.min(m,120)*4/3+Math.max(0,m-120)*5/3,payRest=m=>Math.min(m,120)*4/3+Math.max(0,Math.min(m,480)-120)*5/3+Math.max(0,m-480)*8/3,payOff=m=>480+Math.max(0,m-480)*2;
 /* ---------- 檢查 ---------- */
-const LAW={d12:'第 32 條',q138:'第 32 條',m46:'第 32 條',off:'第 36 條',gap:'第 34 條',rest:'第 35 條',pay:'第 24 條',hol:'第 39 條',miss:'第 30 條',same:'第 30 條'};
+const LAW={rdw:'第 24 條',d12:'第 32 條',q138:'第 32 條',m46:'第 32 條',off:'第 36 條',gap:'第 34 條',rest:'第 35 條',pay:'第 24 條',hol:'第 39 條',miss:'第 30 條',same:'第 30 條'};
 function run(D,o={}){o={mode:'std',brk:60,grace:15,cap:46,wage:196,hol:[],...o};const hol=new Set(o.hol),I=[],S=[],roster=D.kind==='班表';
   for(const w of D.P){const X=shifts(w),add=(k,c,d,x)=>I.push({p:w.n,id:w.id,s:w.s,k,c,law:LAW[k],d,...x});
     for(const x of X){const ok=x.seg.filter(g=>!isNaN(g.s)&&!isNaN(g.e));x.miss=x.seg.length-ok.length;x.a=ok.length?Math.min(...ok.map(g=>g.s)):NaN;x.b=ok.length?Math.max(...ok.map(g=>g.e)):NaN;const sum=ok.reduce((t,g)=>t+g.e-g.s,0),eb=ok.find(g=>g.br!=null)?.br;x.cut=eb!=null?Math.min(eb,sum):ok.length===1&&sum>240?Math.min(o.brk,sum-240):0;x.see=eb!=null||ok.length>1;x.w=sum-x.cut;
@@ -129,16 +129,16 @@ function run(D,o={}){o={mode:'std',brk:60,grace:15,cap:46,wage:196,hol:[],...o};
     /* 換班：上班時間差 1 小時以上才算換班次 */
     for(let i=1;i<X.length;i++){const a=X[i-1],b=X[i];if(isNaN(a.b)||isNaN(b.a)||a.seg.some(g=>isNaN(g.e)))continue;const g=b.a-a.b;let q=Math.abs(b.a%DAY-a.a%DAY);q=Math.min(q,DAY-q);if(g<660&&q>=60)add('gap','r',b.d,{m:g,a:a.b,b:b.a})}
     const Z=X.filter(x=>x.w>0||x.miss),by=new Map(Z.map(x=>[x.d,x])),days=[...by.keys()].sort((a,b)=>a-b);
-    let r;if(o.mode==='4w')r=best4(days,by,o,D);else{r=best1(days,by,o);
+    let r=MODE[o.mode]?bestN(days,by,o):best1(days,by,o);if(!(MODE[o.mode]||{}).h14){
       let run=[];const fl=()=>{for(let i=6;i<run.length;i+=7)add('off','r',run[i],{n:run.length,a:run[0],b:run[run.length-1]})};for(const d of days){if(run.length&&d!==run[run.length-1]+1){fl();run=[]}run.push(d)}fl()}
-    for(const v of r.off||[])add('off','r',v.d,v);
+    for(const v of r.off||[])add('off','r',v.d,v);for(const v of r.rdw||[])add('rdw','y',v.d,v);
     for(const[m,t]of Object.entries(r.mon))if(t>o.cap*60)add('m46','r',r.last[m],{m:t,mon:+m,cap:o.cap});
     /* 同意過 54 小時的，三個月合計不能超過 138。哪三個月算一輪不知道，所以只列「要確認」 */
     if(o.cap>46){const K=Object.keys(r.mon).map(Number).sort((a,b)=>a-b),nx=k=>k%100===12?k+89:k+1;for(const k of K){const q=[k,nx(k),nx(nx(k))],t=q.reduce((z,m)=>z+(r.mon[m]||0),0);if(q.every(m=>K.includes(m))&&t>138*60)add('q138','y',r.last[q[2]]||days[days.length-1],{m:t,m1:q[0]%100,m3:q[2]%100})}}
     const amt=Math.round(r.pay*o.wage/60);if(amt>0)add('pay','p',days[days.length-1],{amt,ot:r.ot,rd:r.rd,hd:r.hd});
     if(!roster){const q=Z.flatMap(x=>x.seg.flatMap(g=>[g.s,g.e])).filter(t=>!isNaN(t));if(q.length>=20&&q.filter(t=>t%30===0).length>=q.length*.9)add('same','y',days[0],{n:q.length,k2:q.filter(t=>t%30===0).length})}
     S.push({p:w.n,id:w.id,s:w.s,days:days.length,work:Z.reduce((t,x)=>t+x.w,0),ot:r.ot,rd:r.rd,hd:r.hd,pay:amt,eq:r.pay/60,ws:r.ws,X})}
-  const O={r:0,y:1,p:2},K=['off','d12','gap','m46','q138','rest','hol','miss','same','pay'];I.sort((a,b)=>O[a.c]-O[b.c]||K.indexOf(a.k)-K.indexOf(b.k)||(b.m||b.n||b.amt||0)-(a.m||a.n||a.amt||0)||a.d-b.d||(a.p<b.p?-1:1));
+  const O={r:0,y:1,p:2},K=['off','d12','gap','m46','q138','rdw','rest','hol','miss','same','pay'];I.sort((a,b)=>O[a.c]-O[b.c]||K.indexOf(a.k)-K.indexOf(b.k)||(b.m||b.n||b.amt||0)-(a.m||a.n||a.amt||0)||a.d-b.d||(a.p<b.p?-1:1));
   return{I,S,lo:D.lo,hi:D.hi,kind:D.kind,pay:S.reduce((t,s)=>t+s.pay,0),o}}
 const mon=d=>{const[y,m]=ymd(d);return y*100+m};
 /* 一般：7 天一週。週從哪天開始不知道，7 種都試，挑加班費最少的那一種 */
@@ -148,14 +148,19 @@ function best1(days,by,o){let B=null;const ot=x=>{const q=x.w-480;return q>o.gra
     for(const L of W.values()){let c=null;const n=L.length,R=n>=6?L.map((_,i)=>i):[-1],F=n>=7?L.map((_,i)=>i):[-1];for(const i of R)for(const j of F){if(i>=0&&i===j)continue;let p=0;L.forEach((x,k)=>{p+=k===i?payRest(x.w):k===j?payOff(x.w):payDay(ot(x))});if(!c||p<c.p-1e-9)c={p,i,j}}
       pay+=c.p;L.forEach((x,k)=>{if(k===c.i){put(x,x.w);rd++}else if(k===c.j){hd++;put(x,Math.max(0,x.w-480))}else put(x,ot(x))})}
     if(!B||pay<B.pay-1e-9)B={pay,ot:tot,rd,hd,mon:mn,last,ws}}return B}
-/* 四週：每 2 週至少 2 天例假、每 4 週至少休 8 天；一天 10 小時、四週 160 小時內不算加班。沒填起算日就 28 種都試 */
-function best4(days,by,o,D){let B=null;const T=o.cyc!=null?[((o.cyc%28)+28)%28]:Array.from({length:28},(_,i)=>i),ot=x=>{const q=x.w-600;return q>o.grace?q:0};
-  for(const c of T){const V=[];let pay=0,tot=0,rd=0;const mn={},last={},put=(x,m)=>{const k=mon(x.d);mn[k]=(mn[k]||0)+m;if(m)last[k]=x.d;tot+=m};const g=(n)=>{const W=new Map();for(const d of days){const k=Math.floor((d-c)/n);W.has(k)?W.get(k).push(d):W.set(k,[d])}return W};
-    for(const[k,L]of g(14))if(L.length>12)V.push({d:L[12],n:L.length,win:14,a:k*14+c,b:k*14+c+13});
-    for(const[k,L]of g(28)){if(L.length>20)V.push({d:L[20],n:L.length,win:28,a:k*28+c,b:k*28+c+27});const X=L.map(d=>by.get(d)).sort((a,b)=>a.w-b.w||a.d-b.d),e=Math.max(0,L.length-20);let cap=0;X.forEach((x,i)=>{if(i<e){pay+=payRest(x.w);rd++;put(x,x.w)}else{pay+=payDay(ot(x));put(x,ot(x));cap+=Math.min(x.w,600)}});if(cap-9600>o.grace*(X.length-e)){ /* 每天早到晚走不到 15 分鐘的，累積起來也不算 */ pay+=(cap-9600)*4/3;put(X[X.length-1],cap-9600)}}
-    if(!B||V.length<B.off.length||V.length===B.off.length&&pay<B.pay-1e-9)B={off:V,pay,ot:tot,rd,hd:0,mon:mn,last,ws:c}}return B}
+/* 變形工時三種。n 一輪幾天、norm 一輪最多排幾個工作日、day 一天幾分鐘內不算加班、week 一週上限、tot 一輪上限、h14 兩週要有 2 天例假（其他是每 7 天 1 天）
+   第 30 條第 2 項（二週）、第 3 項（八週）、第 30 條之 1（四週）、第 36 條。沒填起算日，每一天都試，挑違法最少、加班費最少的
+   例假不夠才是紅的。休息日可以上班，要給休息日加班費，所以只列「看一下」（12/27 改，以前四週的這一項標成紅的） */
+const MODE={'2w':{n:14,norm:10,day:600,week:2880,tot:4800},'4w':{n:28,norm:20,day:600,week:0,tot:9600,h14:1},'8w':{n:56,norm:40,day:480,week:2880,tot:19200}};
+function bestN(days,by,o){let B=null;const Z=MODE[o.mode],N=Z.n,T=o.cyc!=null?[((o.cyc%N)+N)%N]:Array.from({length:N},(_,i)=>i),ot=x=>{const q=x.w-Z.day;return q>o.grace?q:0};
+  for(const c of T){const V=[],Y=[];let pay=0,tot=0,rd=0;const mn={},last={},put=(x,m)=>{const k=mon(x.d);mn[k]=(mn[k]||0)+m;if(m)last[k]=x.d;tot+=m};const g=(n)=>{const W=new Map();for(const d of days){const k=Math.floor((d-c)/n);W.has(k)?W.get(k).push(d):W.set(k,[d])}return W};
+    if(Z.h14)for(const[k,L]of g(14))if(L.length>12)V.push({d:L[12],n:L.length,win:14,a:k*14+c,b:k*14+c+13});
+    for(const[k,L]of g(N)){if(L.length>Z.norm)Y.push({d:L[Z.norm],n:L.length,ov:L.length-Z.norm,norm:Z.norm,win:N,a:k*N+c,b:k*N+c+N-1});const X=L.map(d=>by.get(d)).sort((a,b)=>a.w-b.w||a.d-b.d),e=Math.max(0,L.length-Z.norm),wk=new Map();let cap=0,over=0;X.forEach((x,i)=>{if(i<e){pay+=payRest(x.w);rd++;put(x,x.w)}else{const m=Math.min(x.w,Z.day),q=Math.floor((x.d-c)/7);pay+=payDay(ot(x));put(x,ot(x));cap+=m;const w=wk.get(q)||{m:0,c:0,x};w.m+=m;w.c++;if(x.d>w.x.d)w.x=x;wk.set(q,w)}});
+      if(Z.week)for(const w of wk.values())if(w.m-Z.week>o.grace*w.c){pay+=(w.m-Z.week)*4/3;put(w.x,w.m-Z.week);over+=w.m-Z.week}
+      /* 每天早到晚走不到 15 分鐘的，累積起來也不算 */if(cap-over-Z.tot>o.grace*(X.length-e)){pay+=(cap-over-Z.tot)*4/3;put(X[X.length-1],cap-over-Z.tot)}}
+    if(!B||V.length<B.off.length||V.length===B.off.length&&pay<B.pay-1e-9)B={off:V,rdw:Y,pay,ot:tot,rd,hd:0,mon:mn,last,ws:c}}return B}
 /* 勞工的國定假日（2025-05-28 起的紀念日及節日實施條例） */
 const HOL=['2026-01-01','2026-02-15','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-28','2026-04-04','2026-04-05','2026-05-01','2026-06-19','2026-09-25','2026-09-28','2026-10-10','2026-10-25','2026-12-25','2027-01-01','2027-02-04','2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-28','2027-04-04','2027-04-05','2027-05-01','2027-06-09','2027-09-15','2027-09-28','2027-10-10','2027-10-25','2027-12-25'].map(s=>date(s));
-G.CK={look,fit,remap,NEED,order,read,run,date,time,cell,pair,iso,md,hm,hrs,wk,ymd,HOL,DAY,LAW};
+G.CK={MODE,look,fit,remap,NEED,order,read,run,date,time,cell,pair,iso,md,hm,hrs,wk,ymd,HOL,DAY,LAW};
 if(typeof module!=='undefined')module.exports=G.CK;
 })(typeof window!=='undefined'?window:globalThis);
