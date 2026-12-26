@@ -27,12 +27,14 @@ function cell(s){const o=[];const re=/(\d{1,2})(?:[:：]?([0-5]\d))?\s*(?:-|–|
 const OFF=/^(休|例|例假|休假|休息日?|國|國定(假日)?|特休?|年假|事假?|病假?|公假?|喪假?|婚假?|補休|off|x|－|-|—|\/|空班?|)$/i;
 const NM=/姓名|^員工(名稱)?$|^人員$|^同仁$|^name$|employee ?name/i,ID=/工號|(員工|人員)(編號|代號)|^編號$|employee ?(id|no)|^id$/i,ST=/門市|店別|店名|分店|部門|單位|^store$|department/i,DT=/日期|^date$|^日$/i,
   PLAN=/應|表定|排定|預定|班別|規定/,IN=/上班|簽到|^進|clock ?in|check ?in|^in ?\d*$|開始/i,OUT=/下班|簽退|^退|^出|clock ?out|check ?out|^out ?\d*$|結束/i,TP=/類別|類型|進出|上下班|狀態|^type$/i,TM=/(打卡|刷卡|簽到)?(日期)?時間|^time$|timestamp/i,BR=/休息.*(分|時|長)|break/i;
+const lab=(r,p)=>{for(let i=0;i<r.length;i++){const m=r[i].match(p);if(m)return m[1]||r.slice(i+1).find(c=>c)||''}return null},LN=/^(?:員工)?姓\s*名\s*[:：]?\s*(.*)$/,LI=/^(?:工號|員工編號|員工代號)\s*[:：]?\s*(.*)$/,LS=/^(?:門市|店別|分店|部門|單位)\s*[:：]?\s*(.*)$/;
+const TIMES=/^(?:\s*(?:[01]?\d|2[0-3])[:：][0-5]\d(?::[0-5]\d)?[\s,;、/]*)+$/;
 function read(tables,opt={}){const P={},need=new Set(),note=[];let kind='',lo=1e9,hi=-1e9,bad=0,rows=0;
   const who=(id,name,store)=>{const k=(id||'')+'|'+(name||'');return P[k]??={id:id||'',n:name||id||'?',s:store||'',seg:[],pun:[],plan:0}};
   const see=d=>{if(d<lo)lo=d;if(d>hi)hi=d};
   for(const T of tables){const R=T.map(r=>[...r].map(c=>String(c??'').trim()));let best=-1,H=-1;
     /* 班表：一列有 7 格以上連續的日子 */
-    let Y=0,M=0;for(const r of R.slice(0,12))for(const c of r){const m=c.match(/(\d{3,4})\s*[年\/.-]\s*(\d{1,2})\s*(月|$)/);if(m&&!Y){Y=+m[1]<1911?+m[1]+1911:+m[1];M=+m[2]}}
+    let Y=0,M=0;for(const r of R.slice(0,12))for(const c of r){const m=c.match(/(\d{3,4})\s*[年\/.-]\s*(\d{1,2})\s*(月|$|[-\/.]\s*\d)/);if(m&&!Y){Y=+m[1]<1911?+m[1]+1911:+m[1];M=+m[2]}}
     if(!Y&&opt.month){Y=+opt.month.slice(0,4);M=+opt.month.slice(5,7)}
     const dayOf=c=>{const m=c.match(/^(\d{1,2})\s*日?\s*(?:[（(]?[一二三四五六日][）)]?)?$/);if(m&&+m[1]>=1&&+m[1]<=31)return{n:+m[1]};const d=date(c,Y||new Date().getFullYear());return isNaN(d)?null:{d}};
     let gh=-1;for(let i=0;i<Math.min(R.length,15);i++){let run=0,mx=0,pv=null;for(const c of R[i]){const q=dayOf(c);const v=q&&(q.d??q.n);if(q&&(pv===null||v===pv+1||(q.n===1&&pv>=28))){run++;pv=v}else{run=q?1:0;pv=q?v:null}mx=Math.max(mx,run)}if(mx>=7){gh=i;break}}
@@ -40,15 +42,18 @@ function read(tables,opt={}){const P={},need=new Set(),note=[];let kind='',lo=1e
       const cols=[];let ym=Y,mm=M,pv=0;R[gh].forEach((c,i)=>{const q=dayOf(c);if(!q)return;let d=q.d;if(d===undefined){if(q.n<pv){mm++;if(mm>12){mm=1;ym++}}pv=q.n;d=dnum(ym,mm,q.n)}if(!isNaN(d))cols.push([i,d])});
       const first=cols[0][0],hd=R[gh].slice(0,first);let ni=hd.findIndex(c=>NM.test(c)),ii=hd.findIndex(c=>ID.test(c)),si=hd.findIndex(c=>ST.test(c));if(ni<0)ni=ii>=0?-1:Math.max(0,first-1);
       const L={...(opt.codes||{})};for(const r of R)for(const c of r){const m=c.match(/^([^\d\s:：=＝]{1,4}|[A-Za-z]\d?)\s*[:：=＝\s]\s*(\d.*)$/);if(m){const q=cell(m[2]);if(q.length&&!L[m[1]])L[m[1]]=q}}
-      let ps=T.name||'';for(const r of R.slice(gh+1)){const nm=ni>=0?r[ni]:'',id=ii>=0?r[ii]:'';if(si>=0&&r[si])ps=r[si];if(!nm&&!id||/合計|總計|人數|備註|說明/.test(nm)||cell(nm).length)continue;const cs=cols.map(([i,d])=>[r[i]||'',d]);if(!cs.some(([c])=>c)||/^[一二三四五六日]$/.test(cs[0][0]))continue;
-        const w=who(id,nm,ps);w.plan=1;rows++;for(const[c,d]of cs){see(d);if(OFF.test(c))continue;let q=cell(c);if(!q.length)q=L[c]||L[c.replace(/班$/,'')]||[];if(!q.length){need.add(c);continue}w.seg.push(...q.map(([a,b],i)=>({s:d*DAY+a,e:d*DAY+b,d,j:i>0})))}}
+      let ps=T.name||'',q0=null;for(const r of R.slice(gh+1)){const a0=lab(r,LN),b0=lab(r,LI);if(a0!==null||b0!==null){q0={n:a0||'',i:b0||'',s:lab(r,LS)||''};continue}let nm=ni>=0?r[ni]:'',id=ii>=0?r[ii]:'';if(q0){nm=q0.n;id=q0.i;ps=q0.s||ps}if(si>=0&&r[si])ps=r[si];if(!nm&&!id||/合計|總計|人數|備註|說明/.test(nm)||cell(nm).length)continue;const cs=cols.map(([i,d])=>[r[i]||'',d]);if(!cs.some(([c])=>c)||/^[一二三四五六日]$/.test(cs[0][0]))continue;
+        const w=who(id,nm,ps);w.plan=1;rows++;for(const[c,d]of cs){see(d);if(OFF.test(c))continue;if(TIMES.test(c)){w.plan=0;kind='打卡';for(const m of c.matchAll(/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g))w.pun.push({t:d*DAY+ +m[1]*60+ +m[2],y:''});continue}let q=cell(c);if(!q.length)q=L[c]||L[c.replace(/班$/,'')]||[];if(!q.length){need.add(c);continue}w.seg.push(...q.map(([a,b],i)=>({s:d*DAY+a,e:d*DAY+b,d,j:i>0})))}}
       continue}
     /* 打卡檔：找標題列 */
     for(let i=0;i<Math.min(R.length,20);i++){const n=R[i].filter(c=>c.length<16&&[NM,ID,DT,IN,OUT,TM,ST].some(p=>p.test(c))).length;if(n>best){best=n;H=i}}
-    if(best<2){note.push('no-header');continue}
+    if(best<2){ /* 指紋機的 attlog：沒有標題列，編號、日期時間、機號、進出、… */
+      const N=R.filter(r=>r.some(c=>c)),W=Math.max(0,...N.map(r=>r.length));let di=-1;for(let i=0;i<W;i++)if(N.filter(r=>/\d[-/.]\d{1,2}[-/.]\d{1,2}[ T]+\d{1,2}:\d\d/.test(r[i]||'')).length>=N.length*.8){di=i;break}
+      if(di<0||N.length<2){note.push('no-header');continue}const ii=Array.from({length:W},(_,i)=>i).find(i=>i!==di&&N.every(r=>r[i])),yi=Array.from({length:W-di-1},(_,k)=>di+1+k).find(i=>{const q=N.map(r=>r[i]),z=q.filter(c=>c==='0').length,o=q.filter(c=>c==='1').length;return z+o===q.length&&o>q.length*.3&&z>q.length*.3});
+      if(ii===undefined){note.push('no-header');continue}kind=kind||'打卡';for(const r of N){const x=r[di]||'',d=date(x),t=time(x.replace(/^[^ T]*[ T]+/,''));if(isNaN(d)||isNaN(t)||!r[ii]){bad++;continue}rows++;see(d);who(r[ii],r[ii]+' 號',T.name||'').pun.push({t:d*DAY+t,y:yi===undefined?'':r[yi]==='0'?'i':'o'})}continue}
     const h=R[H],f=(p,no)=>h.findIndex((c,i)=>p.test(c)&&!(no&&no.test(c)));const ni=f(NM),ii=f(ID),si=f(ST),di=f(DT,/時間/),bi=f(BR);
     const A=h.map((c,i)=>IN.test(c)&&!PLAN.test(c)&&!OUT.test(c)?i:-1).filter(i=>i>=0),B=h.map((c,i)=>OUT.test(c)&&!PLAN.test(c)&&!IN.test(c)?i:-1).filter(i=>i>=0);
-    const lab=(r,p)=>{for(let i=0;i<r.length;i++){const m=r[i].match(p);if(m)return m[1]||r.slice(i+1).find(c=>c)||''}return null},LN=/^(?:員工)?姓\s*名\s*[:：]?\s*(.*)$/,LI=/^(?:工號|員工編號|員工代號)\s*[:：]?\s*(.*)$/,LS=/^(?:門市|店別|分店|部門|單位)\s*[:：]?\s*(.*)$/,cur={n:'',i:'',s:''},solo=ni<0&&ii<0,seek=r=>{if(!solo)return false;const a=lab(r,LN),b=lab(r,LI),c=lab(r,LS);if(a!==null&&b===null&&a!==cur.n)cur.i='';if(a!==null)cur.n=a;if(b!==null)cur.i=b;if(c!==null)cur.s=c;return a!==null||b!==null||c!==null};
+    const cur={n:'',i:'',s:''},solo=ni<0&&ii<0,seek=r=>{if(!solo)return false;const a=lab(r,LN),b=lab(r,LI),c=lab(r,LS);if(a!==null&&b===null&&a!==cur.n)cur.i='';if(a!==null)cur.n=a;if(b!==null)cur.i=b;if(c!==null)cur.s=c;return a!==null||b!==null||c!==null};
     if(solo){for(const r of R.slice(0,H))seek(r);if(!cur.n&&!cur.i&&T.name)cur.n=T.name}
     const tp=f(TP),ti=h.findIndex((c,i)=>i!==di&&TM.test(c)&&!PLAN.test(c)&&!A.includes(i)&&!B.includes(i));
     const Y2=Y||(opt.month?+opt.month.slice(0,4):0);
@@ -61,7 +66,7 @@ function read(tables,opt={}){const P={},need=new Set(),note=[];let kind='',lo=1e
   return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,bad,rows}}
 /* 一筆一筆的打卡配成上班、下班。漏打的那一筆自己單獨一列，不硬配 */
 function pair(U){U=[...U].sort((a,b)=>a.t-b.t);const p=[];for(const u of U){const z=p[p.length-1];if(z&&u.t-z.t<=3&&(z.y===u.y||!u.y||!z.y)){z.y=z.y||u.y;continue}p.push({...u})}
-  const n=p.length,F=Array(n+1).fill(1e9),W=Array(n+1).fill(0);F[0]=0;for(let i=1;i<=n;i++){F[i]=F[i-1]+5;W[i]=1;if(i>1){const a=p[i-2],b=p[i-1],g=b.t-a.t;if(g<=16*60&&a.y!=='o'&&b.y!=='i'){const c=F[i-2]+(a.t/DAY|0?0:0)+(Math.floor(a.t/DAY)!==Math.floor(b.t/DAY)?.1:0)+(g>13*60?.2:0);if(c<F[i]){F[i]=c;W[i]=2}}}}
+  const n=p.length,F=Array(n+1).fill(1e9),W=Array(n+1).fill(0);F[0]=0;for(let i=1;i<=n;i++){F[i]=F[i-1]+5;W[i]=1;if(i>1){const a=p[i-2],b=p[i-1],g=b.t-a.t;if(g<=16*60&&a.y!=='o'&&b.y!=='i'){const c=F[i-2]+(((a.t%DAY)+DAY)%DAY<330?.3:0)+(Math.floor(a.t/DAY)!==Math.floor(b.t/DAY)?.1:0)+(g>13*60?.2:0);if(c<F[i]){F[i]=c;W[i]=2}}}}
   const o=[];for(let i=n;i>0;){if(W[i]===2){o.push({s:p[i-2].t,e:p[i-1].t});i-=2}else{const a=p[i-1];o.push(a.y==='o'?{s:NaN,e:a.t}:a.y==='i'?{s:a.t,e:NaN}:{s:a.t,e:NaN,q:1});i--}}return o.reverse()}
 /* 一段一段的打卡，合成一天一班：同一天開始的算同一班；過了半夜、離上一段不到 4 小時的也算 */
 function shifts(w){const g=w.seg.map(x=>({...x,k:isNaN(x.s)?x.e:x.s})).sort((a,b)=>a.k-b.k),o=[];
@@ -74,7 +79,7 @@ const LAW={d12:'第 32 條',m46:'第 32 條',off:'第 36 條',gap:'第 34 條',r
 function run(D,o={}){o={mode:'std',brk:60,grace:15,cap:46,wage:196,hol:[],...o};const hol=new Set(o.hol),I=[],S=[],roster=D.kind==='班表';
   for(const w of D.P){const X=shifts(w),add=(k,c,d,x)=>I.push({p:w.n,id:w.id,s:w.s,k,c,law:LAW[k],d,...x});
     for(const x of X){const ok=x.seg.filter(g=>!isNaN(g.s)&&!isNaN(g.e));x.miss=x.seg.length-ok.length;x.a=ok.length?Math.min(...ok.map(g=>g.s)):NaN;x.b=ok.length?Math.max(...ok.map(g=>g.e)):NaN;const sum=ok.reduce((t,g)=>t+g.e-g.s,0),eb=ok.find(g=>g.br!=null)?.br;x.cut=eb!=null?Math.min(eb,sum):ok.length===1&&sum>240?Math.min(o.brk,sum-240):0;x.see=eb!=null||ok.length>1;x.w=sum-x.cut;
-      if(x.miss){const g=x.seg.find(g=>isNaN(g.s)||isNaN(g.e));add('miss','y',x.d,{v:isNaN(g.s)?'沒有上班卡':g.q?'只打一次卡':'沒有下班卡',t:isNaN(g.s)?g.e:g.s})}
+      if(x.miss){const g=x.seg.find(g=>isNaN(g.s)||isNaN(g.e));add('miss','y',x.d,{v:isNaN(g.s)?'沒有上班卡':g.q?'只打一次卡':'沒有下班卡',t:isNaN(g.s)?g.e:g.s,end:!isNaN(g.s)&&x.d===D.hi?1:0})}
       if(x.w>720+o.grace)add('d12','r',x.d,{m:x.w,a:x.a,b:x.b,cut:x.cut});
       /* 連續工作超過 4 小時，中間沒有 30 分鐘 */
       if(ok.length>1){const q=[...ok].sort((a,b)=>a.s-b.s);let s=q[0].s,e=q[0].e,mx=[0];const end=()=>{if(e-s>mx[0])mx=[e-s,s,e]};for(const g of q.slice(1)){if(g.s-e>=30){end();s=g.s;e=g.e}else e=Math.max(e,g.e)}end();if(mx[0]>240+o.grace){w._r=w._r||{c:0,ds:[]};w._r.c++;w._r.ds.push(x.d);if(!(w._r.m>=mx[0]))Object.assign(w._r,{m:mx[0],a:mx[1],b:mx[2],d:x.d})}}}
