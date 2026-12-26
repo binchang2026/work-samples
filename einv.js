@@ -114,7 +114,7 @@ inv(t){const H=t.H,N=H.map(X.norm),M=t.M||{no:V.noCol(t),ref:V.find(H,'ref'),amt
     for(const k of up)if(/^(0|e|n|no|否)$|未上傳|未存證|失敗|待上傳|處理中/i.test(String(r[k]).trim()))g.up=false;
     if(/(已|部分|全額|全部|有)折讓/.test(sv))g.alq=true;if(fx){const x=fx(r[al]);if(x)g.al=Math.max(g.al,Math.abs(x))}if(fl){const x=fl(r[left]);if(x!==null)g.rem=x}});
   const on=V.once([...G.values()].map(g=>g.A),H[M.amt>=0?M.amt:M.net]||'');for(const g of G.values()){g.a=!g.A.length?null:on?g.A[0]:Y.c(g.A.reduce((x,y)=>x+y,0));if(g.rem!==undefined&&!g.v&&g.a!==null&&g.rem<g.a)g.al=Math.max(g.al,Y.c(g.a-g.rem))}
-  for(const x of AL){if(x.v)continue;let g=G.get(x.no);if(!g&&x.ref)g=[...G.values()].find(g=>!g.v&&Y.key(g.ref)===Y.key(x.ref));if(g){g.al=Y.c(g.al+x.a)}else bad++}
+  let GR=null;for(const x of AL){if(x.v)continue;let g=G.get(x.no);if(!g&&x.ref){if(!GR){GR=new Map;for(const q of G.values())if(!q.v&&!GR.has(Y.key(q.ref)))GR.set(Y.key(q.ref),q)}g=GR.get(Y.key(x.ref))}if(g){g.al=Y.c(g.al+x.a)}else bad++}
   for(const g of G.values())if(g.alq&&!g.al)g.al=null;return{L:[...G.values()],M,bad,code:code.length>0,hasUp:up.length>0,hasAl:left>=0||al>=0||AL.length>0||st.length>0,hasV:vd.length>0||st.length>0}},
 /* 訂單檔 → 一張單一筆 */
 ORD:[/^(name|order|order (no|nr|num|number|id|name))$/,/^(訂單編號|訂單號碼|訂單單號|訂單號)$/,/訂單(編號|號碼|單號|號)|^單號$/,/order (no|num|id|name)/],
@@ -131,10 +131,14 @@ link(inv,O,ks,amtOK){const k=Y.key(inv.ref);if(!k)return null;if(O.has(k))return
 run(T){const o0=V.ord(Y.merge(T.ord).H?{...Y.merge(T.ord),M:T.ord[0].M}:T.ord[0]),O=o0.O,W={bad:0,fuzzy:0,maybe:0};let I;
   if(T.inv.length){const g=new Map;for(const t of T.inv){const k=t.H.join('|');g.set(k,(g.get(k)||[]).concat(t))}const P=[...g.values()].map(L=>V.inv({...Y.merge(L),M:L[0].M})),seen=new Map;for(const p of P)for(const x of p.L){const y=seen.get(x.no);if(!y)seen.set(x.no,x);else{y.v=y.v||x.v;y.al=Math.max(y.al||0,x.al||0)}}I={L:[...seen.values()],code:P.some(p=>p.code),bad:P.reduce((s,p)=>s+p.bad,0),hasUp:P.some(p=>p.hasUp),hasAl:P.some(p=>p.hasAl),hasV:P.some(p=>p.hasV),M:P[0].M}}
   else if(o0.no>=0){const L=new Map;for(const o of O.values())for(const n of o.no){const x=L.get(n);if(x)x.more.push(o.k);else L.set(n,{no:n,ref:o.s,d:'',a:null,u:'',v:false,al:0,up:true,more:[]})}I={L:[...L.values()],bad:0,self:true,hasAl:false,hasV:false,M:{}}}else throw'inv';
-  W.bad=I.bad;W.code=!!I.code;const ks=new Set([...O.keys()].map(k=>k.length)),near=(o,x)=>x.a===null||Math.abs(o.a-x.a)<=1,left=[];for(const o of O.values())o.I=[];
-  for(const x of I.L){let k=V.link(x,O,ks,near);if(!k&&!x.ref)for(const o of O.values())if(o.no.has(x.no)){k=o.k;break}if(!k)for(const o of O.values())if(o.no.has(x.no)){k=o.k;break}if(k){if(Y.key(x.ref)!==k)W.fuzzy++;x.k=k;O.get(k).I.push(x)}else left.push(x)}
+  W.bad=I.bad;W.code=!!I.code;const ks=new Set([...O.keys()].map(k=>k.length)),near=(o,x)=>x.a===null||Math.abs(o.a-x.a)<=1,left=[];const byNo=new Map;for(const o of O.values()){o.I=[];for(const n of o.no)if(!byNo.has(n))byNo.set(n,o.k)}
+  for(const x of I.L){let k=V.link(x,O,ks,near);if(!k)k=byNo.get(x.no)||null;if(k){if(Y.key(x.ref)!==k)W.fuzzy++;x.k=k;O.get(k).I.push(x)}else left.push(x)}
+  const noref=!I.self&&left.length>4&&left.filter(x=>!Y.key(x.ref)).length>I.L.length*.5;
   /* 沒有編號可以對：金額一樣、日期差三天內、兩邊都只有一張，才當成同一筆 */
-  const day=(a,b)=>a&&b?Math.abs(Date.parse(a)-Date.parse(b))/864e5:99,free=[...O.values()].filter(o=>!o.x&&!o.wait&&!o.I.some(x=>!x.v)&&o.a>0),by=new Map;for(const o of free)by.set(o.a,(by.get(o.a)||[]).concat(o));const bi=new Map;for(const x of left)if(!x.v&&x.a)bi.set(x.a,(bi.get(x.a)||[]).concat(x));for(const[a,L]of bi){const Q=by.get(a);if(L.length===1&&Q&&Q.length===1&&day(L[0].d,Q[0].d)<=3){L[0].k=Q[0].k;L[0].guess=1;Q[0].I.push(L[0]);W.maybe++}}
+  const day=(a,b)=>a&&b?Math.abs(Date.parse(a)-Date.parse(b))/864e5:99,free=[...O.values()].filter(o=>!o.x&&!o.wait&&!o.I.some(x=>!x.v)&&o.a>0),by=new Map;for(const o of free)by.set(o.a,(by.get(o.a)||[]).concat(o));const bi=new Map;for(const x of left)if(!x.v&&x.a)bi.set(x.a,(bi.get(x.a)||[]).concat(x));if(!noref)for(const[a,L]of bi){const Q=by.get(a);if(L.length===1&&Q&&Q.length===1&&day(L[0].d,Q[0].d)<=3){L[0].k=Q[0].k;L[0].guess=1;Q[0].I.push(L[0]);W.maybe++}}
+  /* 整份發票都沒寫訂單編號（財政部平台下載的常常這樣）：用金額和日期配。先配正常的單，再配取消的，再看是不是同一張開了兩次 */
+  const rest=left.filter(x=>!x.k&&x.a!==null);if(noref){W.noref=0;const AO=new Map;for(const o of O.values())if(o.a>0)AO.set(o.a,(AO.get(o.a)||[]).concat(o));for(const L of AO.values())L.sort((a,b)=>a.d<b.d?-1:1);const far=(o,x)=>{if(!o.d||!x.d)return 3;const g=(Date.parse(x.d)-Date.parse(o.d))/864e5;return g<-1||g>7?99:Math.abs(g)},go=(X0,ok)=>{const q=[];for(const x of X0)if(!x.k)for(const o of AO.get(x.a)||[]){const g=far(o,x);if(g<99)q.push([g,x,o])}q.sort((a,b)=>a[0]-b[0]||(a[1].no<b[1].no?-1:1));for(const[,x,o]of q)if(!x.k&&ok(o)){x.k=o.k;x.guess=1;o.I.push(x);W.noref++}},live=rest.filter(x=>!x.v),val=o=>o.I.filter(x=>!x.v).length;
+    go(live,o=>!o.x&&!o.wait&&!val(o));go(live,o=>o.x&&!val(o));go(live,o=>!o.x&&val(o)===1);go(rest.filter(x=>x.v),o=>!val(o)&&!o.I.length)}
   const orphan=left.filter(x=>!x.k);
   /* 發票跟訂單差的錢，是不是每張都剛好等於訂單裡的某一欄（運費、折扣、點數）？是的話當成同一件事，不要報幾百件 */
   const H=T.ord[0].H,single=[...O.values()].filter(o=>!o.x&&!o.ret&&!o.wait&&!o.rf&&o.I.filter(x=>!x.v).length===1&&o.I.find(x=>!x.v).a!==null&&!o.I.find(x=>!x.v).al);let adj=null;
@@ -156,7 +160,7 @@ run(T){const o0=V.ord(Y.merge(T.ord).H?{...Y.merge(T.ord),M:T.ord[0].M}:T.ord[0]
     if(o&&o.d&&x.d&&!o.x&&V.per(o.d)<V.per(x.d)&&!o.I.some(z=>z.v)&&!x.guess)add('y','late',o,x,x.a||0,{})}
   if(I.self)for(const x of I.L)if(x.more.length)add('r','share',O.get(x.k),x,0,{l:x.more.map(k=>O.get(k).s)});
   /* 跳號：一組是 50 個號碼，從 00 或 50 開始。同一段用過的組裡面，中間少的號碼 */
-  const B=new Map;for(const x of I.L){const p=x.no.slice(0,2),n=+x.no.slice(2);B.set(p,(B.get(p)||[]).concat(n))}let miss=0;const gap=[];for(const[p,L]of B){const s=[...new Set(L)].sort((a,b)=>a-b);for(let i=1;i<s.length;i++){const d=s[i]-s[i-1]-1;if(d>0&&Math.floor(s[i]/50)-Math.floor(s[i-1]/50)<=1&&d<50){miss+=d;gap.push({p,a:s[i-1]+1,b:s[i]-1,n:d,d:(I.L.find(x=>x.no===p+String(s[i]).padStart(8,'0'))||{}).d||''})}}}
+  const B=new Map;for(const x of I.L){const p=x.no.slice(0,2),n=+x.no.slice(2);B.set(p,(B.get(p)||[]).concat(n))}let miss=0;const gap=[],nd=new Map(I.L.map(x=>[x.no,x.d]));for(const[p,L]of B){const s=[...new Set(L)].sort((a,b)=>a-b);for(let i=1;i<s.length;i++){const d=s[i]-s[i-1]-1;if(d>0&&Math.floor(s[i]/50)-Math.floor(s[i-1]/50)<=1&&d<50){miss+=d;gap.push({p,a:s[i-1]+1,b:s[i]-1,n:d,d:nd.get(p+String(s[i]).padStart(8,'0'))||''})}}}
   const nn=x=>x.p+'-'+String(x.a).padStart(8,'0')+(x.n>1?' 到 '+String(x.b).slice(-3).padStart(3,'0'):'');if(gap.length)if(miss>I.L.length*.3)W.part={miss,n:gap.length};else for(const g of gap)E.push({c:'y',k:'gap',s:'',no:nn(g),d:g.d,id:g.d,a:0,n:g.n,paid:null});
   const bk=T.bank&&T.bank.length&&T.pay.length?V.bankrun(T.pay,T.bank):null;if(bk)E.push(...bk.E);
   if(adj)W.adj={h:adj.h,s:adj.s,m:adj.m};E.sort((a,b)=>(a.c==='y')-(b.c==='y')||b.a-a.a);
