@@ -52,7 +52,7 @@ function read(tables,opt={}){const P={},need=new Set(),note=[];let kind='',lo=1e
       if(di<0||N.length<2){note.push('no-header');continue}const ii=Array.from({length:W},(_,i)=>i).find(i=>i!==di&&N.every(r=>r[i])),yi=Array.from({length:W-di-1},(_,k)=>di+1+k).find(i=>{const q=N.map(r=>r[i]),z=q.filter(c=>c==='0').length,o=q.filter(c=>c==='1').length;return z+o===q.length&&o>q.length*.3&&z>q.length*.3});
       if(ii===undefined){note.push('no-header');continue}kind=kind||'打卡';for(const r of N){const x=r[di]||'',d=date(x),t=time(x.replace(/^[^ T]*[ T]+/,''));if(isNaN(d)||isNaN(t)||!r[ii]){bad++;continue}rows++;see(d);who(r[ii],r[ii]+' 號',T.name||'').pun.push({t:d*DAY+t,y:yi===undefined?'':r[yi]==='0'?'i':'o'})}continue}
     const h=R[H],f=(p,no)=>h.findIndex((c,i)=>p.test(c)&&!(no&&no.test(c)));const ni=f(NM),ii=f(ID),si=f(ST),di=f(DT,/時間/),bi=f(BR);
-    const A=h.map((c,i)=>IN.test(c)&&!PLAN.test(c)&&!OUT.test(c)?i:-1).filter(i=>i>=0),B=h.map((c,i)=>OUT.test(c)&&!PLAN.test(c)&&!IN.test(c)?i:-1).filter(i=>i>=0);
+    const NOT=/日期|日$|時數|工時|狀態|地點|地址|備註|方式|遲到|早退|加班|裝置|機號|照片|IP|GPS|結果|異常/i,A=h.map((c,i)=>IN.test(c)&&!PLAN.test(c)&&!OUT.test(c)&&!NOT.test(c)?i:-1).filter(i=>i>=0),B=h.map((c,i)=>OUT.test(c)&&!PLAN.test(c)&&!IN.test(c)&&!NOT.test(c)?i:-1).filter(i=>i>=0);
     const cur={n:'',i:'',s:''},solo=ni<0&&ii<0,seek=r=>{if(!solo)return false;const a=lab(r,LN),b=lab(r,LI),c=lab(r,LS);if(a!==null&&b===null&&a!==cur.n)cur.i='';if(a!==null)cur.n=a;if(b!==null)cur.i=b;if(c!==null)cur.s=c;return a!==null||b!==null||c!==null};
     if(solo){for(const r of R.slice(0,H))seek(r);if(!cur.n&&!cur.i&&T.name)cur.n=T.name}
     const tp=f(TP),ti=h.findIndex((c,i)=>i!==di&&TM.test(c)&&!PLAN.test(c)&&!A.includes(i)&&!B.includes(i));
@@ -75,7 +75,7 @@ function shifts(w){const g=w.seg.map(x=>({...x,k:isNaN(x.s)?x.e:x.s})).sort((a,b
 /* ---------- 錢 ---------- */
 const payDay=m=>Math.min(m,120)*4/3+Math.max(0,m-120)*5/3,payRest=m=>Math.min(m,120)*4/3+Math.max(0,Math.min(m,480)-120)*5/3+Math.max(0,m-480)*8/3,payOff=m=>480+Math.max(0,m-480)*2;
 /* ---------- 檢查 ---------- */
-const LAW={d12:'第 32 條',m46:'第 32 條',off:'第 36 條',gap:'第 34 條',rest:'第 35 條',pay:'第 24 條',hol:'第 39 條',miss:'第 30 條',same:'第 30 條'};
+const LAW={d12:'第 32 條',q138:'第 32 條',m46:'第 32 條',off:'第 36 條',gap:'第 34 條',rest:'第 35 條',pay:'第 24 條',hol:'第 39 條',miss:'第 30 條',same:'第 30 條'};
 function run(D,o={}){o={mode:'std',brk:60,grace:15,cap:46,wage:196,hol:[],...o};const hol=new Set(o.hol),I=[],S=[],roster=D.kind==='班表';
   for(const w of D.P){const X=shifts(w),add=(k,c,d,x)=>I.push({p:w.n,id:w.id,s:w.s,k,c,law:LAW[k],d,...x});
     for(const x of X){const ok=x.seg.filter(g=>!isNaN(g.s)&&!isNaN(g.e));x.miss=x.seg.length-ok.length;x.a=ok.length?Math.min(...ok.map(g=>g.s)):NaN;x.b=ok.length?Math.max(...ok.map(g=>g.e)):NaN;const sum=ok.reduce((t,g)=>t+g.e-g.s,0),eb=ok.find(g=>g.br!=null)?.br;x.cut=eb!=null?Math.min(eb,sum):ok.length===1&&sum>240?Math.min(o.brk,sum-240):0;x.see=eb!=null||ok.length>1;x.w=sum-x.cut;
@@ -92,10 +92,12 @@ function run(D,o={}){o={mode:'std',brk:60,grace:15,cap:46,wage:196,hol:[],...o};
       let run=[];const fl=()=>{for(let i=6;i<run.length;i+=7)add('off','r',run[i],{n:run.length,a:run[0],b:run[run.length-1]})};for(const d of days){if(run.length&&d!==run[run.length-1]+1){fl();run=[]}run.push(d)}fl()}
     for(const v of r.off||[])add('off','r',v.d,v);
     for(const[m,t]of Object.entries(r.mon))if(t>o.cap*60)add('m46','r',r.last[m],{m:t,mon:+m,cap:o.cap});
+    /* 同意過 54 小時的，三個月合計不能超過 138。哪三個月算一輪不知道，所以只列「要確認」 */
+    if(o.cap>46){const K=Object.keys(r.mon).map(Number).sort((a,b)=>a-b),nx=k=>k%100===12?k+89:k+1;for(const k of K){const q=[k,nx(k),nx(nx(k))],t=q.reduce((z,m)=>z+(r.mon[m]||0),0);if(q.every(m=>K.includes(m))&&t>138*60)add('q138','y',r.last[q[2]]||days[days.length-1],{m:t,m1:q[0]%100,m3:q[2]%100})}}
     const amt=Math.round(r.pay*o.wage/60);if(amt>0)add('pay','p',days[days.length-1],{amt,ot:r.ot,rd:r.rd,hd:r.hd});
     if(!roster){const q=Z.flatMap(x=>x.seg.flatMap(g=>[g.s,g.e])).filter(t=>!isNaN(t));if(q.length>=20&&q.filter(t=>t%30===0).length>=q.length*.9)add('same','y',days[0],{n:q.length,k2:q.filter(t=>t%30===0).length})}
     S.push({p:w.n,id:w.id,s:w.s,days:days.length,work:Z.reduce((t,x)=>t+x.w,0),ot:r.ot,rd:r.rd,hd:r.hd,pay:amt,eq:r.pay/60,ws:r.ws,X})}
-  const O={r:0,y:1,p:2},K=['off','d12','gap','m46','rest','hol','miss','same','pay'];I.sort((a,b)=>O[a.c]-O[b.c]||K.indexOf(a.k)-K.indexOf(b.k)||(b.m||b.n||b.amt||0)-(a.m||a.n||a.amt||0)||a.d-b.d||(a.p<b.p?-1:1));
+  const O={r:0,y:1,p:2},K=['off','d12','gap','m46','q138','rest','hol','miss','same','pay'];I.sort((a,b)=>O[a.c]-O[b.c]||K.indexOf(a.k)-K.indexOf(b.k)||(b.m||b.n||b.amt||0)-(a.m||a.n||a.amt||0)||a.d-b.d||(a.p<b.p?-1:1));
   return{I,S,lo:D.lo,hi:D.hi,kind:D.kind,pay:S.reduce((t,s)=>t+s.pay,0),o}}
 const mon=d=>{const[y,m]=ymd(d);return y*100+m};
 /* 一般：7 天一週。週從哪天開始不知道，7 種都試，挑加班費最少的那一種 */
