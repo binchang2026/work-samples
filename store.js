@@ -76,5 +76,6 @@ run1(L,px,ex){let nan=0;const N0=s=>{const v=Z.num(s);if(Number.isNaN(v)){nan++;
   for(const r of BK)r.st=r.b?'對上':r.x?'金額不同':r.p+(r.lg>5?r.lg:0)>last?'還沒到入帳日':'沒入帳';
   /* 手續費：看不到合約，所以跟自己別家店比 */
   const FE=new Map;for(const x of tx){const k=x.co+'\t'+x.s,o=FE.get(k)||{w:x.co,s:x.s,a:0,f:0};o.a+=x.a;o.f+=x.f;FE.set(k,o)}const hot=[];for(const w of CO){const q=[...FE.values()].filter(o=>o.w===w&&o.a>0).map(o=>({...o,r:o.f/o.a})).sort((a,b)=>a.r-b.r);if(q.length<3)continue;const md=q[Math.floor((q.length-1)/2)].r;if(md>.08)continue;/* 超過 8% 是百貨抽成，本來就一櫃一個價，不能互相比 */for(const o of q)if(o.r-md>.0025)hot.push({...o,md})}
+  /* 抽成超過 8% 的是百貨：那邊沒有刷卡單，要查的是專櫃機 */const RW=new Map;for(const x of tx){const o=RW.get(x.w)||[0,0];o[0]+=x.a;o[1]+=x.f;RW.set(x.w,o)}for(const o of I){const q=RW.get(o.w);if(q&&q[1]>q[0]*.08&&/^收款公司/.test(o.kind))o.ask='拿那一天的 POS 日結單，請百貨查專櫃機的紀錄'}
   const S=PS.filter(s=>[...W].some(w=>by.has(s+'\t'+w))),sum=m=>[...m].reduce((t,[k,v])=>t+(used.has(k.split('\t')[1])?v:0),0);return{S,W,lo,hi,I,BK,hot,n:tx.length,later,nan,tot:sum(pos),got:sum(got),bank:F.bank.length>0,x:{PS,PW,by,free,last,own:used,cs:new Map(tx.filter(x=>x.lg>5).map(x=>[x.c,[x.s,x.w]]))}}}};
 if(typeof module!=='undefined')module.exports=Z;
