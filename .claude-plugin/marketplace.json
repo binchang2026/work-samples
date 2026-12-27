@@ -1,6 +1,6 @@
 {
  "name": "bin-chang-tools",
- "description": "Small checked tools that run on your own computer: where a session lost time, where orders wait, old database files, invoices and payouts.",
+ "description": "Small checked tools that run on your own computer: where a session lost time, where orders wait, why a call dropped, old database files, invoices and payouts.",
  "owner": {
   "name": "Bin Chang"
  },
@@ -33,6 +33,21 @@
     "ERP",
     "workflow",
     "csv"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "call-check",
+   "displayName": "Why did this call drop?",
+   "source": "./agent/call-check",
+   "description": "Why did a browser video or voice call drop? Reads a webrtc-internals dump. Offline.",
+   "category": "development",
+   "keywords": [
+    "webrtc",
+    "webrtc-internals",
+    "video call",
+    "disconnect",
+    "support"
    ],
    "homepage": "https://binchang2026.github.io/work-samples/"
   },

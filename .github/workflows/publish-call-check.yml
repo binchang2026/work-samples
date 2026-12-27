@@ -1,0 +1,33 @@
+# Puts call-check on the GitHub release page and in the official MCP Registry. Runs only when someone presses "Run workflow".
+name: Publish call-check
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+      - name: Check the file and its fingerprint
+        run: |
+          cd agent/call-check/
+          test "$(sha256sum call-check.mcpb | cut -d' ' -f1)" = "$(jq -r '.packages[0].fileSha256' server.json)"
+          test "$(node call-check.js --version)" = "$(jq -r .version server.json)"
+          node call-check.js --list > /dev/null
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="call-check-v$(jq -r .version agent/call-check/server.json)"
+          gh release view "$T" > /dev/null 2>&1 || gh release create "$T" agent/call-check/call-check.mcpb --title "$T" --notes-file agent/call-check/README.md
+      - name: Registry
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          cp agent/call-check/server.json server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

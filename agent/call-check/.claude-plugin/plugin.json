@@ -1,0 +1,19 @@
+{
+ "name": "call-check",
+ "displayName": "Why did this call drop?",
+ "version": "1.0.0",
+ "description": "Why did a browser video or voice call drop? Reads a webrtc-internals dump. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/work-samples/"
+ },
+ "homepage": "https://binchang2026.github.io/work-samples/",
+ "repository": "https://github.com/binchang2026/work-samples",
+ "keywords": [
+  "webrtc",
+  "webrtc-internals",
+  "video call",
+  "disconnect",
+  "support"
+ ]
+}

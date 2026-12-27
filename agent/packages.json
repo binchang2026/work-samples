@@ -144,6 +144,30 @@
     }
    ],
    "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "call-check",
+   "what": "Why a browser video or voice call dropped, from a webrtc-internals dump",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/call-check/call-check.js",
+   "file_sha256": "4b623701148d9356e26fd37972da5b6950cafc87871f5bc1a108c24bd2e893d9",
+   "schema": "https://binchang2026.github.io/work-samples/agent/call-check/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/call-check/",
+   "run": {
+    "mcp": "node call-check.js <folder>",
+    "one_call": "node call-check.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "check_call",
+     "what": "Read the dump Chrome or Edge saves from chrome://webrtc-internals after a bad video or voice call in the browser (Google Meet, Teams or Webex on the web, a contact centre, or your own WebRTC app). Says how often the call dropped, how long nothing really arrived (longer than the browser's own state admits), whether it healed alone or needed a restart, silent gaps nobody logged, packet loss, delay, the route (direct or relayed, UDP or TCP, Wi-Fi or cable), whether the computer or the line held the picture back, and what to look at first.",
+     "limits": "The webrtc-internals tab must be open before the call starts. Only calls in the browser: desktop apps do not appear there. Counters come once a second, so times are right to about a second. One dump shows one side of the call. Reads the current dump format (it begins with RTCStatsDump), not the older single JSON object. The dump holds network addresses; this tool does not return them."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
   }
  ]
 }

@@ -1,0 +1,179 @@
+{
+ "name": "call-check",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node call-check.js <folder>",
+  "one_call": "node call-check.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "check_call",
+   "title": "Why did this call drop or break up?",
+   "description": "Read the dump Chrome or Edge saves from chrome://webrtc-internals after a bad video or voice call in the browser (Google Meet, Teams or Webex on the web, a contact centre, or your own WebRTC app). Says how often the call dropped, how long nothing really arrived (longer than the browser's own state admits), whether it healed alone or needed a restart, silent gaps nobody logged, packet loss, delay, the route (direct or relayed, UDP or TCP, Wi-Fi or cable), whether the computer or the line held the picture back, and what to look at first.",
+   "limits": "The webrtc-internals tab must be open before the call starts. Only calls in the browser: desktop apps do not appear there. Counters come once a second, so times are right to about a second. One dump shows one side of the call. Reads the current dump format (it begins with RTCStatsDump), not the older single JSON object. The dump holds network addresses; this tool does not return them.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the dump: webrtc_internals_dump.txt or .gz"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "started": {
+      "type": "string"
+     },
+     "minutes_in_file": {
+      "type": "number"
+     },
+     "calls": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "connection": {
+         "type": "string"
+        },
+        "connected": {
+         "type": "boolean"
+        },
+        "seconds_to_connect": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "minutes_connected": {
+         "type": "number"
+        },
+        "drops": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        "silent_gaps_without_a_drop": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        "seconds_without_anything": {
+         "type": "number"
+        },
+        "route": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "receives_media": {
+         "type": "boolean"
+        },
+        "packets_lost_percent": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "bad_stretches": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        },
+        "other_side_lost_percent_worst": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "delay_ms": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "voice_filled_in_percent": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "picture_froze": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "sending_held_back_seconds": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "look_at_first": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       },
+       "required": [
+        "connection",
+        "connected",
+        "seconds_to_connect",
+        "minutes_connected",
+        "drops",
+        "silent_gaps_without_a_drop",
+        "seconds_without_anything",
+        "route",
+        "receives_media",
+        "packets_lost_percent",
+        "bad_stretches",
+        "other_side_lost_percent_worst",
+        "delay_ms",
+        "voice_filled_in_percent",
+        "picture_froze",
+        "sending_held_back_seconds",
+        "look_at_first"
+       ]
+      }
+     },
+     "connections_never_used": {
+      "type": "integer"
+     },
+     "lines_not_read": {
+      "type": "integer"
+     },
+     "not_visible": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "started",
+     "minutes_in_file",
+     "calls",
+     "connections_never_used",
+     "lines_not_read",
+     "not_visible"
+    ]
+   }
+  }
+ ]
+}
