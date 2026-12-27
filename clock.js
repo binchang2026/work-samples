@@ -89,7 +89,9 @@ function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind=
   for(const w of Object.values(P))if(w.pun.length)w.seg.push(...pair(w.pun));
   /* 同一段匯出兩次：同一個人同一天、上下班一分不差的是同一筆，只算一次（12/27 髒檔考試：加班費會變四倍） */
   let dup=0;for(const w of Object.values(P)){const K=new Set;w.seg=w.seg.filter(x=>{if(isNaN(x.s)&&isNaN(x.e))return true;const k=x.d+'|'+x.s+'|'+x.e;if(K.has(k)){dup++;return false}K.add(k);return true})}
-  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows,dup}}
+  /* 同一個時間有兩筆不一樣的班，而且不只一天：多半是兩個人同名、檔案又沒有工號，加班費會被加在一起（12/28） */
+  const twin=[];for(const w of Object.values(P)){const G=w.seg.filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),D2=new Set;for(let i=1;i<G.length;i++)if(G[i].s<G[i-1].e-5)D2.add(G[i].d);if(D2.size>1)twin.push([w.n,D2.size])}
+  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows,dup,twin}}
 /* 一筆一筆的打卡配成上班、下班。漏打的那一筆自己單獨一列，不硬配 */
 function pair(U){U=[...U].sort((a,b)=>a.t-b.t);const p=[];for(const u of U){const z=p[p.length-1];if(z&&u.t-z.t<=3&&(z.y===u.y||!u.y||!z.y)){z.y=z.y||u.y;continue}p.push({...u})}
   const n=p.length,F=Array(n+1).fill(1e9),W=Array(n+1).fill(0);F[0]=0;for(let i=1;i<=n;i++){F[i]=F[i-1]+5;W[i]=1;if(i>1){const a=p[i-2],b=p[i-1],g=b.t-a.t;if(g<=16*60&&a.y!=='o'&&b.y!=='i'){const c=F[i-2]+(((a.t%DAY)+DAY)%DAY<330?.3:0)+(Math.floor(a.t/DAY)!==Math.floor(b.t/DAY)?.1:0)+(g>13*60?.2:0);if(c<F[i]){F[i]=c;W[i]=2}}}}
