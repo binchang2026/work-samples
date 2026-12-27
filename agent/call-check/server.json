@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/work-samples/releases/download/call-check-v1.0.1/call-check.mcpb",
-   "fileSha256": "7872403bdbaca3c099a9725d9d47b838033d263229650ecf37a27c8d873817ae",
+   "fileSha256": "dd90179a22af03a177879b38918e517842a9d73b7855b50d8586d65f377dbb83",
    "transport": {
     "type": "stdio"
    }

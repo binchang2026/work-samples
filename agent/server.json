@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/work-samples/releases/download/money-check-v1.1.0/money-check.mcpb",
-   "fileSha256": "17f20cb007f94a0d7a7cba9577abae9393f0f61466a2bd0d06a31fce7114d26d",
+   "fileSha256": "7a85202b85e5dbe73250ffea37769e4d2028e3722cffb6f6943b774f433180b3",
    "transport": {
     "type": "stdio"
    }
