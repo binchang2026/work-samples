@@ -17,13 +17,15 @@ Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-ma
 /plugin install run-check --marketplace binchang2026/work-samples
 /plugin install flow-check --marketplace binchang2026/work-samples
 /plugin install call-check --marketplace binchang2026/work-samples
+/plugin install chip-check --marketplace binchang2026/work-samples
+/plugin install pay-days --marketplace binchang2026/work-samples
 /plugin install old-files --marketplace binchang2026/work-samples
 /plugin install money-check --marketplace binchang2026/work-samples
 ```
 
-`run-check` says why a session or a GitHub Actions run was slow. `flow-check` reads a CSV export and says between which steps orders, claims or tickets wait. `call-check` reads a webrtc-internals dump and says why a call in the browser dropped. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All five run on your computer and send nothing anywhere.
+`run-check` says why a session or a GitHub Actions run was slow. `flow-check` reads a CSV export and says between which steps orders, claims or tickets wait. `call-check` reads a webrtc-internals dump and says why a call in the browser dropped. `chip-check` reads Yosys, OpenROAD and LibreLane logs and says where a chip build spent its time. `pay-days` says how long suppliers wait for their money and why. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All seven run on your computer and send nothing anywhere.
 
-Tried with a real agent on 27 December 2026: Claude Haiku, seven questions in plain words, two of them in Chinese, no tool named ("Our customers say shipping takes forever. Where do the orders wait?"). It picked the right plugin seven times out of seven and answered each one correctly, for less than one US cent a question. The files were samples of ours, not a company's.
+Tried with a real agent on 27 December 2026, when there were five of them: Claude Haiku, seven questions in plain words, two of them in Chinese, no tool named ("Our customers say shipping takes forever. Where do the orders wait?"). It picked the right plugin seven times out of seven and answered each one correctly, for less than one US cent a question. The files were samples of ours, not a company's.
 
 ## For AI agents: invoice and payout checks over MCP
 
@@ -43,6 +45,14 @@ How to connect it and how it was tested: [agent/README.md](agent/README.md)
 ## For AI agents: why did this call drop?
 
 [`agent/call-check/`](agent/call-check/) reads the dump Chrome saves from `chrome://webrtc-internals`. We cut a real call for 7.0 seconds: Chrome's log says 0.4, this says 7.1.
+
+## For AI agents: where did this chip build spend its time?
+
+[`agent/chip-check/`](agent/chip-check/) reads the logs of Yosys, OpenROAD and LibreLane. On our own SHA-256 run it named the one line in the constraint file that stopped the routing.
+
+## For AI agents: how long do suppliers wait for their money?
+
+[`agent/pay-days/`](agent/pay-days/) reads an invoice list and says why payments were late, what another payment run would change, and the UK payment practices figures. Tested on made-up companies and five published reports.
 
 ## For AI agents: where did this run lose time?
 

@@ -52,6 +52,38 @@
    "homepage": "https://binchang2026.github.io/work-samples/"
   },
   {
+   "name": "chip-check",
+   "displayName": "Chip build time",
+   "source": "./agent/chip-check",
+   "description": "Where did a Yosys, OpenROAD or LibreLane chip build spend its time? Reads the logs. Offline.",
+   "category": "development",
+   "keywords": [
+    "eda",
+    "openroad",
+    "yosys",
+    "librelane",
+    "openlane",
+    "asic",
+    "runtime"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "pay-days",
+   "displayName": "Days to pay suppliers",
+   "source": "./agent/pay-days",
+   "description": "UK payment practices figures, why payments were late, and what another payment run changes. Offline.",
+   "category": "finance",
+   "keywords": [
+    "accounts payable",
+    "payment practices",
+    "late payment",
+    "uk",
+    "suppliers"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  },
+  {
    "name": "old-files",
    "displayName": "Open old database files",
    "source": {

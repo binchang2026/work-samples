@@ -1,0 +1,23 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/pay-days",
+ "title": "Days to pay suppliers",
+ "description": "UK payment practices figures, why payments were late, and what another payment run changes. Offline.",
+ "version": "0.2.0",
+ "websiteUrl": "https://binchang2026.github.io/work-samples/",
+ "repository": {
+  "url": "https://github.com/binchang2026/work-samples",
+  "source": "github",
+  "subfolder": "agent/pay-days"
+ },
+ "packages": [
+  {
+   "registryType": "mcpb",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/pay-days-v0.2.0/pay-days.mcpb",
+   "fileSha256": "50ac4dcc80d08d5ee5c8314f47cb8c2131997f0a1abaeb9ce7d366640e19dea0",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
+}

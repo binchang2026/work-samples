@@ -1,0 +1,195 @@
+{
+ "name": "chip-check",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node chip-check.js <folder>",
+  "one_call": "node chip-check.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "check_chip_run",
+   "title": "Where did this chip build spend its time?",
+   "description": "Read the logs of an open-source chip build (Yosys, OpenROAD, OpenROAD-flow-scripts, LibreLane): one log or the whole run folder. Says which step took longest, which steps ran more than once, how much synthesis time went to passes that changed nothing, how each detailed-routing pass did (seconds, design-rule violations left), how long the last tenth of the violations took, buffers added to repair hold, and what to look at first.",
+   "limits": "Routing times are whole seconds because OpenROAD prints them so. \"Changed nothing\" is what the synthesis pass itself printed, for seven kinds of clean-up pass, and needs a log made with yosys -t. Commercial tools (Synopsys, Cadence, Siemens) are not read. Several logs of one kind: the longest is shown in detail.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of one .log or .log.gz, or of the folder of one run"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "read": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "total_seconds": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "synthesis": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "wiring": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "hold_buffers_added": {
+      "type": "integer"
+     },
+     "other_logs_of_the_same_kind": {
+      "type": "integer"
+     },
+     "errors": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "look_at_first": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "files_without_times": {
+      "type": "integer"
+     },
+     "not_visible": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "read",
+     "total_seconds",
+     "steps",
+     "synthesis",
+     "wiring",
+     "hold_buffers_added",
+     "other_logs_of_the_same_kind",
+     "errors",
+     "look_at_first",
+     "files_without_times",
+     "not_visible"
+    ]
+   }
+  },
+  {
+   "name": "compare_chip_runs",
+   "title": "Did the change help?",
+   "description": "Read two runs of the same chip build, before and after one change, and say which steps got faster or slower, how the wiring passes and the hold buffers changed, and whether the comparison is fair (a run that stopped early is not faster).",
+   "limits": "It compares time only. Speed, area and power of the chip are in the reports of the flow, look there too.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "before": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the first run (folder or log)"
+     },
+     "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the second run"
+     }
+    },
+    "required": [
+     "before",
+     "after"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "seconds_before": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "seconds_after": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "seconds_saved_in_steps_both_runs_did": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "synthesis_seconds": {
+      "type": "object"
+     },
+     "wiring": {
+      "type": "object"
+     },
+     "hold_buffers_added": {
+      "type": "object"
+     },
+     "errors": {
+      "type": "object"
+     },
+     "read_with_care": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "seconds_before",
+     "seconds_after",
+     "seconds_saved_in_steps_both_runs_did",
+     "steps",
+     "synthesis_seconds",
+     "wiring",
+     "hold_buffers_added",
+     "errors",
+     "read_with_care"
+    ]
+   }
+  }
+ ]
+}

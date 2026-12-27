@@ -1,0 +1,23 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/chip-check",
+ "title": "Chip build time",
+ "description": "Where did a Yosys, OpenROAD or LibreLane chip build spend its time? Reads the logs. Offline.",
+ "version": "1.0.0",
+ "websiteUrl": "https://binchang2026.github.io/work-samples/",
+ "repository": {
+  "url": "https://github.com/binchang2026/work-samples",
+  "source": "github",
+  "subfolder": "agent/chip-check"
+ },
+ "packages": [
+  {
+   "registryType": "mcpb",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/chip-check-v1.0.0/chip-check.mcpb",
+   "fileSha256": "2d0a47754e90e2c40c15309525de07f1d6d6417df8dfc11017095718bb07c437",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
+}

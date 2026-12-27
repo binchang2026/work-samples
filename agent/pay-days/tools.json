@@ -1,0 +1,622 @@
+{
+ "name": "pay-days",
+ "version": "0.2.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node pay-days.js",
+  "one_call": "node pay-days.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "late_payments_from_csv",
+   "title": "Why do we pay suppliers late? (reads the CSV)",
+   "description": "Read a CSV list of supplier invoices as the accounting program exports it and say, in one call, how many were paid late, why (approved too late, approved in time but missed the payment run, disputed), the UK payment practices figures, and which of four changes would leave the fewest late, with the extra cash each needs. Finds the columns itself.",
+   "limits": "CSV only; save an Excel sheet as CSV first. One company, one currency. The replay never pays an invoice later than it was paid. Invoice amounts and numbers of odd rows come back, supplier names do not. Not legal advice.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the CSV"
+     },
+     "columns": {
+      "type": "object",
+      "description": "Only when the tool guessed wrong: its headings",
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "received": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "due": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "terms": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "approved": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "paid": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "amount": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       },
+       "disputed": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       }
+      },
+      "required": [],
+      "additionalProperties": false
+     },
+     "date_order": {
+      "type": "string",
+      "enum": [
+       "dmy",
+       "mdy"
+      ],
+      "description": "Only when the tool asks for it"
+     },
+     "terms_days": {
+      "type": "integer",
+      "description": "Agreed days to pay, only when the file has neither due date nor terms",
+      "minimum": 0,
+      "maximum": 365
+     },
+     "period_start": {
+      "type": "string",
+      "description": "First day of the reporting period. Default: the first day in the file",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "period_end": {
+      "type": "string",
+      "description": "Last day of the period. Default: the last payment in the file",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "approve_within_days": {
+      "type": "integer",
+      "description": "Default 5",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "try_weekday": {
+      "type": "string",
+      "description": "Default Friday",
+      "enum": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ]
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "read": {
+      "type": "object"
+     },
+     "figures_to_publish": {
+      "type": "object"
+     },
+     "counts": {
+      "type": "object"
+     },
+     "bands_add_to_100": {
+      "type": "boolean"
+     },
+     "why_late": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "where_the_days_go": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "payment_days_seen": {
+      "type": "object"
+     },
+     "if_paid_on_the_last_run_before_due": {
+      "type": "object"
+     },
+     "if_also_approved_in_time": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "if_paid_every_week_before_due": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "look_at_these": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "what_if_ranked": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "read",
+     "figures_to_publish",
+     "counts",
+     "bands_add_to_100",
+     "why_late",
+     "where_the_days_go",
+     "payment_days_seen",
+     "if_paid_on_the_last_run_before_due",
+     "if_also_approved_in_time",
+     "if_paid_every_week_before_due",
+     "look_at_these",
+     "what_if_ranked"
+    ]
+   }
+  },
+  {
+   "name": "payment_practices_report",
+   "title": "Payment days: what to publish and why it is late",
+   "description": "From a list of supplier invoices, work out the UK payment practices figures (average days to pay, 30/31-60/61+ day bands, percent and value not paid within terms, percent late due to dispute), then say why each late payment was late: approved too late, approved in time but missed the payment run, disputed. It also replays the same invoices on the same payment dates to show how many would stop being late, and what that costs in cash.",
+   "limits": "One legal entity, one currency, one period. Follows the UK guidance of 2 September 2025 as we read it: it is not legal advice, and supply chain finance, part payments and card clearing days must already be in the paid date. The replay never delays a payment, and adds payment dates only when try_weekday is given.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "period_start": {
+      "type": "string",
+      "description": "First day of the reporting period, 2027-01-01",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "period_end": {
+      "type": "string",
+      "description": "Last day of the reporting period",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "invoices": {
+      "type": "array",
+      "description": "Everything paid in the period and everything due in it, paid or not",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Invoice number, unique",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "received": {
+         "type": "string",
+         "description": "Day the invoice arrived, not the day it was keyed in",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "due": {
+         "type": "string",
+         "description": "Day payment is due under the agreed terms",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "paid": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Day the supplier got the money. null if unpaid"
+        },
+        "approved": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Day it was approved for payment. Leave out if not known"
+        },
+        "amount": {
+         "type": "number",
+         "description": "Amount, one currency",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "disputed": {
+         "type": "boolean",
+         "description": "true if held back because of a problem with the work or the invoice"
+        }
+       },
+       "required": [
+        "id",
+        "received",
+        "due",
+        "paid",
+        "amount"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 20000
+     },
+     "approve_within_days": {
+      "type": "integer",
+      "description": "Optional: also replay as if every invoice were approved within this many days of receipt",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "try_weekday": {
+      "type": "string",
+      "description": "Optional: also replay with one payment run every week on this day",
+      "enum": [
+       "Monday",
+       "Tuesday",
+       "Wednesday",
+       "Thursday",
+       "Friday"
+      ]
+     }
+    },
+    "required": [
+     "period_start",
+     "period_end",
+     "invoices"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "figures_to_publish": {
+      "type": "object"
+     },
+     "counts": {
+      "type": "object"
+     },
+     "bands_add_to_100": {
+      "type": "boolean"
+     },
+     "why_late": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "where_the_days_go": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "payment_days_seen": {
+      "type": "object"
+     },
+     "if_paid_on_the_last_run_before_due": {
+      "type": "object"
+     },
+     "if_also_approved_in_time": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "if_paid_every_week_before_due": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "look_at_these": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "figures_to_publish",
+     "counts",
+     "bands_add_to_100",
+     "why_late",
+     "where_the_days_go",
+     "payment_days_seen",
+     "if_paid_on_the_last_run_before_due",
+     "if_also_approved_in_time",
+     "if_paid_every_week_before_due",
+     "look_at_these"
+    ]
+   },
+   "example": {
+    "input": {
+     "period_start": "2027-01-01",
+     "period_end": "2027-01-31",
+     "approve_within_days": 5,
+     "try_weekday": "Friday",
+     "invoices": [
+      {
+       "id": "A1",
+       "received": "2026-12-07",
+       "approved": "2026-12-14",
+       "due": "2027-01-06",
+       "paid": "2027-01-15",
+       "amount": 1200
+      },
+      {
+       "id": "A2",
+       "received": "2026-12-10",
+       "approved": "2027-01-12",
+       "due": "2027-01-09",
+       "paid": "2027-01-15",
+       "amount": 800
+      },
+      {
+       "id": "A3",
+       "received": "2026-12-20",
+       "approved": "2026-12-22",
+       "due": "2027-01-19",
+       "paid": "2027-01-15",
+       "amount": 500
+      },
+      {
+       "id": "A4",
+       "received": "2026-12-01",
+       "approved": "2026-12-08",
+       "due": "2026-12-31",
+       "paid": "2026-12-31",
+       "amount": 900
+      }
+     ]
+    },
+    "output": {
+     "figures_to_publish": {
+      "average_days_to_pay": 34,
+      "percent_paid_within_30_days": 33,
+      "percent_paid_31_to_60_days": 67,
+      "percent_paid_61_days_or_more": 0,
+      "value_paid_within_30_days": 500,
+      "value_paid_31_to_60_days": 2000,
+      "value_paid_61_days_or_more": 0,
+      "percent_not_paid_within_terms": 67,
+      "value_not_paid_within_terms": 2000,
+      "percent_of_late_due_to_dispute": 0
+     },
+     "counts": {
+      "paid_in_period": 3,
+      "due_in_period": 3,
+      "due_and_late": 2,
+      "due_and_still_unpaid": 0
+     },
+     "bands_add_to_100": true,
+     "why_late": [
+      {
+       "code": "approved_too_late",
+       "reason": "approved after the due date, so no payment run could save it",
+       "invoices": 1,
+       "amount": 800,
+       "percent_of_late": 50
+      },
+      {
+       "code": "missed_the_run",
+       "reason": "approved in time and there was a payment date before it was due, but it was not in that run",
+       "invoices": 1,
+       "amount": 1200,
+       "percent_of_late": 50
+      }
+     ],
+     "where_the_days_go": {
+      "invoices": 3,
+      "receipt_to_approval": 14,
+      "approval_to_payment": 19.7
+     },
+     "payment_days_seen": {
+      "dates": 2,
+      "by_weekday": [
+       {
+        "day": "Thursday",
+        "dates": 1
+       },
+       {
+        "day": "Friday",
+        "dates": 1
+       }
+      ]
+     },
+     "if_paid_on_the_last_run_before_due": {
+      "late_invoices": 1,
+      "late_percent": 33,
+      "invoices_no_longer_late": 1,
+      "average_days_earlier_for_those": 15,
+      "average_extra_cash_out": 541.94
+     },
+     "if_also_approved_in_time": {
+      "approve_within_days": 5,
+      "late_invoices": 0,
+      "late_percent": 0,
+      "invoices_no_longer_late": 2,
+      "average_days_earlier_for_those": 15,
+      "average_extra_cash_out": 903.23
+     },
+     "if_paid_every_week_before_due": {
+      "weekday": "Friday",
+      "late_invoices": 1,
+      "late_percent": 33,
+      "invoices_no_longer_late": 1,
+      "average_days_earlier_for_those": 14,
+      "average_extra_cash_out": 541.94
+     },
+     "look_at_these": []
+    }
+   }
+  },
+  {
+   "name": "check_payment_report",
+   "title": "Does a published payment report hang together?",
+   "description": "Give the figures of one published UK payment practices report. Says which of them cannot all be true at once, for example 27% of payments late but a late value of 0.",
+   "limits": "It checks arithmetic only. A report that passes can still be wrong, and a finding with certain=false has an innocent explanation written next to it.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "average_days": {
+      "type": "number",
+      "description": "Average days to pay",
+      "minimum": 0,
+      "maximum": 2000
+     },
+     "percent_within_30": {
+      "type": "number",
+      "description": "Percent paid within 30 days",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "percent_31_to_60": {
+      "type": "number",
+      "description": "Percent paid in 31 to 60 days",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "percent_61_or_more": {
+      "type": "number",
+      "description": "Percent paid in 61 days or more",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "percent_not_paid_within_terms": {
+      "type": "number",
+      "description": "Percent of due payments not paid within agreed terms",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "percent_late_due_to_dispute": {
+      "type": "number",
+      "description": "Percent late due to dispute",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "value_not_paid_within_terms": {
+      "type": "number",
+      "description": "Value of payments not made within terms",
+      "minimum": 0,
+      "maximum": 10000000000000
+     },
+     "value_within_30": {
+      "type": "number",
+      "description": "Value paid within 30 days",
+      "minimum": 0,
+      "maximum": 10000000000000
+     },
+     "value_31_to_60": {
+      "type": "number",
+      "description": "Value paid in 31 to 60 days",
+      "minimum": 0,
+      "maximum": 10000000000000
+     },
+     "value_61_or_more": {
+      "type": "number",
+      "description": "Value paid in 61 days or more",
+      "minimum": 0,
+      "maximum": 10000000000000
+     },
+     "longest_terms_days": {
+      "type": "number",
+      "description": "Longest agreed payment period, days",
+      "minimum": 0,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "average_days",
+     "percent_within_30",
+     "percent_31_to_60",
+     "percent_61_or_more",
+     "percent_not_paid_within_terms"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "holds_together": {
+      "type": "boolean"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "certain": {
+         "type": "boolean"
+        },
+        "text": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "code",
+        "certain",
+        "text"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "holds_together",
+     "findings"
+    ]
+   },
+   "example": {
+    "input": {
+     "average_days": 40,
+     "percent_within_30": 60,
+     "percent_31_to_60": 30,
+     "percent_61_or_more": 10,
+     "percent_not_paid_within_terms": 20,
+     "value_not_paid_within_terms": 0
+    },
+    "output": {
+     "holds_together": false,
+     "findings": [
+      {
+       "code": "late_value_is_zero",
+       "certain": false,
+       "text": "20% of payments were late but the value of late payments is 0. The value is only required for financial years that began on or after 1 January 2025, so it may have been left empty; if it was required, one of the two is wrong"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

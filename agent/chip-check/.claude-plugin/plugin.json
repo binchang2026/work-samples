@@ -1,0 +1,21 @@
+{
+ "name": "chip-check",
+ "displayName": "Chip build time",
+ "version": "1.0.0",
+ "description": "Where did a Yosys, OpenROAD or LibreLane chip build spend its time? Reads the logs. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/work-samples/"
+ },
+ "homepage": "https://binchang2026.github.io/work-samples/",
+ "repository": "https://github.com/binchang2026/work-samples",
+ "keywords": [
+  "eda",
+  "openroad",
+  "yosys",
+  "librelane",
+  "openlane",
+  "asic",
+  "runtime"
+ ]
+}

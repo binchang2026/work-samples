@@ -173,6 +173,69 @@
     }
    ],
    "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "chip-check",
+   "what": "Where a Yosys, OpenROAD or LibreLane chip build spent its time",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/chip-check/chip-check.js",
+   "file_sha256": "0d8bd52076143543770f64d2bf5d3cb8220f8526b6d37bd8e2bf12c1576c286d",
+   "schema": "https://binchang2026.github.io/work-samples/agent/chip-check/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/chip-check/",
+   "run": {
+    "mcp": "node chip-check.js <folder>",
+    "one_call": "node chip-check.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "check_chip_run",
+     "what": "Read the logs of an open-source chip build (Yosys, OpenROAD, OpenROAD-flow-scripts, LibreLane): one log or the whole run folder. Says which step took longest, which steps ran more than once, how much synthesis time went to passes that changed nothing, how each detailed-routing pass did (seconds, design-rule violations left), how long the last tenth of the violations took, buffers added to repair hold, and what to look at first.",
+     "limits": "Routing times are whole seconds because OpenROAD prints them so. \"Changed nothing\" is what the synthesis pass itself printed, for seven kinds of clean-up pass, and needs a log made with yosys -t. Commercial tools (Synopsys, Cadence, Siemens) are not read. Several logs of one kind: the longest is shown in detail."
+    },
+    {
+     "name": "compare_chip_runs",
+     "what": "Read two runs of the same chip build, before and after one change, and say which steps got faster or slower, how the wiring passes and the hold buffers changed, and whether the comparison is fair (a run that stopped early is not faster).",
+     "limits": "It compares time only. Speed, area and power of the chip are in the reports of the flow, look there too."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "pay-days",
+   "what": "How long suppliers wait for their money and why, UK payment practices figures",
+   "version": "0.2.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/pay-days/pay-days.js",
+   "file_sha256": "6192cb2068dc80e3c740dba6a4a769e68e5e254d5afc53a3f9a6408dff16e37d",
+   "schema": "https://binchang2026.github.io/work-samples/agent/pay-days/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/pay-days/",
+   "run": {
+    "mcp": "node pay-days.js",
+    "one_call": "node pay-days.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "late_payments_from_csv",
+     "what": "Read a CSV list of supplier invoices as the accounting program exports it and say, in one call, how many were paid late, why (approved too late, approved in time but missed the payment run, disputed), the UK payment practices figures, and which of four changes would leave the fewest late, with the extra cash each needs. Finds the columns itself.",
+     "limits": "CSV only; save an Excel sheet as CSV first. One company, one currency. The replay never pays an invoice later than it was paid. Invoice amounts and numbers of odd rows come back, supplier names do not. Not legal advice."
+    },
+    {
+     "name": "payment_practices_report",
+     "what": "From a list of supplier invoices, work out the UK payment practices figures (average days to pay, 30/31-60/61+ day bands, percent and value not paid within terms, percent late due to dispute), then say why each late payment was late: approved too late, approved in time but missed the payment run, disputed. It also replays the same invoices on the same payment dates to show how many would stop being late, and what that costs in cash.",
+     "limits": "One legal entity, one currency, one period. Follows the UK guidance of 2 September 2025 as we read it: it is not legal advice, and supply chain finance, part payments and card clearing days must already be in the paid date. The replay never delays a payment, and adds payment dates only when try_weekday is given."
+    },
+    {
+     "name": "check_payment_report",
+     "what": "Give the figures of one published UK payment practices report. Says which of them cannot all be true at once, for example 27% of payments late but a late value of 0.",
+     "limits": "It checks arithmetic only. A report that passes can still be wrong, and a finding with certain=false has an innocent explanation written next to it."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
   }
  ]
 }

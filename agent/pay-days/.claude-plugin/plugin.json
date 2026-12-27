@@ -1,0 +1,19 @@
+{
+ "name": "pay-days",
+ "displayName": "Days to pay suppliers",
+ "version": "0.2.0",
+ "description": "UK payment practices figures, why payments were late, and what another payment run changes. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/work-samples/"
+ },
+ "homepage": "https://binchang2026.github.io/work-samples/",
+ "repository": "https://github.com/binchang2026/work-samples",
+ "keywords": [
+  "accounts payable",
+  "payment practices",
+  "late payment",
+  "uk",
+  "suppliers"
+ ]
+}
