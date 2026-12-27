@@ -22,3 +22,4 @@ Four finished samples with fictional or public sample companies.
 - https://github.com/binchang2026/work-samples/tree/main/agent : how to connect and how it was checked
 - https://binchang2026.github.io/work-samples/agent/run-check/run-check.js : where did an AI agent run or a CI pipeline lose time? Reads Claude Code session files, OpenTelemetry traces (OTLP JSON, gen_ai spans) and GitHub Actions jobs JSON; returns the share of time per tool and for the model, slowest steps, failures, calls asked twice, what to fix first, and a before/after comparison. Names, times and sizes only. One Node file, no packages, no network, free to use. Command line: `node run-check.js --call check_run '{"path":"/path/to/log"}'`
 - https://binchang2026.github.io/work-samples/agent/run-check/tools.json : input schema, output schema and limits
+- https://binchang2026.github.io/work-samples/agent/packages.json : all our agent tools in one list, with file, fingerprint, tools and limits

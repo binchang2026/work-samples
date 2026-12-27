@@ -1,0 +1,115 @@
+{
+ "publisher": "Bin Chang",
+ "contact": "https://binchang2026.github.io/open-old-files/author.html",
+ "updated": "2026-12-27",
+ "note": "Each file runs on the caller's own computer. No account, no key, no network.",
+ "packages": [
+  {
+   "name": "old-files",
+   "what": "Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
+   "file_sha256": "89dae333decfb4c895621b4f978b19d994b09d428f84c94e3dc02b4547993b21",
+   "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
+   "source": "https://github.com/binchang2026/open-old-files/tree/main/agent/",
+   "run": {
+    "mcp": "node old-files.js <folder>",
+    "one_call": "node old-files.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "list_tables",
+     "what": "What is inside old database files: dBase, FoxPro, Clipper (.dbf), Paradox (.db) and Access 97 to 2019 (.mdb, .accdb). Takes one file, a folder or a .zip. Gives tables, row counts, columns and the character set.",
+     "limits": "Tables only: no forms, queries or reports. Up to 500 MB a file."
+    },
+    {
+     "name": "read_rows",
+     "what": "Read rows as text, page by page, to look at the data before converting it.",
+     "limits": "Every value comes back as text; dates as YYYY-MM-DD. A cell over 2,000 characters is cut here, not in convert_to_csv. Rows the old program marked as deleted are listed in deleted_row_numbers."
+    },
+    {
+     "name": "convert_to_csv",
+     "what": "Write each table as a UTF-8 CSV file and report every damaged or doubtful value found. The old files are not changed.",
+     "limits": "Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text."
+    },
+    {
+     "name": "fix_text_encoding",
+     "what": "For a .txt or .csv that shows strange characters: works out the old character set (Chinese, Japanese, Korean, Russian, Central European, Greek, Turkish, Hebrew, Arabic, Thai and more) and can save a UTF-8 copy.",
+     "limits": "Works on the original bytes. If a program already saved the garbled text as UTF-8, the damage is in the file and this cannot undo it. Up to 100 MB."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/open-old-files/"
+  },
+  {
+   "name": "money-check",
+   "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
+   "file_sha256": "98008e744f8bfe51f9c4114f2538d0a802d471a01fea7f5f1da0cc27a3349b19",
+   "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
+   "run": {
+    "mcp": "node money-check.js <folder>",
+    "one_call": "node money-check.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "check_supplier_invoices",
+     "what": "Compare supplier invoice lines with purchase orders and goods received, and say which money to ask about before paying: price too high, more than ordered, not received yet, billed twice, unknown order, wrong arithmetic. Every questioned cent gets one reason.",
+     "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It finds what the papers show; a person decides whether to pay."
+    },
+    {
+     "name": "check_table_totals",
+     "what": "Check a table copied from a PDF, scan, spreadsheet or report: column totals, subtotals, and rows such as quantity x price = amount. When something is off, it works out which single cell would explain it and what the number should be. Good after reading a table with OCR or a language model.",
+     "limits": "Total rows are found by a label such as Total, Subtotal, 合計, 小計. Send the whole table: if it began on an earlier page, the total will not fit. A total that fits no sum, such as an average, is listed in totals_not_understood and not judged. Small differences that rounding can cause are counted, not called wrong. adds_up is null when there was nothing to check. A table can add up and still be wrong in a name, a date or two errors that cancel out."
+    },
+    {
+     "name": "match_payment_to_invoices",
+     "what": "A customer paid one amount. Find every set of open invoices that adds up to it, and say plainly when more than one set fits.",
+     "limits": "One customer, one currency. If the answer is \"several\", do not pick one: ask the customer or look at the payment note. Shows the first 10 ways and stops after 200 ways or 3 million steps; every_way_was_tried says so."
+    },
+    {
+     "name": "match_payouts_to_orders",
+     "what": "Compare a web shop's order export (CSV) with the payment company's payout or transaction export (CSV), such as Shopify, Stripe, PayPal or ECPay. Finds paid orders with no payment, different amounts, double charges, disputes, refunds and high fees, and explains every step from sales to payout.",
+     "limits": "CSV only, one file each, up to 50 MB. Columns are found by their names: check columns_used first. If currencies_mixed is true the totals mean nothing: split the file. It does not look at the bank account."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "run-check",
+   "what": "Where an AI agent run or CI pipeline lost time, and whether a change helped",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
+   "file_sha256": "801be7f2f751a12bc7f452a13f39e5ae09b30b3d5671e4af7e0cb00dc0330309",
+   "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/run-check/",
+   "run": {
+    "mcp": "node run-check.js <folder>",
+    "one_call": "node run-check.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "check_run",
+     "what": "Read the log of an AI agent run or a CI pipeline and say where the time went: the model or which tool, the slowest steps, what failed, which calls were asked twice word for word, how many trips to the model, what was read, and what to fix first with an estimate. Reads Claude Code session files (.jsonl), OpenTelemetry traces (OTLP JSON, gen_ai spans) and GitHub Actions jobs JSON.",
+     "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise."
+    },
+    {
+     "name": "compare_runs",
+     "what": "Compare two logs of the same kind, before and after a change: minutes per task, failures, repeated calls, trips to the model, text read, and how the shares of time moved.",
+     "limits": "The two logs should hold the same kind of work. enough_to_judge is false below 5 tasks on either side: then a difference can be luck."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
+  }
+ ]
+}
