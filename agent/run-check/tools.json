@@ -1,0 +1,392 @@
+{
+ "name": "run-check",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node run-check.js <folder>",
+  "one_call": "node run-check.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "check_run",
+   "title": "Where did this agent run lose time?",
+   "description": "Read the log of an AI agent run or a CI pipeline and say where the time went: the model or which tool, the slowest steps, what failed, which calls were asked twice word for word, how many trips to the model, what was read, and what to fix first with an estimate. Reads Claude Code session files (.jsonl), OpenTelemetry traces (OTLP JSON, gen_ai spans) and GitHub Actions jobs JSON.",
+   "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of one log file, or a folder of them"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "claude-code",
+       "opentelemetry",
+       "github-actions"
+      ],
+      "description": "Only needed for a folder that mixes kinds of logs"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "log": {
+      "type": "string"
+     },
+     "tasks": {
+      "type": "integer"
+     },
+     "total_minutes": {
+      "type": "number"
+     },
+     "middle_task_minutes": {
+      "type": "number"
+     },
+     "where_time_went": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "times": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "minutes": {
+         "type": "number"
+        },
+        "percent": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "what",
+        "times",
+        "minutes",
+        "percent"
+       ]
+      }
+     },
+     "slowest_steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "step": {
+         "type": "string"
+        },
+        "minutes": {
+         "type": "number"
+        },
+        "started": {
+         "type": "string"
+        },
+        "log_line": {
+         "type": "integer"
+        },
+        "file": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "step",
+        "minutes",
+        "started"
+       ]
+      }
+     },
+     "failed": {
+      "type": "object",
+      "properties": {
+       "times": {
+        "type": "integer"
+       },
+       "minutes": {
+        "type": "number"
+       },
+       "in": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "step": {
+           "type": "string"
+          },
+          "times": {
+           "type": "integer"
+          },
+          "minutes": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "step",
+          "times",
+          "minutes"
+         ]
+        }
+       }
+      },
+      "required": [
+       "times",
+       "minutes",
+       "in"
+      ]
+     },
+     "same_call_again": {
+      "type": "object",
+      "properties": {
+       "times": {
+        "type": "integer"
+       },
+       "minutes": {
+        "type": "number"
+       },
+       "in": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "step": {
+           "type": "string"
+          },
+          "times": {
+           "type": "integer"
+          },
+          "minutes": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "step",
+          "times",
+          "minutes"
+         ]
+        }
+       },
+       "checked": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "times",
+       "minutes",
+       "in",
+       "checked"
+      ]
+     },
+     "model_trips": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "text_read": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "fix_first": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "may_save_minutes": {
+         "type": "number"
+        },
+        "basis": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "what",
+        "may_save_minutes",
+        "basis"
+       ]
+      }
+     },
+     "not_visible": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "left_out": {
+      "type": "object",
+      "properties": {
+       "steps_without_usable_times": {
+        "type": "integer"
+       },
+       "unfinished_steps": {
+        "type": "integer"
+       },
+       "unreadable_lines": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "steps_without_usable_times",
+       "unfinished_steps",
+       "unreadable_lines"
+      ]
+     }
+    },
+    "required": [
+     "log",
+     "tasks",
+     "total_minutes",
+     "middle_task_minutes",
+     "where_time_went",
+     "slowest_steps",
+     "failed",
+     "same_call_again",
+     "model_trips",
+     "text_read",
+     "fix_first",
+     "not_visible",
+     "left_out"
+    ]
+   }
+  },
+  {
+   "name": "compare_runs",
+   "title": "Did the change help?",
+   "description": "Compare two logs of the same kind, before and after a change: minutes per task, failures, repeated calls, trips to the model, text read, and how the shares of time moved.",
+   "limits": "The two logs should hold the same kind of work. enough_to_judge is false below 5 tasks on either side: then a difference can be luck.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "before": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Log file or folder from before the change"
+     },
+     "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Log file or folder from after the change"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "claude-code",
+       "opentelemetry",
+       "github-actions"
+      ],
+      "description": "Only needed for a folder that mixes kinds of logs"
+     }
+    },
+    "required": [
+     "before",
+     "after"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "log": {
+      "type": "string"
+     },
+     "tasks": {
+      "type": "object",
+      "properties": {
+       "before": {
+        "type": "integer"
+       },
+       "after": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "before",
+       "after"
+      ]
+     },
+     "numbers": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "before": {
+         "type": "number"
+        },
+        "after": {
+         "type": "number"
+        },
+        "change_percent": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "what",
+        "before",
+        "after",
+        "change_percent"
+       ]
+      }
+     },
+     "share_of_time": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "what": {
+         "type": "string"
+        },
+        "before_percent": {
+         "type": "number"
+        },
+        "after_percent": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "what",
+        "before_percent",
+        "after_percent"
+       ]
+      }
+     },
+     "enough_to_judge": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "log",
+     "tasks",
+     "numbers",
+     "share_of_time",
+     "enough_to_judge"
+    ]
+   }
+  }
+ ]
+}

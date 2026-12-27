@@ -1,0 +1,53 @@
+# run-check: where did this AI agent run lose time? (Claude Code sessions, OpenTelemetry traces, GitHub Actions)
+
+An agent run or a CI pipeline already writes down every step it takes. This tool reads that log and says where the time went and what to fix first. One file, Node 18 or newer, no packages, no network. Only names, times and sizes come back, never what was said or read.
+
+| Tool | Question it answers |
+|---|---|
+| `check_run` | Where did the time go: the model, or which tool? Which step was slowest, what failed, which call was asked twice word for word? What should I fix first? |
+| `compare_runs` | I changed something. Did it help? |
+
+It reads:
+
+- **Claude Code** session files (`~/.claude/projects/<project>/*.jsonl`)
+- **OpenTelemetry** traces in OTLP JSON, with the `gen_ai` names for model calls and tools
+- **GitHub Actions** jobs JSON (`gh api repos/OWNER/REPO/actions/runs/RUN_ID/jobs > run.json`)
+
+## Use it
+
+```
+curl -O https://binchang2026.github.io/work-samples/agent/run-check/run-check.js
+node run-check.js --call check_run '{"path":"/home/me/.claude/projects/my-project"}'
+node run-check.js --call compare_runs '{"before":"/logs/last-week","after":"/logs/this-week"}'
+```
+
+As an MCP server, limited to the folders you name:
+
+```json
+{"mcpServers":{"run-check":{"command":"node","args":["/path/to/run-check.js","/path/to/logs"]}}}
+```
+
+Inputs, outputs and limits: `https://binchang2026.github.io/work-samples/agent/run-check/tools.json`
+
+## Two things most counts get wrong
+
+- **Tools that run side by side.** Three tools running for the same minute are one minute, not three. The minute is shared between them, so the shares never add up to more than 100%.
+- **The same tool twice is not a repeat.** Only a call with exactly the same input, in the same task, counts as asked again.
+
+## First real use
+
+Our own two small websites, published 52 times in a few days. The log said: a third of the time the jobs were waiting for a machine, and 30% went into building with Jekyll, a program that turns Markdown into web pages. Our pages are finished HTML, so that build did nothing for us. We added one empty file named `.nojekyll`. Both Jekyll steps, 14 seconds every time, are gone. Only a few runs since then, so the total is not judged yet; `compare_runs` says so itself.
+
+The second log was the Claude Code session that wrote this tool: the slowest step was a page test left running in the foreground until it hit the two-minute limit. It runs in the background now.
+
+## How it was checked
+
+A second program, written separately, counted time tick by tick on 840 random logs with 43,570 steps in all three formats: no difference. A trace written by the real OpenTelemetry SDK was read correctly. 150 damaged logs gave an answer or a clear refusal. With a marker hidden in every text of a session, the marker never came back. Real logs so far: one Claude Code session and 52 GitHub Actions runs, all ours.
+
+## Limits
+
+It sees time, not quality: whether the answer was right, or whether a step was needed at all, is not in the log. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise.
+
+Want someone to go through your agent's runs and cut the waste with you? [Leave a message](https://binchang2026.github.io/work-samples/).
+
+Free to use. © Bin Chang, industrial engineer.
