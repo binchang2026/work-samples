@@ -7,11 +7,11 @@
   {
    "name": "old-files",
    "what": "Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
-   "file_sha256": "c863ce786569d6b8ccbcfcb60d5e94f8063449887b1eb8fff59c47b93a55acc0",
+   "file_sha256": "312c44c4e7e11bcd08d15dfc689ff8b400daf17e63baca6bc9d517a961fb2f8e",
    "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
    "source": "https://github.com/binchang2026/open-old-files/tree/main/agent/",
    "run": {
