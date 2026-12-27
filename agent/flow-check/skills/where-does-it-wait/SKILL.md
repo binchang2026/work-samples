@@ -18,6 +18,10 @@ One file, Node 18 or newer, no network. It only reads the export.
    ```
    One row per order with several dates: use `"date_columns":["Order date","Shipped","Invoiced","Paid"]` in place of `step` and `time`.
    A planned date nobody waits for, such as the day of a trip: put it in `leave_out`.
+   If the answer has `maybe_one_step`, those names look like one step written in different ways. Until they are joined, the times and the repeats are wrong. Call again with them, and tell the user which names you joined:
+   ```
+   node "${CLAUDE_PLUGIN_ROOT}/flow-check.js" --call find_waiting '{"path":"/full/path/export.csv","same_steps":[["Inspect","Inspect (QC)"]]}'
+   ```
 3. After a change:
    ```
    node "${CLAUDE_PLUGIN_ROOT}/flow-check.js" --call compare_periods '{"path":"/full/path/export.csv","split_at":"2027-03-01"}'

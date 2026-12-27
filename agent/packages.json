@@ -119,11 +119,11 @@
   {
    "name": "flow-check",
    "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "113ec372883e5896a43dd27cdcd1cab4cec2774da113c7dc324000bb3a8c1676",
+   "file_sha256": "b06b3979373601500b6089ab74af27da5cbc1c6f2b2fe4ab06dca1cb049b13d0",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {

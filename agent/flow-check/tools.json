@@ -1,6 +1,6 @@
 {
  "name": "flow-check",
- "version": "1.0.0",
+ "version": "1.1.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -51,6 +51,15 @@
       "type": "array",
       "items": {
        "type": "object"
+      }
+     },
+     "maybe_one_step": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
       }
      },
      "date_order": {
@@ -147,6 +156,21 @@
       "minItems": 1,
       "maxItems": 60
      },
+     "same_steps": {
+      "type": "array",
+      "description": "Steps that are one step under different names, for example [[\"Inspect\",\"Inspect (QC)\"]]. Each group counts as its first name",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 300
+       },
+       "minItems": 2,
+       "maxItems": 20
+      },
+      "minItems": 1,
+      "maxItems": 20
+     },
      "date_order": {
       "type": "string",
       "enum": [
@@ -176,6 +200,18 @@
    "outputSchema": {
     "type": "object",
     "properties": {
+     "read_this_first": {
+      "type": "string"
+     },
+     "maybe_one_step": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     },
      "read": {
       "type": "object"
      },
@@ -388,6 +424,21 @@
       },
       "minItems": 1,
       "maxItems": 60
+     },
+     "same_steps": {
+      "type": "array",
+      "description": "Steps that are one step under different names, for example [[\"Inspect\",\"Inspect (QC)\"]]. Each group counts as its first name",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 300
+       },
+       "minItems": 2,
+       "maxItems": 20
+      },
+      "minItems": 1,
+      "maxItems": 20
      },
      "date_order": {
       "type": "string",
