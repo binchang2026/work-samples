@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/money-check",
  "title": "Invoice and payout checks",
  "description": "Three-way invoice match, payments, shop payouts, and does this table add up. Offline.",
- "version": "1.1.1",
+ "version": "1.1.2",
  "websiteUrl": "https://binchang2026.github.io/work-samples/",
  "repository": {
   "url": "https://github.com/binchang2026/work-samples",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/work-samples/releases/download/money-check-v1.1.1/money-check.mcpb",
-   "fileSha256": "771c6ac81bb65447822bff2a572353ad8398490560b7bd37b74b9f1e8444f7c3",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/money-check-v1.1.2/money-check.mcpb",
+   "fileSha256": "bb983d383358e3c3017704a2deff5b41f81e0c6683dfbfbbe00c1c9fe6ae8724",
    "transport": {
     "type": "stdio"
    }

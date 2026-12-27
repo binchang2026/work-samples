@@ -1,6 +1,6 @@
 {
  "name": "money-check",
- "version": "1.1.1",
+ "version": "1.1.2",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -698,6 +698,9 @@
       ],
       "additionalProperties": false
      },
+     "rows_exported_twice_counted_once": {
+      "type": "integer"
+     },
      "rows_not_read": {
       "type": "array",
       "items": {
@@ -720,6 +723,7 @@
      "receipts_were_checked",
      "columns_used",
      "rows",
+     "rows_exported_twice_counted_once",
      "rows_not_read",
      "tax_taken_out"
     ]
