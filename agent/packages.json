@@ -7,11 +7,11 @@
   {
    "name": "old-files",
    "what": "Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text",
-   "version": "1.0.3",
+   "version": "1.0.4",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
-   "file_sha256": "161872ff14f6336bf75ca728773c72a34d8d13b7a6316ac911b50a7fd434eb92",
+   "file_sha256": "c348c321b0bcdfe7dcc4457289a1048c26369b1b3034225aa844cf688f676ff1",
    "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
    "source": "https://github.com/binchang2026/open-old-files/tree/main/agent/",
    "run": {
@@ -33,7 +33,7 @@
     {
      "name": "convert_to_csv",
      "what": "Write each table as a UTF-8 CSV file and report every damaged or doubtful value found. The old files are not changed.",
-     "limits": "Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text."
+     "limits": "The CSV starts with a byte order mark, which Excel needs; drop it (\\uFEFF) before you parse the file. Pictures and other binary cells become a note such as <binary 120 bytes>. A CSV opened in Excel by double click can lose leading zeros: import those columns as text."
     },
     {
      "name": "fix_text_encoding",
