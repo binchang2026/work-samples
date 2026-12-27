@@ -110,6 +110,40 @@
     }
    ],
    "for_people": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "flow-check",
+   "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
+   "version": "1.0.0",
+   "license": "Free to use. (c) Bin Chang",
+   "price": "free",
+   "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
+   "file_sha256": "ef5167e0e8b89072e4c4b48f08ddf2fe39b9a8ef822fcd221c7c9a175bd29153",
+   "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
+   "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
+   "run": {
+    "mcp": "node flow-check.js <folder>",
+    "one_call": "node flow-check.js --call <tool> '<json>'",
+    "needs": "Node 18 or newer, no packages, no network"
+   },
+   "tools": [
+    {
+     "name": "look_at_log",
+     "what": "Look at a CSV exported from an ERP, ticket, claims, repair or production system (or an XES event log) before measuring it: columns, which ones are dates, the steps and how often each occurs, whether 10/05/2026 is day or month first, and a suggestion for find_waiting.",
+     "limits": "CSV and XES only; save an Excel sheet as CSV first. Two example values per column come back. The suggestion is a guess: check it with the user."
+    },
+    {
+     "name": "find_waiting",
+     "what": "From a CSV or XES export: how long a case takes from first to last step, between which two steps the time goes, how many cases had a step done again and what that costs, the slowest cases, and what to look at first. Works with one time per step, with start and end, or with one row per order and several date columns (ordered, shipped, invoiced, paid).",
+     "limits": "With one time per step nobody can tell work from waiting; the answer then gives the time between steps and says so. Nights, weekends and holidays are counted. Cases still open at the export look shorter than they are. A long gap shows where to go and ask, not who is at fault. Times without a time zone are taken as one zone."
+    },
+    {
+     "name": "compare_periods",
+     "what": "The same measurement for two files, or for one file split at a date: days per case, cases with a step done again, and the time between steps, before and after.",
+     "limits": "enough_to_judge is false below 20 cases on either side: then a difference can be luck. Cases still open make the later period look faster."
+    }
+   ],
+   "for_people": "https://binchang2026.github.io/work-samples/"
   }
  ]
 }

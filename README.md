@@ -15,11 +15,12 @@ Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-ma
 
 ```
 /plugin install run-check --marketplace binchang2026/work-samples
+/plugin install flow-check --marketplace binchang2026/work-samples
 /plugin install old-files --marketplace binchang2026/work-samples
 /plugin install money-check --marketplace binchang2026/work-samples
 ```
 
-`run-check` says why a session or a GitHub Actions run was slow. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All three run on your computer and send nothing anywhere.
+`run-check` says why a session or a GitHub Actions run was slow. `flow-check` reads a CSV export and says between which steps orders, claims or tickets wait. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All four run on your computer and send nothing anywhere.
 
 ## For AI agents: invoice and payout checks over MCP
 
@@ -31,6 +32,10 @@ node money-check.js --call match_payment_to_invoices '{"payment":29970,"open_inv
 ```
 
 How to connect it and how it was tested: [agent/README.md](agent/README.md)
+
+## For AI agents: where do orders, claims and tickets wait?
+
+[`agent/flow-check/`](agent/flow-check/) reads the CSV that an ERP, ticket, repair or claims system exports. It says how long a case takes, between which two steps the days go, how many were done again, which were slowest, and whether a change helped. It does not guess what nobody can know from a log.
 
 ## For AI agents: where did this run lose time?
 

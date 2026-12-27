@@ -1,0 +1,62 @@
+# flow-check: where do orders, claims and tickets wait? (CSV export in, answer out)
+
+Your ERP, ticket, claims, repair or production system can already export who did which step and when. This tool reads that export and says between which two steps the days go, how many cases had to be done again and what that costs, which cases were slowest, and where to go and look first. One file, Node 18 or newer, no packages, no network. The file stays on your computer.
+
+| Tool | Question it answers |
+|---|---|
+| `look_at_log` | What is in this export? Which column is the case, the step, the date? Is 10/05/2026 in May or in October? |
+| `find_waiting` | How long does a case take, and between which steps does the time go? How many were done again? Which cases were slowest? |
+| `compare_periods` | We changed something on 1 March. Did it help? |
+
+## Use it
+
+**Claude Code:** one line, then ask "where do our orders wait?" and name the file:
+
+```
+/plugin install flow-check --marketplace binchang2026/work-samples
+```
+
+**Command line:**
+
+```
+curl -O https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js
+node flow-check.js --call look_at_log '{"path":"/data/orders.csv"}'
+node flow-check.js --call find_waiting '{"path":"/data/orders.csv","case":"Order No","step":"Status","time":"Changed at"}'
+node flow-check.js --call compare_periods '{"path":"/data/orders.csv","split_at":"2027-03-01"}'
+```
+
+**MCP server**, limited to the folders you name:
+
+```json
+{"mcpServers":{"flow-check":{"command":"node","args":["/path/to/flow-check.js","/path/to/exports"]}}}
+```
+
+Inputs, outputs and limits: `https://binchang2026.github.io/work-samples/agent/flow-check/tools.json`
+
+## Which exports work
+
+- **One row per step:** order number, status, time. With a start and an end column it also separates work from waiting.
+- **One row per order with several dates:** ordered, shipped, invoiced, paid. Name them in `date_columns`.
+- **XES**, the format process mining programs share, also as .gz.
+
+CSV with comma, semicolon or tab; UTF-8, UTF-16, Big5 or GBK. Dates such as 2026-05-10, 10/05/2026, 5/10/2026 3:36 PM, 10-May-2026, 115/05/10 (Taiwan) and 下午 03:36. An Excel sheet has to be saved as CSV first.
+
+## What it refuses to guess
+
+- **Work or waiting.** Most office systems write one time per step, when it was finished. Nobody can tell work from waiting then. The answer gives the time between steps and says so.
+- **Day or month.** When nothing in the file decides whether 10/05/2026 is May or October, it asks. When a file mixes both, it stops.
+- **Bad rows.** They are counted and listed with the reason, never repaired quietly.
+
+## How it was checked
+
+300 made-up exports in twelve date formats, with ten sets of column names like those in common systems, were worked out a second time by a program written separately: no difference. 80 more with one row per order: no difference. On six public logs with 5,725 to 561,470 steps, from two real processes (road traffic fines, hospital cases) and two teaching examples, the number of cases and the time of the middle case matched a second program. On the largest one every pair of steps matched too. 300 damaged files gave an answer or a clear refusal, with no crash. No company has sent its own export yet, so check the first answer against a few orders you know.
+
+## Limits
+
+Nights, weekends and holidays count as time. Cases still open when the file was exported look shorter than they are. A long gap shows where to go and ask. It does not say who is at fault.
+
+Want someone to go through it with you? Bin Chang has improved factory lines for ten years, and an order that waits for a signature is the same problem as a shoe that waits for the next machine. [Leave a message](https://binchang2026.github.io/work-samples/?s=agent), asking is free.
+
+中文：把 ERP、工單、維修、報帳系統匯出的 CSV 交給它，會說時間卡在哪兩步中間、幾張單重做、哪幾張最慢、先去哪裡看。檔案不離開你的電腦。
+
+Free to use. © Bin Chang, industrial engineer.

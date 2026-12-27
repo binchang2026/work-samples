@@ -1,0 +1,20 @@
+{
+ "name": "flow-check",
+ "displayName": "Where do orders and claims wait?",
+ "version": "1.0.0",
+ "description": "Where do orders, claims or tickets wait? Reads a CSV export or XES event log. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/work-samples/"
+ },
+ "homepage": "https://binchang2026.github.io/work-samples/",
+ "repository": "https://github.com/binchang2026/work-samples",
+ "keywords": [
+  "process mining",
+  "lead time",
+  "bottleneck",
+  "ERP",
+  "workflow",
+  "csv"
+ ]
+}

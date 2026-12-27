@@ -1,0 +1,23 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/flow-check",
+ "title": "Where do orders and claims wait?",
+ "description": "Where do orders, claims or tickets wait? Reads a CSV export or XES event log. Offline.",
+ "version": "1.0.0",
+ "websiteUrl": "https://binchang2026.github.io/work-samples/",
+ "repository": {
+  "url": "https://github.com/binchang2026/work-samples",
+  "source": "github",
+  "subfolder": "agent/flow-check"
+ },
+ "packages": [
+  {
+   "registryType": "mcpb",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/flow-check-v1.0.0/flow-check.mcpb",
+   "fileSha256": "fcdaff7c1814b93c57b97a4e373a3b2367a777cdf102b56e88ac148910ff6c3a",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
+}

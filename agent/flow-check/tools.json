@@ -1,0 +1,439 @@
+{
+ "name": "flow-check",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node flow-check.js <folder>",
+  "one_call": "node flow-check.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "look_at_log",
+   "title": "What is in this export?",
+   "description": "Look at a CSV exported from an ERP, ticket, claims, repair or production system (or an XES event log) before measuring it: columns, which ones are dates, the steps and how often each occurs, whether 10/05/2026 is day or month first, and a suggestion for find_waiting.",
+   "limits": "CSV and XES only; save an Excel sheet as CSV first. Two example values per column come back. The suggestion is a guess: check it with the user.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of a .csv, .txt, .tsv, .xes or .gz of one of these"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "shape": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "integer"
+     },
+     "columns": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "suggestion": {
+      "type": "object"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "date_order": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "shape",
+     "rows",
+     "columns",
+     "suggestion",
+     "steps",
+     "date_order"
+    ]
+   }
+  },
+  {
+   "name": "find_waiting",
+   "title": "Where do orders, claims or tickets wait?",
+   "description": "From a CSV or XES export: how long a case takes from first to last step, between which two steps the time goes, how many cases had a step done again and what that costs, the slowest cases, and what to look at first. Works with one time per step, with start and end, or with one row per order and several date columns (ordered, shipped, invoiced, paid).",
+   "limits": "With one time per step nobody can tell work from waiting; the answer then gives the time between steps and says so. Nights, weekends and holidays are counted. Cases still open at the export look shorter than they are. A long gap shows where to go and ask, not who is at fault. Times without a time zone are taken as one zone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the file"
+     },
+     "case": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the order, claim, ticket or case number. Leave all column names out to let the tool guess"
+     },
+     "step": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the step or status"
+     },
+     "time": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the time, when there is one time per step"
+     },
+     "start": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the start time"
+     },
+     "end": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the end time"
+     },
+     "date_columns": {
+      "type": "array",
+      "description": "Use this when one row is one order with several dates, for example [\"Order date\",\"Shipped\",\"Invoiced\",\"Paid\"], in the usual order",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "who": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the person, team or machine"
+     },
+     "leave_out": {
+      "type": "array",
+      "description": "Steps to leave out, for example planned dates nobody waits for",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "only": {
+      "type": "array",
+      "description": "Look only at these steps",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "date_order": {
+      "type": "string",
+      "enum": [
+       "dmy",
+       "mdy"
+      ],
+      "description": "Only when the tool asks: is 10/05/2026 the 10th of May (dmy) or October 5 (mdy)?"
+     },
+     "started_from": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Only cases whose first step is on or after this day, like 2027-01-31"
+     },
+     "started_before": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Only cases whose first step is before this day"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "read": {
+      "type": "object"
+     },
+     "in_days": {
+      "type": "object"
+     },
+     "slowest_cases": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "version": {
+      "type": "string"
+     },
+     "cases": {
+      "type": "integer"
+     },
+     "events_used": {
+      "type": "integer"
+     },
+     "events_rejected": {
+      "type": "integer"
+     },
+     "rejected": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "left_out": {
+      "type": "integer"
+     },
+     "left_out_note": {
+      "type": "string"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "clock": {
+      "type": "string"
+     },
+     "lead_time": {
+      "type": "object"
+     },
+     "working_vs_waiting": {
+      "type": "object"
+     },
+     "bottleneck": {
+      "type": "object"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "wastes": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "between_steps": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "between_steps_not_shown": {
+      "type": "integer"
+     },
+     "done_again": {
+      "type": "object"
+     },
+     "not_measurable_from_this_log": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "top_fixes": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "verify": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "read",
+     "in_days",
+     "slowest_cases",
+     "ok",
+     "version",
+     "cases",
+     "events_used",
+     "events_rejected",
+     "rejected",
+     "unit",
+     "clock",
+     "lead_time",
+     "working_vs_waiting",
+     "bottleneck",
+     "not_measurable_from_this_log",
+     "top_fixes",
+     "verify"
+    ]
+   }
+  },
+  {
+   "name": "compare_periods",
+   "title": "Did the change help?",
+   "description": "The same measurement for two files, or for one file split at a date: days per case, cases with a step done again, and the time between steps, before and after.",
+   "limits": "enough_to_judge is false below 20 cases on either side: then a difference can be luck. Cases still open make the later period look faster.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "One file, together with split_at"
+     },
+     "split_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "The day the change started, like 2027-01-31. Cases are sorted by their first step"
+     },
+     "before": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "File from before the change"
+     },
+     "after": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "File from after the change"
+     },
+     "case": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the order, claim, ticket or case number. Leave all column names out to let the tool guess"
+     },
+     "step": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the step or status"
+     },
+     "time": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the time, when there is one time per step"
+     },
+     "start": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the start time"
+     },
+     "end": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the end time"
+     },
+     "date_columns": {
+      "type": "array",
+      "description": "Use this when one row is one order with several dates, for example [\"Order date\",\"Shipped\",\"Invoiced\",\"Paid\"], in the usual order",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "who": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Column with the person, team or machine"
+     },
+     "leave_out": {
+      "type": "array",
+      "description": "Steps to leave out, for example planned dates nobody waits for",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "only": {
+      "type": "array",
+      "description": "Look only at these steps",
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "date_order": {
+      "type": "string",
+      "enum": [
+       "dmy",
+       "mdy"
+      ],
+      "description": "Only when the tool asks: is 10/05/2026 the 10th of May (dmy) or October 5 (mdy)?"
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "cases": {
+      "type": "object"
+     },
+     "numbers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "between_steps_middle_case": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "enough_to_judge": {
+      "type": "boolean"
+     },
+     "not_finished_warning": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "cases",
+     "numbers",
+     "between_steps_middle_case",
+     "enough_to_judge",
+     "not_finished_warning"
+    ]
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "name": "bin-chang-tools",
- "description": "Small checked tools that run on your own computer: where a session lost time, old database files, invoices and payouts.",
+ "description": "Small checked tools that run on your own computer: where a session lost time, where orders wait, old database files, invoices and payouts.",
  "owner": {
   "name": "Bin Chang"
  },
@@ -17,6 +17,22 @@
     "opentelemetry",
     "github actions",
     "process mining"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "flow-check",
+   "displayName": "Where do orders and claims wait?",
+   "source": "./agent/flow-check",
+   "description": "Where do orders, claims or tickets wait? Reads a CSV export or XES event log. Offline.",
+   "category": "data",
+   "keywords": [
+    "process mining",
+    "lead time",
+    "bottleneck",
+    "ERP",
+    "workflow",
+    "csv"
    ],
    "homepage": "https://binchang2026.github.io/work-samples/"
   },
