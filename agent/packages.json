@@ -1,7 +1,7 @@
 {
  "publisher": "Bin Chang",
  "contact": "https://binchang2026.github.io/open-old-files/author.html",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "note": "Each file runs on the caller's own computer. No account, no key, no network.",
  "packages": [
   {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.2",
+   "version": "1.1.3",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "5bd9e4faecc373be82c78c2cc0c4522f622eedee31e1300cc8055ec5c8fc869d",
+   "file_sha256": "4977ffdba48171edd5a50abd9560f2da6ba529c5c478b4be16ac1e6e43f99a5a",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -119,11 +119,11 @@
   {
    "name": "flow-check",
    "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
-   "version": "1.1.1",
+   "version": "1.1.2",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "64a712b26688fcf0d845fdd6d45e864ae3fb2b377f70faa04e3d7ff3be3e1fe6",
+   "file_sha256": "e14c0c5c57592c7e80f832f12d8a57581f042fd34a6acf26fdc737dd885fd77a",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {

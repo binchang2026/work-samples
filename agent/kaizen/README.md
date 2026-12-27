@@ -21,4 +21,4 @@ Send a list of events (which case, which step, start, end). It answers with lead
 
 Checked with 24 tests against hand-worked cases, and with the official Python MCP client 2.3.0.
 
-By Bin Chang, Flow Chain Tech: https://flowchaintech.com
+By Bin Chang, B2BWorks: https://b2bworks.ai/
