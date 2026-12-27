@@ -11,7 +11,9 @@ Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no p
 
 ## Use it
 
-Get the file: `https://binchang2026.github.io/work-samples/agent/money-check.js`
+**Claude Desktop:** download `money-check.mcpb` from the [releases page](https://github.com/binchang2026/work-samples/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/money-check`.
+
+**Any other client:** get the file: `https://binchang2026.github.io/work-samples/agent/money-check.js`
 
 As an MCP server (stdio; protocol 2026-07-28, and 2025-11-25 and older). Name the folders with your CSV files; it cannot read others:
 
@@ -37,6 +39,10 @@ With made-up data where every mistake was planted on purpose. 7,288 invoice line
 `check_table_totals`, real tables taken out of public PDFs by a program: on the first try, 17 of 34 raised no alarm. Some alarms were our fault and are fixed; now 24 of 34 raise none. Most of the other ten were broken by the extraction or start on an earlier page, so the alarm is fair. In one of them, arrests in the United States, the printed PDF itself does not add up in four rows: liquor laws says 48.2, men plus women is 458.2.
 
 It has not been run on a real company's books yet, so compare the first month with one you already closed.
+
+## When you want a person to do it
+
+A month of payouts matched to the bank and the order list, by Bin Chang: from 95 US dollars, asking is free. The tool also says where to write when it cannot find the columns in your export. [Ask here](https://binchang2026.github.io/work-samples/?s=agent).
 
 For people, without an agent: https://binchang2026.github.io/work-samples/
 

@@ -15,6 +15,10 @@ It reads:
 
 ## Use it
 
+**Claude Desktop:** download `run-check.mcpb` from the [releases page](https://github.com/binchang2026/work-samples/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/run-check`.
+
+**Any other client, or the command line:**
+
 ```
 curl -O https://binchang2026.github.io/work-samples/agent/run-check/run-check.js
 node run-check.js --call check_run '{"path":"/home/me/.claude/projects/my-project"}'
@@ -56,6 +60,6 @@ A second program, written separately, counted time tick by tick on 1,500 random 
 
 It sees time, not quality: whether the answer was right, or whether a step was needed at all, is not in the log. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise.
 
-Want someone to go through your agent's runs and cut the waste with you? [Leave a message](https://binchang2026.github.io/work-samples/).
+Want someone to go through your agent's runs and cut the waste with you? [Leave a message](https://binchang2026.github.io/work-samples/?s=agent). A log it cannot read yet? Say which one, that is free.
 
 Free to use. © Bin Chang, industrial engineer.

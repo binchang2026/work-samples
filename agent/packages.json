@@ -7,11 +7,11 @@
   {
    "name": "old-files",
    "what": "Opens dBase, FoxPro, Clipper, Paradox and Access files, converts to CSV, fixes garbled text",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
-   "file_sha256": "312c44c4e7e11bcd08d15dfc689ff8b400daf17e63baca6bc9d517a961fb2f8e",
+   "file_sha256": "433dca6edf0ce5214278b13ab567b2a01554429770fdecd09fd801cfe70400ca",
    "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
    "source": "https://github.com/binchang2026/open-old-files/tree/main/agent/",
    "run": {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "98008e744f8bfe51f9c4114f2538d0a802d471a01fea7f5f1da0cc27a3349b19",
+   "file_sha256": "0a9598b52e8763757196034d91383553e83138b502251f450e000468e975d499",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -85,11 +85,11 @@
   {
    "name": "run-check",
    "what": "Where an AI agent run or CI pipeline lost time, and whether a change helped",
-   "version": "1.2.0",
+   "version": "1.2.1",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
-   "file_sha256": "ffd110a1ae020a89d712bae072fcf984f945986fa3af940bbb13d05e51abd004",
+   "file_sha256": "97053d3c7ba7d638ca9fb7b1749a02d216d481ffae98182dfb424db94179363e",
    "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/run-check/",
    "run": {
