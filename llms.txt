@@ -14,6 +14,8 @@ Four finished samples with fictional or public sample companies.
 - https://binchang2026.github.io/work-samples/sample.html
 
 - Free tool, Supplier invoice check (three-way match): compares supplier invoices with purchase orders and goods received, line by line, in the browser. Finds prices higher than ordered, more than ordered, billed before it arrived, billed twice, unknown order numbers, items not on the order and lines that do not add up. Reads CSV, .xlsx (three sheets in one file also work) and .zip. No upload. Tested on made-up factories only. https://binchang2026.github.io/work-samples/invoice-check.html (Chinese, 三單比對: https://binchang2026.github.io/work-samples/zh-invoice-check.html)
+- Free tool, Customer payment match (Chinese page): matches bank deposits with open invoices in the browser. Shows which invoices each deposit pays, what is overdue, short payments, bank fees, retailer deductions and deposits nobody recognises. Reads cheque lists and payment notices too: https://binchang2026.github.io/work-samples/zh-receivable-match.html
+- Free tool, Online shop orders and Taiwan e-invoices (Chinese page): finds orders without an invoice, orders invoiced twice, refunds whose invoice was not voided, and different amounts, in the browser: https://binchang2026.github.io/work-samples/zh-einvoice-match.html
 
 ## For AI agents
 
