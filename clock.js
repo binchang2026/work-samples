@@ -48,7 +48,7 @@ const MANY=/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g,TIMES=/^(?:\s*(?:[01]
 function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind='',lo=1e9,hi=-1e9,bad=0,rows=0;
   const who=(id,name,store)=>{const k=(id||'')+'|'+(name||'');return P[k]??={id:id||'',n:name||id||'?',s:store||'',seg:[],pun:[],plan:0}};
   const see=d=>{if(d<lo)lo=d;if(d>hi)hi=d};
-  for(const T of tables){const R=T.map(r=>[...r].map(c=>String(c??'').trim()));let best=-1,H=-1;
+  for(const T of tables){const R=T.map(r=>[...r].map(c=>{c=String(c??'').trim();return/[０-９：]/.test(c)?c.normalize('NFKC'):c}));let best=-1,H=-1;
     /* 班表：一列有 7 格以上連續的日子 */
     let Y=0,M=0;for(const r of R.slice(0,12))for(const c of r){const m=c.match(/(\d{3,4})\s*[年\/.-]\s*(\d{1,2})\s*(月|$|[-\/.]\s*\d)/);if(m&&!Y){Y=+m[1]<1911?+m[1]+1911:+m[1];M=+m[2]}}
     if(!Y&&opt.month){Y=+opt.month.slice(0,4);M=+opt.month.slice(5,7)}
@@ -87,7 +87,9 @@ function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind=
         if(isNaN(d)||!L.length){if(!isNaN(d)&&!x&&!(Q.length&&Q.some(i=>/\d/.test(r[i]))))continue;bad++;continue}rows++;see(d);const w=who(id,nm,at(r));if(L.length>1||Q.length){many(w,d,L);continue}const y=tp>=0?r[tp]:'';w.pun.push({t:d*DAY+L[0],y:IN.test(y)&&!OUT.test(y)?'i':OUT.test(y)?'o':''})}}
     else note.push('no-header');if(nm0&&!note.includes('no-month'))note.push('no-month')}
   for(const w of Object.values(P))if(w.pun.length)w.seg.push(...pair(w.pun));
-  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows}}
+  /* 同一段匯出兩次：同一個人同一天、上下班一分不差的是同一筆，只算一次（12/27 髒檔考試：加班費會變四倍） */
+  let dup=0;for(const w of Object.values(P)){const K=new Set;w.seg=w.seg.filter(x=>{if(isNaN(x.s)&&isNaN(x.e))return true;const k=x.d+'|'+x.s+'|'+x.e;if(K.has(k)){dup++;return false}K.add(k);return true})}
+  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows,dup}}
 /* 一筆一筆的打卡配成上班、下班。漏打的那一筆自己單獨一列，不硬配 */
 function pair(U){U=[...U].sort((a,b)=>a.t-b.t);const p=[];for(const u of U){const z=p[p.length-1];if(z&&u.t-z.t<=3&&(z.y===u.y||!u.y||!z.y)){z.y=z.y||u.y;continue}p.push({...u})}
   const n=p.length,F=Array(n+1).fill(1e9),W=Array(n+1).fill(0);F[0]=0;for(let i=1;i<=n;i++){F[i]=F[i-1]+5;W[i]=1;if(i>1){const a=p[i-2],b=p[i-1],g=b.t-a.t;if(g<=16*60&&a.y!=='o'&&b.y!=='i'){const c=F[i-2]+(((a.t%DAY)+DAY)%DAY<330?.3:0)+(Math.floor(a.t/DAY)!==Math.floor(b.t/DAY)?.1:0)+(g>13*60?.2:0);if(c<F[i]){F[i]=c;W[i]=2}}}}
