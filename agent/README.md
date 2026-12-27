@@ -4,7 +4,8 @@ Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no p
 
 | Tool | Question it answers |
 |---|---|
-| `check_supplier_invoices` | Which supplier invoice lines should we ask about before paying? Three-way match: order, goods received, invoice |
+| `check_invoice_files` | Three CSV files in: which supplier invoice lines should we ask about before paying? Three-way match: order, goods received, invoice |
+| `check_supplier_invoices` | The same, when the lines are already in the conversation |
 | `check_table_totals` | Does this table, copied from a PDF or a scan, add up? If not, which cell is wrong and what should it say? |
 | `match_payment_to_invoices` | The customer paid one amount. Which invoices does it cover, and is that the only answer? |
 | `match_payouts_to_orders` | Which web shop orders were never paid out, charged twice, or cost too much in fees? |
@@ -38,7 +39,7 @@ Inputs, outputs, limits and examples: `https://binchang2026.github.io/work-sampl
 
 ## How it was checked
 
-With made-up data where every mistake was planted on purpose. 7,288 invoice lines, 766 payments and 10,125 shop orders: each planted mistake was found, with the right amount, and nothing else was reported. Payments were compared with trying every combination.
+With made-up data where every mistake was planted on purpose. 7,288 invoice lines, 766 payments and 10,125 shop orders: each planted mistake was found, with the right amount, and nothing else was reported. Payments were compared with trying every combination. `check_invoice_files` was given 80 made-up months, 2,003 invoice lines, as CSV files with five sets of English and Chinese headings: the same answer as the tool that takes the rows.
 
 `check_table_totals`, made-up tables: 2,400 clean ones raised no false alarm. In 2,400 with one changed number, 2,298 were called wrong and 22 passed without a word; the rest were listed under totals it does not understand. When it named one cell it was the changed one in 1,699 of 1,700 cases.
 

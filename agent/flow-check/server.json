@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/work-samples/releases/download/flow-check-v1.0.0/flow-check.mcpb",
-   "fileSha256": "fcdaff7c1814b93c57b97a4e373a3b2367a777cdf102b56e88ac148910ff6c3a",
+   "fileSha256": "f993110b06168b57fe212b623be068af11f5119129b093c82de7e0a56f6002ba",
    "transport": {
     "type": "stdio"
    }

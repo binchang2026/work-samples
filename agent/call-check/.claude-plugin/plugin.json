@@ -1,7 +1,7 @@
 {
  "name": "call-check",
  "displayName": "Why did this call drop?",
- "version": "1.0.0",
+ "version": "1.0.1",
  "description": "Why did a browser video or voice call drop? Reads a webrtc-internals dump. Offline.",
  "author": {
   "name": "Bin Chang",

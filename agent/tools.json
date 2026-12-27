@@ -1,6 +1,6 @@
 {
  "name": "money-check",
- "version": "1.0.1",
+ "version": "1.1.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -456,6 +456,216 @@
      "received_but_not_on_any_order": 0,
      "receipts_were_checked": true
     }
+   }
+  },
+  {
+   "name": "check_invoice_files",
+   "title": "Check supplier invoices from three CSV files",
+   "description": "The same three-way match as check_supplier_invoices, straight from CSV exports: purchase orders, goods received (optional) and supplier invoices. Nothing has to be typed over. Finds the columns by their headings in English or Chinese, also for exports from ERPNext, Odoo, Dolibarr, Tryton and Taiwanese systems.",
+   "limits": "Check columns_used first. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "orders_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the purchase order lines, CSV"
+     },
+     "invoices_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the supplier invoice lines, CSV"
+     },
+     "receipts_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the goods received, CSV. Leave out if there is none"
+     }
+    },
+    "required": [
+     "orders_csv",
+     "invoices_csv"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "lines_checked": {
+      "type": "integer"
+     },
+     "lines_fine": {
+      "type": "integer"
+     },
+     "total_billed": {
+      "type": "number"
+     },
+     "ask_before_paying": {
+      "type": "number"
+     },
+     "by_reason": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "reason": {
+         "type": "string"
+        },
+        "lines": {
+         "type": "integer"
+        },
+        "amount": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "code",
+        "reason",
+        "lines",
+        "amount"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "lines_with_something": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "line": {
+         "type": "integer"
+        },
+        "invoice": {
+         "type": "string"
+        },
+        "order": {
+         "type": "string"
+        },
+        "item": {
+         "type": "string"
+        },
+        "billed": {
+         "type": "number"
+        },
+        "ask_before_paying": {
+         "type": "number"
+        },
+        "reasons": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "string"
+           },
+           "reason": {
+            "type": "string"
+           },
+           "amount": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "code",
+           "reason",
+           "amount"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "line",
+        "invoice",
+        "order",
+        "item",
+        "billed",
+        "ask_before_paying",
+        "reasons",
+        "note"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "received_but_not_on_any_order": {
+      "type": "integer"
+     },
+     "receipts_were_checked": {
+      "type": "boolean"
+     },
+     "columns_used": {
+      "type": "object",
+      "properties": {
+       "orders": {
+        "type": "object"
+       },
+       "receipts": {
+        "type": "object"
+       },
+       "invoices": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "orders",
+       "receipts",
+       "invoices"
+      ],
+      "additionalProperties": false
+     },
+     "rows": {
+      "type": "object",
+      "properties": {
+       "orders": {
+        "type": "integer"
+       },
+       "receipts": {
+        "type": "integer"
+       },
+       "invoices": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "orders",
+       "receipts",
+       "invoices"
+      ],
+      "additionalProperties": false
+     },
+     "rows_not_read": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tax_taken_out": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "lines_checked",
+     "lines_fine",
+     "total_billed",
+     "ask_before_paying",
+     "by_reason",
+     "lines_with_something",
+     "received_but_not_on_any_order",
+     "receipts_were_checked",
+     "columns_used",
+     "rows",
+     "rows_not_read",
+     "tax_taken_out"
+    ]
    }
   },
   {

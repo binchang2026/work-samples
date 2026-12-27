@@ -11,7 +11,7 @@
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/open-old-files/agent/old-files.js",
-   "file_sha256": "433dca6edf0ce5214278b13ab567b2a01554429770fdecd09fd801cfe70400ca",
+   "file_sha256": "1d53f4911516b08d7cfcb19ffacee74f3b9c496ff313a0549f2fc18629215310",
    "schema": "https://binchang2026.github.io/open-old-files/agent/tools.json",
    "source": "https://github.com/binchang2026/open-old-files/tree/main/agent/",
    "run": {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "0a9598b52e8763757196034d91383553e83138b502251f450e000468e975d499",
+   "file_sha256": "a6c6a5d5b5b4f23c32ba8407be409e5012ba5fd941300b0102b3f96354fbdab9",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -63,6 +63,11 @@
      "name": "check_supplier_invoices",
      "what": "Compare supplier invoice lines with purchase orders and goods received, and say which money to ask about before paying: price too high, more than ordered, not received yet, billed twice, unknown order, wrong arithmetic. Every questioned cent gets one reason.",
      "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It finds what the papers show; a person decides whether to pay."
+    },
+    {
+     "name": "check_invoice_files",
+     "what": "The same three-way match as check_supplier_invoices, straight from CSV exports: purchase orders, goods received (optional) and supplier invoices. Nothing has to be typed over. Finds the columns by their headings in English or Chinese, also for exports from ERPNext, Odoo, Dolibarr, Tryton and Taiwanese systems.",
+     "limits": "Check columns_used first. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay."
     },
     {
      "name": "check_table_totals",
@@ -89,7 +94,7 @@
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
-   "file_sha256": "97053d3c7ba7d638ca9fb7b1749a02d216d481ffae98182dfb424db94179363e",
+   "file_sha256": "d35272a1a2548b3e807ef3b2f74302c575a7127574d064a24f4d62f5c38816ae",
    "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/run-check/",
    "run": {
@@ -118,7 +123,7 @@
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "ef5167e0e8b89072e4c4b48f08ddf2fe39b9a8ef822fcd221c7c9a175bd29153",
+   "file_sha256": "2cd26478009e053de7ca0c7382c6d44fa20805de0a14e8ae5381fd6d7b4eb525",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {
@@ -148,11 +153,11 @@
   {
    "name": "call-check",
    "what": "Why a browser video or voice call dropped, from a webrtc-internals dump",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/call-check/call-check.js",
-   "file_sha256": "4b623701148d9356e26fd37972da5b6950cafc87871f5bc1a108c24bd2e893d9",
+   "file_sha256": "9bdeaa055888625405d1ce6f507a9ca6cba9786c68d5404d7aa0ed28ce7055e8",
    "schema": "https://binchang2026.github.io/work-samples/agent/call-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/call-check/",
    "run": {

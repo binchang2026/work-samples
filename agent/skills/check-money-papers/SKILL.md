@@ -9,21 +9,23 @@ One file, Node 18 or newer, no network. It never pays anything and never changes
 
 | Question | Tool |
 |---|---|
-| Which invoice lines should we ask about before paying? | `check_supplier_invoices` |
+| Which invoice lines should we ask about before paying? You have CSV files | `check_invoice_files` |
+| The same, but you have the lines in the conversation | `check_supplier_invoices` |
 | Which invoices does this one payment cover? | `match_payment_to_invoices` |
 | Which shop orders were never paid out? | `match_payouts_to_orders` |
 | Does this table add up, and which cell is wrong? | `check_table_totals` |
 
-1. See the exact inputs once: `node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --list`
-2. Run one tool. Long input goes through a file:
+Run it like this. A long JSON input can also be a file name in place of the JSON. `node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --list` shows every input:
+
    ```
+   node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --call check_invoice_files '{"orders_csv":"/full/path/orders.csv","receipts_csv":"/full/path/received.csv","invoices_csv":"/full/path/invoices.csv"}'
+   node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --call match_payouts_to_orders '{"orders_csv":"/full/path/orders.csv","payouts_csv":"/full/path/payouts.csv"}'
    node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --call match_payment_to_invoices '{"payment":29970,"open_invoices":[{"id":"S-101","amount":12000},{"id":"S-102","amount":8500},{"id":"S-107","amount":9500}],"most_that_may_be_missing":30}'
-   node "${CLAUDE_PLUGIN_ROOT}/money-check.js" --call check_supplier_invoices - < input.json
    ```
 
 ## How to report it
 
 - Repeat the amounts and reasons as they come back. Do not round them and do not fill in a missing number.
 - When the answer is `several`, do not pick one. Ask the customer or look at the payment note.
-- For payouts, read `columns_used` first. If `currencies_mixed` is true, split the file before using any total.
+- For files, read `columns_used` first. If `currencies_mixed` is true, split the file before using any total.
 - It finds what the papers show. A person decides whether to pay.

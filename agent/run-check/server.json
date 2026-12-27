@@ -14,7 +14,7 @@
   {
    "registryType": "mcpb",
    "identifier": "https://github.com/binchang2026/work-samples/releases/download/run-check-v1.2.1/run-check.mcpb",
-   "fileSha256": "9157910adff729dde9edda6ddabbd06443accfbd8e37ed5c7c3f4a3feb27b608",
+   "fileSha256": "aeea76e309afd819bd4e966732860b467cde9a640e407aa8b3be2a5f2e2ed5d9",
    "transport": {
     "type": "stdio"
    }

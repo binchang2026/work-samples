@@ -1,6 +1,6 @@
 {
  "name": "call-check",
- "version": "1.0.0",
+ "version": "1.0.1",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -82,7 +82,7 @@
         "receives_media": {
          "type": "boolean"
         },
-        "packets_lost_percent": {
+        "packets_lost_percent_drops_included": {
          "type": [
           "number",
           "null"
@@ -141,7 +141,7 @@
         "seconds_without_anything",
         "route",
         "receives_media",
-        "packets_lost_percent",
+        "packets_lost_percent_drops_included",
         "bad_stretches",
         "other_side_lost_percent_worst",
         "delay_ms",

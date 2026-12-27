@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/call-check",
  "title": "Why did this call drop?",
  "description": "Why did a browser video or voice call drop? Reads a webrtc-internals dump. Offline.",
- "version": "1.0.0",
+ "version": "1.0.1",
  "websiteUrl": "https://binchang2026.github.io/work-samples/",
  "repository": {
   "url": "https://github.com/binchang2026/work-samples",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/work-samples/releases/download/call-check-v1.0.0/call-check.mcpb",
-   "fileSha256": "a794263eee5dc7845aeaadbe98d33d9ba00c239b9b812f377e19407aac7b31c0",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/call-check-v1.0.1/call-check.mcpb",
+   "fileSha256": "7872403bdbaca3c099a9725d9d47b838033d263229650ecf37a27c8d873817ae",
    "transport": {
     "type": "stdio"
    }
