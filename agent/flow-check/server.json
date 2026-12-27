@@ -3,7 +3,7 @@
  "name": "io.github.binchang2026/flow-check",
  "title": "Where do orders and claims wait?",
  "description": "Where do orders, claims or tickets wait? Reads a CSV export or XES event log. Offline.",
- "version": "1.1.0",
+ "version": "1.1.1",
  "websiteUrl": "https://binchang2026.github.io/work-samples/",
  "repository": {
   "url": "https://github.com/binchang2026/work-samples",
@@ -13,8 +13,8 @@
  "packages": [
   {
    "registryType": "mcpb",
-   "identifier": "https://github.com/binchang2026/work-samples/releases/download/flow-check-v1.1.0/flow-check.mcpb",
-   "fileSha256": "96366c21889e4e929c89800357973ccf2e346760078564413ef64f7db4543bd1",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/flow-check-v1.1.1/flow-check.mcpb",
+   "fileSha256": "23622afc2dfe86b1e45d55dd04145d1e72b7e695dce6f33e2614e1059ae570ab",
    "transport": {
     "type": "stdio"
    }
