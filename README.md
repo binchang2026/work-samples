@@ -27,7 +27,7 @@ Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-ma
 
 Tried with a real agent on 27 December 2026, when there were five of them: Claude Haiku, seven questions in plain words, two of them in Chinese, no tool named ("Our customers say shipping takes forever. Where do the orders wait?"). It picked the right plugin seven times out of seven and answered each one correctly, for less than one US cent a question. The files were samples of ours, not a company's.
 
-Would it manage without them? Mostly, yes. The same day we asked ten questions again with no plugin, only permission to write its own code. It got nine right; the tenth file is too damaged for anyone. With the plugins the same ten questions cost about half (0.5 US cents each against 1.0) and took 15 seconds each against 35. That is what these plugins are for: the same answer, sooner, and checked the same way every time. One run per question, small clean files, our own questions.
+Would it manage without them? Mostly, yes. The same day we gave it twelve questions with no plugin, only permission to write its own code. It got eleven right; the twelfth file is too damaged for anyone. With the plugins the same twelve questions cost less than half (0.5 US cents each against 1.2) and took 15 seconds each against 42. That is what these plugins are for: the same answer, sooner, and checked the same way every time. One run per question, small clean files, our own questions.
 
 ## For AI agents: invoice and payout checks over MCP
 
