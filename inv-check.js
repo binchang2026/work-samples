@@ -38,6 +38,8 @@ function run(PO,GR,INV,o={}){const tol=o.tol??0.005,T=new Map,k=(r)=>key(r.po)+'
     const id=[key(r.po),key(r.item),q,p].join('\u0001'),same=seen.get(id)||[],left=Math.max(0,t.qty-t.billed),again=same.find(s=>key(s.inv)===key(r.inv)||left<q);if(again){put('twice',line);(t.dup=t.dup||[]).push(q);x.note='already on invoice '+again.inv;continue}same.push(r);seen.set(id,same);
     const oq=Math.max(0,q-left),room=Math.max(0,t.got-t.billed),rq=Math.max(0,q-oq-room),g=q-oq-rq;t.billed+=q;if(oq)put('order',oq*p);if(rq)put('recv',rq*p);const d=p-t.price;if(Math.abs(d)>tl)put(d>0?'price':'low',g*d);
     x.ok=c2(amt-Object.values(x.why).reduce((s,v)=>s+v,0));x.pp=t.price}
+  /* an order number nobody knows: when exactly one order line has the same item, quantity and price and no invoice yet, say which one. The money still waits for an answer */
+  for(const x of L)if(x.why.nopo&&x.qty>0){const m=[...T.values()].filter(t=>key(t.item)===key(x.item)&&Math.abs(t.qty-x.qty)<=half(x.qty)&&t.price>0&&Math.abs(x.price/t.price-1)<=.005&&!t.billed);if(m.length===1)x.like=String(m[0].po).trim()}
   for(const x of L)if(!x.ok)x.ok=c2((x.amount??c2(x.qty*x.price))-Object.values(x.why).reduce((s,v)=>s+v,0));
   const S={},N={};for(const x of L)for(const w in x.why){S[w]=c2((S[w]||0)+x.why[w]);N[w]=(N[w]||0)+1}const tot=c2(L.reduce((s,x)=>s+(x.amount??c2(x.qty*x.price)),0)),ok=c2(L.reduce((s,x)=>s+x.ok,0));
   return{L,S,N,tot,ok,gap:c2(tot-ok-Object.values(S).reduce((s,v)=>s+v,0)),open:[...T.values()].filter(t=>t.billed<Math.min(t.qty,t.got===Infinity?t.qty:t.got)).length,stray}}
