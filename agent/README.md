@@ -1,0 +1,44 @@
+# money-check: three-way invoice match and payout checks for AI agents (MCP server)
+
+Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no packages, no network. The figures stay on the computer. It never pays anything and never changes a file.
+
+| Tool | Question it answers |
+|---|---|
+| `check_supplier_invoices` | Which supplier invoice lines should we ask about before paying? Three-way match: order, goods received, invoice |
+| `check_table_totals` | Does this table, copied from a PDF or a scan, add up? If not, which cell is wrong and what should it say? |
+| `match_payment_to_invoices` | The customer paid one amount. Which invoices does it cover, and is that the only answer? |
+| `match_payouts_to_orders` | Which web shop orders were never paid out, charged twice, or cost too much in fees? |
+
+## Use it
+
+Get the file: `https://binchang2026.github.io/work-samples/agent/money-check.js`
+
+As an MCP server (stdio; protocol 2026-07-28, and 2025-11-25 and older). Name the folders with your CSV files; it cannot read others:
+
+```json
+{"mcpServers":{"money-check":{"command":"node","args":["/path/to/money-check.js","/path/to/folder"]}}}
+```
+
+Without MCP, one call at a time (this way there is no folder limit):
+
+```
+node money-check.js --list
+node money-check.js --call match_payment_to_invoices '{"payment":29970,"open_invoices":[{"id":"S-101","amount":12000},{"id":"S-102","amount":8500},{"id":"S-107","amount":9500}],"most_that_may_be_missing":30}'
+```
+
+Inputs, outputs, limits and examples: `https://binchang2026.github.io/work-samples/agent/tools.json`
+
+## How it was checked
+
+With made-up data where every mistake was planted on purpose. 7,288 invoice lines, 766 payments and 10,125 shop orders: each planted mistake was found, with the right amount, and nothing else was reported. Payments were compared with trying every combination.
+
+`check_table_totals`, made-up tables: 2,400 clean ones raised no false alarm. In 2,400 with one changed number, 2,298 were called wrong and 22 passed without a word; the rest were listed under totals it does not understand. When it named one cell it was the changed one in 1,699 of 1,700 cases.
+
+`check_table_totals`, real tables taken out of public PDFs by a program: on the first try, 17 of 34 raised no alarm. Some alarms were our fault and are fixed; now 24 of 34 raise none. Most of the other ten were broken by the extraction or start on an earlier page, so the alarm is fair. In one of them, arrests in the United States, the printed PDF itself does not add up in four rows: liquor laws says 48.2, men plus women is 458.2.
+
+It has not been run on a real company's books yet, so compare the first month with one you already closed.
+
+For people, without an agent: https://binchang2026.github.io/work-samples/
+
+Free to use. © Bin Chang
+

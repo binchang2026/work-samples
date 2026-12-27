@@ -11,4 +11,15 @@ Look at finished work before you order. The companies are made up or public samp
 
 Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
 
+## For AI agents: invoice and payout checks over MCP
+
+[`agent/money-check.js`](agent/) answers four questions before money moves: which supplier invoice lines to ask about, which invoices one payment covers, which shop orders were never paid out, and whether a table copied from a PDF adds up. One Node file, no packages, no network. MCP server or command line:
+
+```
+curl -O https://binchang2026.github.io/work-samples/agent/money-check.js
+node money-check.js --call match_payment_to_invoices '{"payment":29970,"open_invoices":[{"id":"S-101","amount":12000},{"id":"S-102","amount":8500},{"id":"S-107","amount":9500}],"most_that_may_be_missing":30}'
+```
+
+How to connect it and how it was tested: [agent/README.md](agent/README.md)
+
 Bin Chang

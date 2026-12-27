@@ -1,0 +1,1107 @@
+{
+ "name": "money-check",
+ "version": "1.0.0",
+ "license": "Free to use. (c) Bin Chang",
+ "website": "https://binchang2026.github.io/work-samples/",
+ "run": {
+  "mcp": "node money-check.js <folder>",
+  "one_call": "node money-check.js --call <tool> '<json>'",
+  "needs": "Node 18 or newer, no packages, no network"
+ },
+ "tools": [
+  {
+   "name": "check_supplier_invoices",
+   "title": "Check supplier invoices (three-way match)",
+   "description": "Compare supplier invoice lines with purchase orders and goods received, and say which money to ask about before paying: price too high, more than ordered, not received yet, billed twice, unknown order, wrong arithmetic. Every questioned cent gets one reason.",
+   "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It finds what the papers show; a person decides whether to pay.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "orders": {
+      "type": "array",
+      "description": "Purchase order lines",
+      "items": {
+       "type": "object",
+       "properties": {
+        "order": {
+         "type": "string",
+         "description": "Purchase order number",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "item": {
+         "type": "string",
+         "description": "Item code, the same on all documents",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "quantity": {
+         "type": "number",
+         "description": "Quantity ordered",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "unit_price": {
+         "type": "number",
+         "description": "Price per unit",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "unit": {
+         "type": "string",
+         "maxLength": 20,
+         "description": "Unit, for example pcs, dozen, kg, m, 個, 打. Leave out if not written"
+        }
+       },
+       "required": [
+        "order",
+        "item",
+        "quantity",
+        "unit_price"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     },
+     "receipts": {
+      "type": "array",
+      "description": "Goods received. Leave out if there are none to compare with",
+      "items": {
+       "type": "object",
+       "properties": {
+        "order": {
+         "type": "string",
+         "description": "Purchase order number",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "item": {
+         "type": "string",
+         "description": "Item code",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "quantity": {
+         "type": "number",
+         "description": "Quantity received",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "unit": {
+         "type": "string",
+         "maxLength": 20,
+         "description": "Unit, for example pcs, dozen, kg, m, 個, 打. Leave out if not written"
+        }
+       },
+       "required": [
+        "order",
+        "item",
+        "quantity"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 2000
+     },
+     "invoices": {
+      "type": "array",
+      "description": "Invoice lines, oldest invoice first",
+      "items": {
+       "type": "object",
+       "properties": {
+        "invoice": {
+         "type": "string",
+         "description": "Invoice number",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "order": {
+         "type": "string",
+         "maxLength": 80,
+         "description": "Purchase order number on the line, empty if none"
+        },
+        "item": {
+         "type": "string",
+         "description": "Item code or text on the line",
+         "minLength": 1,
+         "maxLength": 200
+        },
+        "quantity": {
+         "type": "number",
+         "description": "Quantity billed. Negative on a credit note",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "unit_price": {
+         "type": "number",
+         "description": "Price per unit",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "amount": {
+         "type": "number",
+         "description": "Line amount as printed, before tax",
+         "minimum": -1000000000000,
+         "maximum": 1000000000000
+        },
+        "unit": {
+         "type": "string",
+         "maxLength": 20,
+         "description": "Unit, for example pcs, dozen, kg, m, 個, 打. Leave out if not written"
+        },
+        "description": {
+         "type": "string",
+         "maxLength": 200
+        }
+       },
+       "required": [
+        "invoice",
+        "order",
+        "item",
+        "quantity",
+        "unit_price"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 2000
+     },
+     "price_tolerance_percent": {
+      "type": "number",
+      "description": "Price difference to ignore, percent",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0.5
+     }
+    },
+    "required": [
+     "orders",
+     "invoices"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "lines_checked": {
+      "type": "integer"
+     },
+     "lines_fine": {
+      "type": "integer"
+     },
+     "total_billed": {
+      "type": "number"
+     },
+     "ask_before_paying": {
+      "type": "number"
+     },
+     "by_reason": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "reason": {
+         "type": "string"
+        },
+        "lines": {
+         "type": "integer"
+        },
+        "amount": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "code",
+        "reason",
+        "lines",
+        "amount"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "lines_with_something": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "line": {
+         "type": "integer"
+        },
+        "invoice": {
+         "type": "string"
+        },
+        "order": {
+         "type": "string"
+        },
+        "item": {
+         "type": "string"
+        },
+        "billed": {
+         "type": "number"
+        },
+        "ask_before_paying": {
+         "type": "number"
+        },
+        "reasons": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "string"
+           },
+           "reason": {
+            "type": "string"
+           },
+           "amount": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "code",
+           "reason",
+           "amount"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "line",
+        "invoice",
+        "order",
+        "item",
+        "billed",
+        "ask_before_paying",
+        "reasons",
+        "note"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "received_but_not_on_any_order": {
+      "type": "integer"
+     },
+     "receipts_were_checked": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "lines_checked",
+     "lines_fine",
+     "total_billed",
+     "ask_before_paying",
+     "by_reason",
+     "lines_with_something",
+     "received_but_not_on_any_order",
+     "receipts_were_checked"
+    ]
+   },
+   "example": {
+    "input": {
+     "orders": [
+      {
+       "order": "P100",
+       "item": "BOLT-M8",
+       "quantity": 1000,
+       "unit_price": 0.12
+      },
+      {
+       "order": "P100",
+       "item": "NUT-M8",
+       "quantity": 1000,
+       "unit_price": 0.05
+      },
+      {
+       "order": "P101",
+       "item": "PLATE-3",
+       "quantity": 40,
+       "unit_price": 18.5
+      }
+     ],
+     "receipts": [
+      {
+       "order": "P100",
+       "item": "BOLT-M8",
+       "quantity": 1000
+      },
+      {
+       "order": "P100",
+       "item": "NUT-M8",
+       "quantity": 600
+      },
+      {
+       "order": "P101",
+       "item": "PLATE-3",
+       "quantity": 40
+      }
+     ],
+     "invoices": [
+      {
+       "invoice": "A-77",
+       "order": "P100",
+       "item": "BOLT-M8",
+       "quantity": 1000,
+       "unit_price": 0.12,
+       "amount": 120
+      },
+      {
+       "invoice": "A-77",
+       "order": "P100",
+       "item": "NUT-M8",
+       "quantity": 1000,
+       "unit_price": 0.05,
+       "amount": 50
+      },
+      {
+       "invoice": "A-80",
+       "order": "P101",
+       "item": "PLATE-3",
+       "quantity": 40,
+       "unit_price": 19.9,
+       "amount": 796
+      },
+      {
+       "invoice": "A-91",
+       "order": "P101",
+       "item": "PLATE-3",
+       "quantity": 40,
+       "unit_price": 19.9,
+       "amount": 796
+      }
+     ]
+    },
+    "output": {
+     "lines_checked": 4,
+     "lines_fine": 1,
+     "total_billed": 1762,
+     "ask_before_paying": 872,
+     "by_reason": [
+      {
+       "code": "recv",
+       "reason": "billed before it was received",
+       "lines": 1,
+       "amount": 20
+      },
+      {
+       "code": "price",
+       "reason": "unit price above the order",
+       "lines": 1,
+       "amount": 56
+      },
+      {
+       "code": "twice",
+       "reason": "already billed on another invoice",
+       "lines": 1,
+       "amount": 796
+      }
+     ],
+     "lines_with_something": [
+      {
+       "line": 4,
+       "invoice": "A-91",
+       "order": "P101",
+       "item": "PLATE-3",
+       "billed": 796,
+       "ask_before_paying": 796,
+       "reasons": [
+        {
+         "code": "twice",
+         "reason": "already billed on another invoice",
+         "amount": 796
+        }
+       ],
+       "note": "already on invoice A-80"
+      },
+      {
+       "line": 3,
+       "invoice": "A-80",
+       "order": "P101",
+       "item": "PLATE-3",
+       "billed": 796,
+       "ask_before_paying": 56,
+       "reasons": [
+        {
+         "code": "price",
+         "reason": "unit price above the order",
+         "amount": 56
+        }
+       ],
+       "note": ""
+      },
+      {
+       "line": 2,
+       "invoice": "A-77",
+       "order": "P100",
+       "item": "NUT-M8",
+       "billed": 50,
+       "ask_before_paying": 20,
+       "reasons": [
+        {
+         "code": "recv",
+         "reason": "billed before it was received",
+         "amount": 20
+        }
+       ],
+       "note": ""
+      }
+     ],
+     "received_but_not_on_any_order": 0,
+     "receipts_were_checked": true
+    }
+   }
+  },
+  {
+   "name": "check_table_totals",
+   "title": "Does this table add up?",
+   "description": "Check a table copied from a PDF, scan, spreadsheet or report: column totals, subtotals, and rows such as quantity x price = amount. When something is off, it works out which single cell would explain it and what the number should be. Good after reading a table with OCR or a language model.",
+   "limits": "Total rows are found by a label such as Total, Subtotal, 合計, 小計. Send the whole table: if it began on an earlier page, the total will not fit. A total that fits no sum, such as an average, is listed in totals_not_understood and not judged. Small differences that rounding can cause are counted, not called wrong. adds_up is null when there was nothing to check. A table can add up and still be wrong in a name, a date or two errors that cancel out.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "columns": {
+      "type": "array",
+      "description": "Column headings, left to right",
+      "items": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "rows": {
+      "type": "array",
+      "description": "All rows in order, total rows included, as written",
+      "items": {
+       "type": "array",
+       "description": "Cells of one row, one per column, \"\" if empty",
+       "items": {
+        "type": [
+         "string",
+         "number",
+         "null"
+        ]
+       },
+       "minItems": 1,
+       "maxItems": 60
+      },
+      "minItems": 1,
+      "maxItems": 3000
+     },
+     "tolerance": {
+      "type": "number",
+      "description": "Difference to accept. Leave out for half of the last digit",
+      "minimum": 0,
+      "maximum": 1000000
+     }
+    },
+    "required": [
+     "columns",
+     "rows"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "checks_made": {
+      "type": "integer"
+     },
+     "checks_failed": {
+      "type": "integer"
+     },
+     "adds_up": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "differences_that_may_be_rounding": {
+      "type": "integer"
+     },
+     "failed": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "row": {
+         "type": "integer"
+        },
+        "column": {
+         "type": "string"
+        },
+        "written": {
+         "type": "number"
+        },
+        "should_be": {
+         "type": "number"
+        },
+        "difference": {
+         "type": "number"
+        },
+        "made_from": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "row",
+        "column",
+        "written",
+        "should_be",
+        "difference",
+        "made_from"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "likely_wrong_cells": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "certain_which_cell": {
+         "type": "boolean"
+        },
+        "candidates": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "row": {
+            "type": "integer"
+           },
+           "column": {
+            "type": "string"
+           },
+           "written": {
+            "type": "number"
+           },
+           "would_fit": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "row",
+           "column",
+           "written",
+           "would_fit"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "certain_which_cell",
+        "candidates"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "rules_found": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "total_rows": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "totals_not_understood": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "row": {
+         "type": "integer"
+        },
+        "column": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "row",
+        "column"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "cells_not_read": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "row": {
+         "type": "integer"
+        },
+        "column": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "row",
+        "column"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "checks_made",
+     "checks_failed",
+     "adds_up",
+     "differences_that_may_be_rounding",
+     "failed",
+     "likely_wrong_cells",
+     "rules_found",
+     "total_rows",
+     "totals_not_understood",
+     "cells_not_read"
+    ]
+   },
+   "example": {
+    "input": {
+     "columns": [
+      "Item",
+      "Qty",
+      "Price",
+      "Amount"
+     ],
+     "rows": [
+      [
+       "Bolt",
+       "120",
+       "0.35",
+       "42.00"
+      ],
+      [
+       "Nut",
+       "300",
+       "0.12",
+       "36.00"
+      ],
+      [
+       "Plate",
+       "14",
+       "18.50",
+       "295.00"
+      ],
+      [
+       "Bracket",
+       "25",
+       "6.40",
+       "160.00"
+      ],
+      [
+       "Total",
+       "459",
+       "",
+       "497.00"
+      ]
+     ]
+    },
+    "output": {
+     "checks_made": 6,
+     "checks_failed": 2,
+     "adds_up": false,
+     "differences_that_may_be_rounding": 0,
+     "failed": [
+      {
+       "row": 5,
+       "column": "Amount",
+       "written": 497,
+       "should_be": 533,
+       "difference": -36,
+       "made_from": "rows 1-4"
+      },
+      {
+       "row": 3,
+       "column": "Amount",
+       "written": 295,
+       "should_be": 259,
+       "difference": 36,
+       "made_from": "Qty x Price"
+      }
+     ],
+     "likely_wrong_cells": [
+      {
+       "certain_which_cell": true,
+       "candidates": [
+        {
+         "row": 3,
+         "column": "Amount",
+         "written": 295,
+         "would_fit": 259
+        }
+       ]
+      }
+     ],
+     "rules_found": [
+      "Amount = Qty x Price"
+     ],
+     "total_rows": [
+      5
+     ],
+     "totals_not_understood": [],
+     "cells_not_read": []
+    }
+   }
+  },
+  {
+   "name": "match_payment_to_invoices",
+   "title": "Which invoices does this payment cover?",
+   "description": "A customer paid one amount. Find every set of open invoices that adds up to it, and say plainly when more than one set fits.",
+   "limits": "One customer, one currency. If the answer is \"several\", do not pick one: ask the customer or look at the payment note. Shows the first 10 ways and stops after 200 ways or 3 million steps; every_way_was_tried says so.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "payment": {
+      "type": "number",
+      "description": "Amount that arrived",
+      "minimum": 0.01,
+      "maximum": 10000000000
+     },
+     "open_invoices": {
+      "type": "array",
+      "description": "Open invoices of this one customer",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Invoice number",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "amount": {
+         "type": "number",
+         "description": "Open amount. Negative for a credit note",
+         "minimum": -10000000000,
+         "maximum": 10000000000
+        }
+       },
+       "required": [
+        "id",
+        "amount"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 60
+     },
+     "most_that_may_be_missing": {
+      "type": "number",
+      "description": "Largest amount the customer or bank may have kept back, such as a transfer fee",
+      "minimum": 0,
+      "maximum": 1000000,
+      "default": 0
+     }
+    },
+    "required": [
+     "payment",
+     "open_invoices"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "enum": [
+       "one",
+       "one_exact_others_with_a_deduction",
+       "several",
+       "none",
+       "not_known"
+      ]
+     },
+     "ways": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "invoices": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "invoice_total": {
+         "type": "number"
+        },
+        "missing": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "invoices",
+        "invoice_total",
+        "missing"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "ways_found": {
+      "type": "integer"
+     },
+     "every_way_was_tried": {
+      "type": "boolean"
+     },
+     "all_open_invoices": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "answer",
+     "ways",
+     "ways_found",
+     "every_way_was_tried",
+     "all_open_invoices"
+    ]
+   },
+   "example": {
+    "input": {
+     "payment": 29970,
+     "open_invoices": [
+      {
+       "id": "S-101",
+       "amount": 12000
+      },
+      {
+       "id": "S-102",
+       "amount": 8500
+      },
+      {
+       "id": "S-107",
+       "amount": 9500
+      },
+      {
+       "id": "S-110",
+       "amount": 17250
+      }
+     ],
+     "most_that_may_be_missing": 30
+    },
+    "output": {
+     "answer": "one",
+     "ways": [
+      {
+       "invoices": [
+        "S-101",
+        "S-102",
+        "S-107"
+       ],
+       "invoice_total": 30000,
+       "missing": 30
+      }
+     ],
+     "ways_found": 1,
+     "every_way_was_tried": true,
+     "all_open_invoices": 47250
+    }
+   }
+  },
+  {
+   "name": "match_payouts_to_orders",
+   "title": "Shop orders against payouts",
+   "description": "Compare a web shop's order export (CSV) with the payment company's payout or transaction export (CSV), such as Shopify, Stripe, PayPal or ECPay. Finds paid orders with no payment, different amounts, double charges, disputes, refunds and high fees, and explains every step from sales to payout.",
+   "limits": "CSV only, one file each, up to 50 MB. Columns are found by their names: check columns_used first. If currencies_mixed is true the totals mean nothing: split the file. It does not look at the bank account.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "orders_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the order export, CSV"
+     },
+     "payouts_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the payout or transaction export, CSV"
+     },
+     "show": {
+      "type": "integer",
+      "description": "Items to list per finding",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 20
+     }
+    },
+    "required": [
+     "orders_csv",
+     "payouts_csv"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "orders": {
+      "type": "integer"
+     },
+     "order_total": {
+      "type": "number"
+     },
+     "orders_that_match": {
+      "type": "integer"
+     },
+     "matching_total": {
+      "type": "number"
+     },
+     "findings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "code": {
+         "type": "string"
+        },
+        "what": {
+         "type": "string"
+        },
+        "count": {
+         "type": "integer"
+        },
+        "amount": {
+         "type": "number"
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       },
+       "required": [
+        "code",
+        "what",
+        "count",
+        "amount",
+        "items"
+       ]
+      }
+     },
+     "from_sales_to_payout": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "step": {
+         "type": "string"
+        },
+        "count": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "amount": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "step",
+        "count",
+        "amount"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "fees": {
+      "type": "number"
+     },
+     "paid_out": {
+      "type": "number"
+     },
+     "usual_fee": {
+      "type": "string"
+     },
+     "currencies_mixed": {
+      "type": "boolean"
+     },
+     "rows_not_read": {
+      "type": "integer"
+     },
+     "orders_skipped_as_unpaid_or_cancelled": {
+      "type": "integer"
+     },
+     "columns_used": {
+      "type": "object",
+      "properties": {
+       "orders": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "used_as": {
+           "type": "string"
+          },
+          "column": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "used_as",
+          "column"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "payouts": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "used_as": {
+           "type": "string"
+          },
+          "column": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "used_as",
+          "column"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "orders",
+       "payouts"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "orders",
+     "order_total",
+     "orders_that_match",
+     "matching_total",
+     "findings",
+     "from_sales_to_payout",
+     "fees",
+     "paid_out",
+     "usual_fee",
+     "currencies_mixed",
+     "rows_not_read",
+     "orders_skipped_as_unpaid_or_cancelled",
+     "columns_used"
+    ]
+   }
+  }
+ ]
+}

@@ -14,3 +14,9 @@ Four finished samples with fictional or public sample companies.
 - https://binchang2026.github.io/work-samples/sample.html
 
 - Free tool, Supplier invoice check (three-way match): compares supplier invoices with purchase orders and goods received, line by line, in the browser. Finds prices higher than ordered, more than ordered, billed before it arrived, billed twice, unknown order numbers, items not on the order and lines that do not add up. Reads CSV, .xlsx (three sheets in one file also work) and .zip. No upload. Tested on made-up factories only. https://binchang2026.github.io/work-samples/invoice-check.html (Chinese, 三單比對: https://binchang2026.github.io/work-samples/zh-invoice-check.html)
+
+## For AI agents
+
+- https://binchang2026.github.io/work-samples/agent/money-check.js : supplier invoice check (three-way match), one payment against open invoices, shop orders against payouts, and whether a table copied from a PDF adds up and which cell is wrong. One Node file, no packages, no network, free to use. Command line: `node money-check.js --call <tool> '<json>'`. MCP server on stdio: `node money-check.js <folder>`
+- https://binchang2026.github.io/work-samples/agent/tools.json : every tool with input schema, output schema, limits and examples
+- https://github.com/binchang2026/work-samples/tree/main/agent : how to connect and how it was checked
