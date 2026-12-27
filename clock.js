@@ -46,7 +46,8 @@ function cols(h,B){const f=(p,no)=>h.findIndex((c,i)=>p.test(c)&&!(no&&no.test(c
 const lab=(r,p)=>{for(let i=0;i<r.length;i++){const m=r[i].match(p);if(m)return m[1]||r.slice(i+1).find(c=>c)||''}return null},LN=/^(?:員工)?姓\s*名\s*[:：]?\s*(.*)$/,LI=/^(?:工號|員工編號|員工代號)\s*[:：]?\s*(.*)$/,LS=/^(?:門市|店別|分店|部門|單位)\s*[:：]?\s*(.*)$/;
 const MANY=/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g,TIMES=/^(?:\s*(?:[01]?\d|2[0-3])[:：][0-5]\d(?::[0-5]\d)?[\s,;、/]*)+$/;
 function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind='',lo=1e9,hi=-1e9,bad=0,rows=0;
-  const who=(id,name,store)=>{const k=(id||'')+'|'+(name||'');return P[k]??={id:id||'',n:name||id||'?',s:store||'',seg:[],pun:[],plan:0}};
+  const nm1=n=>{n=String(n||'').trim();return/[\u4e00-\u9fff]/.test(n)?n.replace(/([\u4e00-\u9fff])[\s\u3000]+(?=[\u4e00-\u9fff])/g,'$1').replace(/^[A-Za-z]{0,3}-?\d{2,8}[\s\-_.]*(?=[\u4e00-\u9fff])/,''):n};
+  const who=(id,name,store)=>{/* Excel 會吃掉工號前面的 0；名字中間的空白、前面黏的代號不算（12/28） */const k=String(id||'').trim().replace(/^0+(?=\d+$)/,'')+'|'+(name=nm1(name));return P[k]??={id:id||'',n:name||id||'?',s:store||'',seg:[],pun:[],plan:0}};
   const see=d=>{if(d<lo)lo=d;if(d>hi)hi=d};
   for(const T of tables){const R=T.map(r=>[...r].map(c=>{c=String(c??'').trim();return/[０-９：]/.test(c)?c.normalize('NFKC'):c}));let best=-1,H=-1;
     /* 班表：一列有 7 格以上連續的日子 */
