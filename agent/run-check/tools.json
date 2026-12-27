@@ -1,6 +1,6 @@
 {
  "name": "run-check",
- "version": "1.0.0",
+ "version": "1.1.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -190,6 +190,25 @@
        "checked"
       ]
      },
+     "calls_over_a_minute": {
+      "type": "object",
+      "properties": {
+       "times": {
+        "type": "integer"
+       },
+       "minutes": {
+        "type": "number"
+       },
+       "percent_of_tool_time": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "times",
+       "minutes",
+       "percent_of_tool_time"
+      ]
+     },
      "model_trips": {
       "type": [
        "object",
@@ -259,6 +278,7 @@
      "slowest_steps",
      "failed",
      "same_call_again",
+     "calls_over_a_minute",
      "model_trips",
      "text_read",
      "fix_first",

@@ -40,9 +40,13 @@ Our own two small websites, published 52 times in a few days. The log said: a th
 
 The second log was the Claude Code session that wrote this tool: the slowest step was a page test left running in the foreground until it hit the two-minute limit. It runs in the background now.
 
+## Why it looks at long calls first
+
+Researchers at the University of Washington measured about 4,300 real coding-agent sessions ([TraceLab, June 2026](https://syfi.cs.washington.edu/blog/2026-06-25-tracelab/)). About 4% of tool calls ran longer than a minute, and they took about 85% of all tool time. Calls under a second were 61% of the calls and 1% of the time. So a hundred quick calls rarely matter; the few slow ones do.
+
 ## How it was checked
 
-A second program, written separately, counted time tick by tick on 840 random logs with 43,570 steps in all three formats: no difference. A trace written by the real OpenTelemetry SDK was read correctly. 150 damaged logs gave an answer or a clear refusal. With a marker hidden in every text of a session, the marker never came back. Real logs so far: one Claude Code session and 52 GitHub Actions runs, all ours.
+A second program, written separately, counted time tick by tick on 900 random logs with 47,162 steps in all three formats: no difference. A trace written by the real OpenTelemetry SDK was read correctly. 150 damaged logs gave an answer or a clear refusal. With a marker hidden in every text of a session, the marker never came back. Real logs so far: one Claude Code session and 52 GitHub Actions runs, all ours.
 
 ## Limits
 

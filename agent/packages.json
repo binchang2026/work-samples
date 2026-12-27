@@ -85,11 +85,11 @@
   {
    "name": "run-check",
    "what": "Where an AI agent run or CI pipeline lost time, and whether a change helped",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
-   "file_sha256": "801be7f2f751a12bc7f452a13f39e5ae09b30b3d5671e4af7e0cb00dc0330309",
+   "file_sha256": "f21be86b31d0a81605de6370a228d2b57c3d06d2b9a52a9daf6cf1fb1851d876",
    "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/run-check/",
    "run": {
