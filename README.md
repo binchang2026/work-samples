@@ -23,9 +23,11 @@ Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-ma
 
 `run-check` says why a session or a GitHub Actions run was slow. `flow-check` reads a CSV export and says between which steps orders, claims or tickets wait. `call-check` reads a webrtc-internals dump and says why a call in the browser dropped. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All five run on your computer and send nothing anywhere.
 
+Tried with a real agent on 27 December 2026: Claude Haiku, five questions in plain words, no tool named ("Our customers say shipping takes forever. Where do the orders wait?"). It picked the right plugin five times out of five and answered each one correctly, for less than one US cent a question. The files were samples of ours, not a company's.
+
 ## For AI agents: invoice and payout checks over MCP
 
-[`agent/money-check.js`](agent/) answers four questions before money moves: which supplier invoice lines to ask about, which invoices one payment covers, which shop orders were never paid out, and whether a table copied from a PDF adds up. One Node file, no packages, no network. MCP server or command line:
+[`agent/money-check.js`](agent/) answers four questions before money moves, from CSV files or from rows in the conversation: which supplier invoice lines to ask about, which invoices one payment covers, which shop orders were never paid out, and whether a table copied from a PDF adds up. One Node file, no packages, no network. MCP server or command line:
 
 ```
 curl -O https://binchang2026.github.io/work-samples/agent/money-check.js
