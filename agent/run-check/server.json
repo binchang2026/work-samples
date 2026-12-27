@@ -1,0 +1,23 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/run-check",
+ "title": "Where an agent run lost time",
+ "description": "Where a Claude Code session, OpenTelemetry trace or GitHub Actions run lost time. Offline.",
+ "version": "1.2.0",
+ "websiteUrl": "https://binchang2026.github.io/work-samples/",
+ "repository": {
+  "url": "https://github.com/binchang2026/work-samples",
+  "source": "github",
+  "subfolder": "agent/run-check"
+ },
+ "packages": [
+  {
+   "registryType": "mcpb",
+   "identifier": "https://github.com/binchang2026/work-samples/releases/download/run-check-v1.2.0/run-check.mcpb",
+   "fileSha256": "6e778a01607340c0841efc2d7bfd48c02c07f96703817d45bb2ec8497b750474",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
+}
