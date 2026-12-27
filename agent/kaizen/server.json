@@ -1,0 +1,14 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.binchang2026/kaizen",
+ "title": "Kaizen Engine",
+ "description": "Send an event log, get waiting, rework, bottlenecks and the top fixes. Any process, any industry.",
+ "version": "0.1.0",
+ "websiteUrl": "https://kaizen.bin-086.workers.dev/",
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://kaizen.bin-086.workers.dev/mcp"
+  }
+ ]
+}

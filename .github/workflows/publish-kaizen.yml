@@ -1,0 +1,21 @@
+# Puts the Kaizen Engine (a remote server) in the official MCP Registry. Runs only when someone presses "Run workflow".
+name: Publish kaizen
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: The server answers
+        run: |
+          curl -fsS -m 20 https://kaizen.bin-086.workers.dev/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q kaizen_analyze
+      - name: Registry
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          cp agent/kaizen/server.json server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
