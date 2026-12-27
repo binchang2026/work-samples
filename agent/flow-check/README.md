@@ -33,6 +33,19 @@ node flow-check.js --call compare_periods '{"path":"/data/orders.csv","split_at"
 
 Inputs, outputs and limits: `https://binchang2026.github.io/work-samples/agent/flow-check/tools.json`
 
+## Try it in a minute
+
+[`sample-orders.csv`](sample-orders.csv) holds 60 made-up orders, 300 rows: order number, status, time, user. We gave it to Claude Haiku with one sentence, *"Our customers say shipping takes forever. Where do the orders wait?"*, and named no tool. It chose this one and answered:
+
+| Between | Middle case | Slowest tenth over | Share of all time |
+|---|---|---|---|
+| Credit check and manager approval | 6.3 days | 10.5 days | 75% |
+| Picked and shipped | 0.9 days | 1.5 days | 11% |
+| Manager approval and picked | 0.8 days | 1.2 days | 9% |
+| Received and credit check | 0.4 days | 0.8 days | 5% |
+
+It added that the export cannot say whether anyone was working on an order during those six days, and that the person who approves is the one to ask.
+
 ## Which exports work
 
 - **One row per step:** order number, status, time. With a start and an end column it also separates work from waiting.
