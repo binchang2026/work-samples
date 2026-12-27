@@ -1,6 +1,6 @@
 {
  "name": "run-check",
- "version": "1.1.0",
+ "version": "1.2.0",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -13,7 +13,7 @@
    "name": "check_run",
    "title": "Where did this agent run lose time?",
    "description": "Read the log of an AI agent run or a CI pipeline and say where the time went: the model or which tool, the slowest steps, what failed, which calls were asked twice word for word, how many trips to the model, what was read, and what to fix first with an estimate. Reads Claude Code session files (.jsonl), OpenTelemetry traces (OTLP JSON, gen_ai spans) and GitHub Actions jobs JSON.",
-   "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise.",
+   "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. counted_minutes shows what GitHub would count in a private repository; public repositories and GitHub Pages are free. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -221,6 +221,12 @@
        "null"
       ]
      },
+     "counted_minutes": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
      "fix_first": {
       "type": "array",
       "items": {
@@ -281,6 +287,7 @@
      "calls_over_a_minute",
      "model_trips",
      "text_read",
+     "counted_minutes",
      "fix_first",
      "not_visible",
      "left_out"

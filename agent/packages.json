@@ -85,11 +85,11 @@
   {
    "name": "run-check",
    "what": "Where an AI agent run or CI pipeline lost time, and whether a change helped",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/run-check/run-check.js",
-   "file_sha256": "f21be86b31d0a81605de6370a228d2b57c3d06d2b9a52a9daf6cf1fb1851d876",
+   "file_sha256": "ffd110a1ae020a89d712bae072fcf984f945986fa3af940bbb13d05e51abd004",
    "schema": "https://binchang2026.github.io/work-samples/agent/run-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/run-check/",
    "run": {
@@ -101,7 +101,7 @@
     {
      "name": "check_run",
      "what": "Read the log of an AI agent run or a CI pipeline and say where the time went: the model or which tool, the slowest steps, what failed, which calls were asked twice word for word, how many trips to the model, what was read, and what to fix first with an estimate. Reads Claude Code session files (.jsonl), OpenTelemetry traces (OTLP JSON, gen_ai spans) and GitHub Actions jobs JSON.",
-     "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise."
+     "limits": "Only names, times and sizes come back, never what was said or read. When several tools run at once the time is shared between them, so nothing adds up to more than 100%. A task is one request from the user (Claude Code), one trace, or one workflow run; time waiting for the user is not counted. counted_minutes shows what GitHub would count in a private repository; public repositories and GitHub Pages are free. In Claude Code logs the time between tools is counted as the model. An estimate shows where to look; it is not a promise."
     },
     {
      "name": "compare_runs",
