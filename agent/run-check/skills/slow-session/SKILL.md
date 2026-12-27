@@ -26,3 +26,4 @@ One file, Node 18 or newer, no network. It returns names, times and sizes, never
 - Time between tools is counted as the model. Say so when that share is large.
 - It sees time, not quality. Do not say a step was unnecessary only because it was slow.
 - An estimate shows where to look. It is not a promise.
+- If the log turns out to be orders, claims or tickets and not a run of an agent or a pipeline, this tool cannot read it. The plugin `flow-check` in the same marketplace can.

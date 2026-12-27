@@ -58,6 +58,10 @@ GitHub counts every job up to the next whole minute ([pricing page](https://docs
 
 Researchers at the University of Washington measured about 4,300 real coding-agent sessions ([TraceLab, June 2026](https://syfi.cs.washington.edu/blog/2026-06-25-tracelab/)). About 4% of tool calls ran longer than a minute, and they took about 85% of all tool time. Calls under a second were 61% of the calls and 1% of the time. So a hundred quick calls rarely matter; the few slow ones do.
 
+## Not an agent, but orders, claims or tickets?
+
+The same question for any process that leaves a log: [`flow-check`](https://github.com/binchang2026/work-samples/tree/main/agent/flow-check) reads the CSV your ERP or ticket system exports and says between which steps the days go. For a program that would rather call an address than run a file, the [Kaizen Engine](https://github.com/binchang2026/work-samples/tree/main/agent/kaizen) does the arithmetic online.
+
 ## How it was checked
 
 A second program, written separately, counted time tick by tick on 1,500 random logs with 77,651 steps in all three formats: no difference. A trace written by the real OpenTelemetry SDK was read correctly. 150 damaged logs gave an answer or a clear refusal. With a marker hidden in every text of a session, the marker never came back. Real logs so far: one Claude Code session and 52 GitHub Actions runs, all ours.
