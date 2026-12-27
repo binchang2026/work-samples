@@ -11,6 +11,16 @@ Look at finished work before you order. The companies are made up or public samp
 
 Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
 
+## Claude Code plugins
+
+```
+/plugin install run-check --marketplace binchang2026/work-samples
+/plugin install old-files --marketplace binchang2026/work-samples
+/plugin install money-check --marketplace binchang2026/work-samples
+```
+
+`run-check` says why a session or a GitHub Actions run was slow. `old-files` opens DBF, Paradox and Access files. `money-check` checks invoices, payments and payouts. All three run on your computer and send nothing anywhere.
+
 ## For AI agents: invoice and payout checks over MCP
 
 [`agent/money-check.js`](agent/) answers four questions before money moves: which supplier invoice lines to ask about, which invoices one payment covers, which shop orders were never paid out, and whether a table copied from a PDF adds up. One Node file, no packages, no network. MCP server or command line:

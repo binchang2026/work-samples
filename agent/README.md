@@ -11,6 +11,12 @@ Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no p
 
 ## Use it
 
+**Claude Code:** one line, then ask in plain words:
+
+```
+/plugin install money-check --marketplace binchang2026/work-samples
+```
+
 **Claude Desktop:** download `money-check.mcpb` from the [releases page](https://github.com/binchang2026/work-samples/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/money-check`.
 
 **Any other client:** get the file: `https://binchang2026.github.io/work-samples/agent/money-check.js`

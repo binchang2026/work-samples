@@ -1,0 +1,20 @@
+{
+ "name": "money-check",
+ "displayName": "Invoice and payout checks",
+ "version": "1.0.1",
+ "description": "Three-way invoice match, payments, shop payouts, and does this table add up. Offline.",
+ "author": {
+  "name": "Bin Chang",
+  "url": "https://binchang2026.github.io/work-samples/"
+ },
+ "homepage": "https://binchang2026.github.io/work-samples/",
+ "repository": "https://github.com/binchang2026/work-samples",
+ "keywords": [
+  "invoice",
+  "accounts payable",
+  "reconciliation",
+  "shopify",
+  "stripe",
+  "csv"
+ ]
+}

@@ -15,6 +15,12 @@ It reads:
 
 ## Use it
 
+**Claude Code:** one line, then ask "why was this session slow?":
+
+```
+/plugin install run-check --marketplace binchang2026/work-samples
+```
+
 **Claude Desktop:** download `run-check.mcpb` from the [releases page](https://github.com/binchang2026/work-samples/releases), open it and choose your folders. In the official MCP Registry it is `io.github.binchang2026/run-check`.
 
 **Any other client, or the command line:**

@@ -1,0 +1,62 @@
+{
+ "name": "bin-chang-tools",
+ "description": "Small checked tools that run on your own computer: where a session lost time, old database files, invoices and payouts.",
+ "owner": {
+  "name": "Bin Chang"
+ },
+ "plugins": [
+  {
+   "name": "run-check",
+   "displayName": "Where an agent run lost time",
+   "source": "./agent/run-check",
+   "description": "Where a Claude Code session, OpenTelemetry trace or GitHub Actions run lost time. Offline.",
+   "category": "development",
+   "keywords": [
+    "observability",
+    "claude code",
+    "opentelemetry",
+    "github actions",
+    "process mining"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  },
+  {
+   "name": "old-files",
+   "displayName": "Open old database files",
+   "source": {
+    "source": "git-subdir",
+    "url": "binchang2026/open-old-files",
+    "path": "agent"
+   },
+   "description": "Read dBase, FoxPro, Clipper, Paradox and Access tables, convert to CSV, fix garbled text. Offline.",
+   "category": "data",
+   "keywords": [
+    "dbf",
+    "dbase",
+    "foxpro",
+    "paradox",
+    "access",
+    "mdb",
+    "csv",
+    "encoding"
+   ],
+   "homepage": "https://binchang2026.github.io/open-old-files/"
+  },
+  {
+   "name": "money-check",
+   "displayName": "Invoice and payout checks",
+   "source": "./agent",
+   "description": "Three-way invoice match, payments, shop payouts, and does this table add up. Offline.",
+   "category": "finance",
+   "keywords": [
+    "invoice",
+    "accounts payable",
+    "reconciliation",
+    "shopify",
+    "stripe",
+    "csv"
+   ],
+   "homepage": "https://binchang2026.github.io/work-samples/"
+  }
+ ]
+}
