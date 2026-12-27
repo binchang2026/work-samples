@@ -36,7 +36,7 @@ Inputs, outputs and limits: `https://binchang2026.github.io/work-samples/agent/r
 
 ## First real use
 
-Our own two small websites, published 52 times in a few days. The log said: a third of the time the jobs were waiting for a machine, and 30% went into building with Jekyll, a program that turns Markdown into web pages. Our pages are finished HTML, so that build did nothing for us. We added one empty file named `.nojekyll`. Both Jekyll steps, about 14 seconds a time, are gone. Only a few runs since then, so the total is not judged yet; `compare_runs` says so itself.
+The last 52 publishes of our own two small websites, 26 each. The log said: a third of the time the jobs were waiting for a machine, and 30% went into building with Jekyll, a program that turns Markdown into web pages. Our pages are finished HTML, so that build did nothing for us. We added one empty file named `.nojekyll`. Both Jekyll steps, about 14 seconds a time, are gone. Only a few runs since then, so the total is not judged yet; `compare_runs` says so itself.
 
 The second log was the Claude Code session that wrote this tool: the slowest step was a page test left running in the foreground until it hit the two-minute limit. It runs in the background now.
 
