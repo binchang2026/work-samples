@@ -9,7 +9,22 @@ Look at finished work before you order. The companies are made up or public samp
 - **Old data into Odoo:** an old Access file loaded into Odoo 18, 19 and 20. 45 rejected rows down to 0, 2,557 cells read back, 0 differences. [Download the import files](https://binchang2026.github.io/work-samples/odoo-import-sample.zip)
 - **Payouts matched to the bank:** one month of Stripe and Shopify payouts against the bank and the order list. 16 payouts, 1 short, 1 never arrived, every other cent explained. [Open the Excel file](https://binchang2026.github.io/work-samples/payout-check-sample.xlsx)
 
-Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
+Free tools: [Payout Match](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, [Supplier invoice check](https://binchang2026.github.io/work-samples/invoice-check.html), a three-way match of purchase orders, goods received and invoices, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
+
+## 中文：免費的對帳網頁
+
+把 Excel 或 CSV 放進網頁，紅的就是要先問的。檔案不離開你的電腦，不用註冊。
+
+| 你想知道的 | 要放的檔 | 網頁 |
+|---|---|---|
+| **三單比對**：供應商有沒有多收、貨沒到就請款、同一筆請兩次 | 採購單、進貨單、發票 | [發票核對](https://binchang2026.github.io/work-samples/zh-invoice-check.html) |
+| **應收帳款沖帳**：客戶匯來的錢，付的是哪幾張單，誰過期、誰少付 | 應收明細、銀行明細（有支票、通路付款通知也可以） | [客戶匯款對帳](https://binchang2026.github.io/work-samples/zh-receivable-match.html) |
+| **金流撥款對帳**：綠界、藍新、Shopify、Stripe 哪幾張訂單沒撥款 | 訂單、撥款明細 | [撥款對帳](https://binchang2026.github.io/work-samples/zh-payout-match.html) |
+| **電子發票對帳**：網店哪幾張單沒開發票、開兩張、退貨沒作廢 | 訂單、發票（收款、銀行也可以） | [網店發票](https://binchang2026.github.io/work-samples/zh-einvoice-match.html) |
+| **門市對帳**：哪家店、哪一天少了錢，刷卡、外送、百貨都算 | POS、收款公司、銀行 | [門市對帳](https://binchang2026.github.io/work-samples/zh-store-match.html) |
+| **打卡和班表健檢**：哪個人、哪一天超過勞基法的時數 | 打卡檔或下個月的班表 | [打卡健檢](https://binchang2026.github.io/work-samples/zh-punch-check.html) |
+
+目前只用編的資料考過，真的公司檔還沒看過，所以第一次請拿上個月已經對好的帳來比。讀不懂你的檔，在網頁上留話，給我 20 列，我免費調到讀得懂。用 AI 工具做的，由 Bin Chang 負責。
 
 ## Claude Code plugins
 
