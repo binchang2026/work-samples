@@ -49,7 +49,7 @@ join(L,side,O){const F=side?Y.B:Y.A,P=side?Y.PB:Y.PA,g=new Map;for(const f of L)
 /* "Acme shop - Order 1001": take the number only after a word like order, or when the amount agrees */
 inText(s,O,amt){const hit=new Map,t=s.replace(/[()\[\]{},;:"']/g,' ');for(const w of[t.split(/\s+/),t.split(/[^\p{L}\p{N}]+/u)])w.forEach((x,i)=>{const k=Y.key(x),o=k.length>2&&O.get(k);if(!o)return;const sure=/^(order|orders|invoice|inv|no|nr|number|訂單|編號|單號|訂單編號)$/i.test((w[i-1]||'').replace(/[#.]/g,''))||/^#/.test(x);hit.set(k,hit.get(k)||sure||Math.abs(amt)===o.a)});const G=[...hit].filter(h=>h[1]);return G.length===1?G[0][0]:null},
 /* money that moves between the payment account and the bank is not a sale */
-mov:/^(automatic )?(payout|payout reversal|payout failure|payout cancel|topup|top up|transfer)$|withdrawal|bank deposit|currency conversion|\bhold\b|提領|轉出至銀行/i,no:/denied|void|cancel|expired|fail|error|pending|declined|requires|uncaptured|incomplete|失敗|取消|未付|待付/i,
+mov:/^(automatic )?(payout|payout reversal|payout failure|payout cancel|topup|top up|transfer)$|withdrawal|bank deposit|currency conversion|\bhold\b|提領|轉出至銀行/i,no:/denied|void|cancel|expired|fail|error|pending|declined|requires|uncaptured|incomplete|blocked|失敗|取消|未付|待付/i,
 /* 撥款檔裡沒付成的那幾列：不算收到錢 */dead(H){const h=H.map(X.norm),i=h.findIndex(x=>/^(status|付款狀態|付款結果|交易狀態)$/.test(x)),k=Y.kd(H)?h.indexOf('kind'):-1;return r=>i>=0&&Y.no.test(String(r[i]||'').replace(/_/g,' '))||k>=0&&/^(authorization|void)$/i.test(String(r[k]||'').trim())},
 mis:/\bfees?\b|adjust|reserve|\btax\b|bill payment|bill refund|調整|手續費/,
 way:/^(payment method|payment methods|payment type|gateway|payment gateway|payment method title|payment method 1)$|付款方式|支付方式|付款方法/,
