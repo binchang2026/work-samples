@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.9",
+   "version": "1.1.10",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "072d9f398f5f066430f8656bf17e265b419c53488d2e014ce1a10b25ae3fb4d0",
+   "file_sha256": "008443cf6f883e00974dab88555eb80da028ae447d443afafc364a8e07ed32e7",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -82,7 +82,7 @@
     {
      "name": "match_payouts_to_orders",
      "what": "Compare a web shop's order export (CSV) with the payment company's payout or transaction export (CSV), such as Shopify, Stripe, PayPal or ECPay. Finds paid orders with no payment, different amounts, double charges, disputes, refunds and high fees, and explains every step from sales to payout.",
-     "limits": "CSV only, one file each, up to 50 MB. Columns are found by their names: check columns_used first. If currencies_mixed is true the totals mean nothing: split the file. It does not look at the bank account."
+     "limits": "CSV only, one file each, up to 50 MB. Columns are found by their names: check columns_used first. Show the person every status in payout_statuses_not_known_counted_as_paid. If currencies_mixed is true the totals mean nothing: split the file. It does not look at the bank account."
     }
    ],
    "for_people": "https://binchang2026.github.io/work-samples/"
@@ -119,11 +119,11 @@
   {
    "name": "flow-check",
    "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
-   "version": "1.1.3",
+   "version": "1.1.4",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "0a6be2a0ad6b88a34c42065c41dcd0fc27e28be86dc5bf6b002181eb49402d38",
+   "file_sha256": "7c02df31367ec031aa5ad1e7b5fc855e187446cb60c1956b30c4c507b3788859",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {
@@ -206,11 +206,11 @@
   {
    "name": "pay-days",
    "what": "How long suppliers wait for their money and why, UK payment practices figures",
-   "version": "0.2.2",
+   "version": "0.2.3",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/pay-days/pay-days.js",
-   "file_sha256": "8af662f7f1a274990b8b16dbbd2b23c990f337af7259cf677afa6718c36b16e7",
+   "file_sha256": "5827be6a30137480f2fee274ebafcfb40ed087fc2d73b898df968493e7cb18fd",
    "schema": "https://binchang2026.github.io/work-samples/agent/pay-days/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/pay-days/",
    "run": {
