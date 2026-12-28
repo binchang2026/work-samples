@@ -3,7 +3,7 @@ name: Tell search engines
 on:
   push:
     branches: [main]
-    paths: ["**.html", "sitemap.xml", ".github/workflows/indexnow.yml"]
+    paths: ["**.html", "**.js", "**.css", "sitemap.xml", ".github/workflows/indexnow.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,10 +35,21 @@ jobs:
               return r.stdout if r.returncode == 0 else None
           known = before and subprocess.run(["git", "cat-file", "-e", before], capture_output=True).returncode == 0
           todo = [u for u in urls if not known or (old(name(u)) is None) or clean(old(name(u))) != clean(open(name(u)).read())]
-          if not todo: print("No page text changed."); sys.exit()
           def get(u):
               try: return urllib.request.urlopen(urllib.request.Request(u, headers={"Cache-Control": "no-cache"}), timeout=30).read()
               except urllib.error.URLError as e: return str(e).encode()
+          # Is this push really online? On 28 Dec 2026 GitHub built the commit before it, and a fix in a script stayed offline without a word.
+          run = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
+          files = [f for f in (run("diff", "--name-only", before, "HEAD").split("\n") if known else [name(u) for u in urls] + glob.glob("*.js") + glob.glob("*.css")) if f and not f.startswith(".") and os.path.isfile(f)]
+          for i in range(24):
+              stale = [f for f in files if get(base + f) != open(f, "rb").read()]
+              if not stale: break
+              run("fetch", "-q", "origin", "main")
+              if run("rev-parse", "HEAD") != run("rev-parse", "origin/main"): print("A newer push is on its way; that run checks."); sys.exit()
+              time.sleep(20)
+          else: sys.exit("Still old on the site after 8 minutes: " + " ".join(stale))
+          print(len(files), "changed files are online.")
+          if not todo: print("No page text changed."); sys.exit()
           for i in range(24):                                        # the site needs a minute or two after a push
               late = [u for u in todo if get(u) != open(name(u), "rb").read()]
               if not late: break
