@@ -1,7 +1,7 @@
 {
  "name": "money-check",
  "displayName": "Invoice and payout checks",
- "version": "1.1.5",
+ "version": "1.1.6",
  "description": "Three-way invoice match, payments, shop payouts, and does this table add up. Offline.",
  "author": {
   "name": "Bin Chang",
