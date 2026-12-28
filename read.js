@@ -24,7 +24,7 @@ P:{order:[/^(sales |sale |purchase )?(order|so|quotation|invoice)( (no|nr|num|nu
 norm:h=>String(h).replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[_\/.\-#:()%]+/g,' ').replace(/\s+/g,' ').trim(),
 guess(H){const N=H.map(X.norm),used=new Set,M={};for(const f of['order','qty','price','disc','product','customer','date']){M[f]=-1;for(const p of X.P[f]){const i=N.findIndex((h,k)=>!used.has(k)&&h&&p.test(h));if(i>=0){M[f]=i;used.add(i);break}}}return M},
 /* numbers: decide the decimal sign once for the whole column */
-comma(V){let c=0;for(const s of V){if(/\.\d+$/.test(s)&&!/,\d+$/.test(s)&&!/\.\d{3}$/.test(s))return false;if(/,\d{1,2}\D*$|,\d{4,}\D*$/.test(s))c=1}return !!c},
+comma(V){let c=0;for(const s of V){if(/\.\d+$/.test(s)&&!/,\d+$/.test(s)&&!/\.\d{3}$/.test(s))return false;if(/,\d{1,2}\D*$|,\d{4,}\D*$|^\D*0,\d+\D*$/.test(s))c=1}return !!c},
 num(s,co){let t=String(s).trim();if(!t)return null;const neg=/^\(.*\)$/.test(t)||/^\D*-/.test(t);if(/[a-z]{4,}/i.test(t))return NaN;t=t.replace(/[^\d.,eE+]/g,'').replace(/^[.,]+(?=\D|$)/,'');if(/^\d+(\.\d+)?[eE]/.test(t))return Number(s);t=co?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');if(!/^\d*\.?\d*$/.test(t)||!/\d/.test(t))return NaN;return(neg?-1:1)*Number(t)},
 /* dates: day first or month first is read from the whole column */
 order(V){let d=0,m=0,x=0;for(const s of V){const k=String(s).trim().match(/^(\d{1,2})[\/.\- ](\d{1,2})[\/.\- ](\d{4}|\d{2})\b/);if(!k)continue;x++;if(+k[1]>12)d++;if(+k[2]>12)m++}return{d,m,x,un:x>0&&!d&&!m,mix:d>0&&m>0}},
