@@ -1,0 +1,54 @@
+# After a page changes, tells Bing and the other IndexNow engines its address. Only public addresses from sitemap.xml are sent.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+      - name: Wait for the live page, then send what changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, re, subprocess, sys, time, urllib.request, urllib.error
+          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
+          key = next(m.group(1) for m in (re.fullmatch(r"([0-9a-f]{32})\.txt", f) for f in glob.glob("*.txt")) if m)
+          base = os.path.commonprefix(urls); base = base[:base.rfind("/") + 1]
+          name = lambda u: u[len(base):] or "index.html"
+          clean = lambda s: re.sub(r"\?v=[0-9a-f]+", "", s)          # a new version stamp alone is not a change
+          before = os.environ.get("BEFORE") or ""
+          def old(f):
+              r = subprocess.run(["git", "show", f"{before}:{f}"], capture_output=True, text=True)
+              return r.stdout if r.returncode == 0 else None
+          known = before and subprocess.run(["git", "cat-file", "-e", before], capture_output=True).returncode == 0
+          todo = [u for u in urls if not known or (old(name(u)) is None) or clean(old(name(u))) != clean(open(name(u)).read())]
+          if not todo: print("No page text changed."); sys.exit()
+          def get(u):
+              try: return urllib.request.urlopen(urllib.request.Request(u, headers={"Cache-Control": "no-cache"}), timeout=30).read()
+              except urllib.error.URLError as e: return str(e).encode()
+          for i in range(24):                                        # the site needs a minute or two after a push
+              late = [u for u in todo if get(u) != open(name(u), "rb").read()]
+              if not late: break
+              time.sleep(20)
+          else: sys.exit("Still the old page after 8 minutes: " + " ".join(late))
+          if get(base + key + ".txt").decode().strip() != key: sys.exit("The key file cannot be read.")
+          body = json.dumps({"host": base.split("/")[2], "key": key, "keyLocation": base + key + ".txt", "urlList": todo}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          try: r = urllib.request.urlopen(req, timeout=60); code, text = r.status, r.read().decode()
+          except urllib.error.HTTPError as e: code, text = e.code, e.read().decode()
+          print(code, text); print(len(todo), "addresses:"); print("\n".join(todo))
+          if code not in (200, 202): sys.exit(1)
+          PY
