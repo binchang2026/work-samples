@@ -87,4 +87,4 @@ $('#p').onclick=e=>{const b=e.target.closest('[data-j]');if(b)show(+b.dataset.j)
 $('#pg').onclick=e=>{const b=e.target.closest('button');if(b){pg+=+b.dataset.p;GO()}};
 const T=(h,r)=>[h,...r].map(x=>x.join('\t')).join('\n');$('#a').value=T(['櫃名','結帳次數','入帳天數','抽成%','刷卡費%','管理費','水電'],C.map(c=>[c.s,c.k,c.n,c.cut,c.card,...c.fix.map(f=>f.a)]));$('#b').value=T(['櫃名','日期','營業額','刷卡'],S.map(x=>[x.s,x.d,x.v,x.c]));$('#c').value=T(['櫃名','入帳日期','入帳金額'],B.map(x=>[x.s,x.d,x.a]));
 const dg=$('#dg');$('#op').onclick=()=>dg.showModal();$('#cl').onclick=()=>dg.close();$('#go').onclick=()=>{try{const n=new Date,t=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);draw(Paste.contracts($('#a').value),Paste.sales($('#b').value),Paste.bank($('#c').value),$('#a').value===A0&&$('#b').value===B0?today:t,1);$('#er').textContent='';dg.close();document.querySelector('main').scrollLeft=0}catch(e){$('#er').textContent=e.message}};const A0=$('#a').value,B0=$('#b').value;
-draw(C,S,B,today)}</script></html>
+draw(C,S,B,today)}</script></html><script src="visit.js?v=a128b5f1" data-s="worksamples" defer></script>
