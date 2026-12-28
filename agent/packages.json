@@ -1,7 +1,7 @@
 {
  "publisher": "Bin Chang",
  "contact": "https://binchang2026.github.io/open-old-files/author.html",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "Each file runs on the caller's own computer. No account, no key, no network.",
  "packages": [
   {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.12",
+   "version": "1.1.13",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "c6db139220a099a8e94a68c2ea4b397ee9229bb776f6e18d18239b38c5c3f4bc",
+   "file_sha256": "932b8802dd4aa73ff39458ed7f4f6feaefd9c6d9168c6ac613f4d41f0b523b30",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
