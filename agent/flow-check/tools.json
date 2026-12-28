@@ -1,6 +1,6 @@
 {
  "name": "flow-check",
- "version": "1.1.2",
+ "version": "1.1.3",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -156,6 +156,10 @@
       "minItems": 1,
       "maxItems": 60
      },
+     "count_cancelled": {
+      "type": "boolean",
+      "description": "Default false: cases that end as cancelled or void are set aside and reported on their own"
+     },
      "same_steps": {
       "type": "array",
       "description": "Steps that are one step under different names, for example [[\"Inspect\",\"Inspect (QC)\"]]. Each group counts as its first name",
@@ -211,6 +215,9 @@
         "type": "string"
        }
       }
+     },
+     "cancelled_cases": {
+      "type": "object"
      },
      "read": {
       "type": "object"
@@ -425,6 +432,10 @@
       "minItems": 1,
       "maxItems": 60
      },
+     "count_cancelled": {
+      "type": "boolean",
+      "description": "Default false: cases that end as cancelled or void are set aside and reported on their own"
+     },
      "same_steps": {
       "type": "array",
       "description": "Steps that are one step under different names, for example [[\"Inspect\",\"Inspect (QC)\"]]. Each group counts as its first name",
@@ -456,6 +467,9 @@
     "type": "object",
     "properties": {
      "cases": {
+      "type": "object"
+     },
+     "cancelled_cases_left_out": {
       "type": "object"
      },
      "numbers": {

@@ -66,6 +66,8 @@ CSV with comma, semicolon or tab; UTF-8, UTF-16, Big5 or GBK. Dates such as 2026
 
 ## Limits
 
+- Orders that end as cancelled, voided or withdrawn are set aside and reported on their own (from 1.1.3; before that they were counted, and "received to cancelled" could come out as the longest wait). Send `count_cancelled: true` to count them. Checked on 120 made-up files; not on a real export with cancelled orders.
+
 Nights, weekends and holidays count as time. Cases still open when the file was exported look shorter than they are. A long gap shows where to go and ask. It does not say who is at fault.
 
 Want someone to go through it with you? Bin Chang has improved factory lines for ten years, and an order that waits for a signature is the same problem as a shoe that waits for the next machine. [Leave a message](https://binchang2026.github.io/work-samples/?s=agent), asking is free.

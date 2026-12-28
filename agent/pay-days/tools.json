@@ -1,6 +1,6 @@
 {
  "name": "pay-days",
- "version": "0.2.1",
+ "version": "0.2.2",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -13,7 +13,7 @@
    "name": "late_payments_from_csv",
    "title": "Why do we pay suppliers late? (reads the CSV)",
    "description": "Read a CSV list of supplier invoices as the accounting program exports it and say, in one call, how many were paid late, why (approved too late, approved in time but missed the payment run, disputed), the UK payment practices figures, and which of four changes would leave the fewest late, with the extra cash each needs. Finds the columns itself.",
-   "limits": "CSV only; save an Excel sheet as CSV first. One company, one currency. The replay never pays an invoice later than it was paid. Invoice amounts and numbers of odd rows come back, supplier names do not. Not legal advice.",
+   "limits": "CSV only; save an Excel sheet as CSV first. Rows marked void, cancelled, deleted, draft, rejected or reversed are left out and counted in read.left_out_as_cancelled. One company, one currency. The replay never pays an invoice later than it was paid. Invoice amounts and numbers of odd rows come back, supplier names do not. Not legal advice.",
    "inputSchema": {
     "type": "object",
     "properties": {
