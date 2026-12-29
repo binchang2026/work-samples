@@ -11,6 +11,8 @@ Look at finished work before you order. The companies are made up or public samp
 
 Free tools: [Orders vs Payouts](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, [Supplier invoice check](https://binchang2026.github.io/work-samples/invoice-check.html), a three-way match of purchase orders, goods received and invoices, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
 
+Guide: [AWS Extended Support fees that start on 1 February and 1 March 2027](guides/aws-extended-support-fees-february-march-2027.md): ElastiCache Redis 6, PostgreSQL 14, EKS 1.35. What each adds per month, and one script that finds them in every region.
+
 Guide: [Why does my Shopify or Stripe payout not match my sales?](guides/shopify-stripe-payout-does-not-match-sales.md) How to find the one order nobody paid you for.
 
 ## 中文：免費的對帳網頁
