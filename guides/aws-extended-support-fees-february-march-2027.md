@@ -10,7 +10,7 @@ Nothing changes in your account, and the bill still goes up. Three common versio
 
 PostgreSQL 12 already pays. On 1 March 2027 its rate doubles, from $0.10 to $0.20 per vCPU-hour.
 
-The $0.10 is the RDS rate in US East. For your region, and for Aurora, look at the price pages below. Dates and prices were read there on 29 December 2026.
+The $0.10 is the rate in US East (Ohio), the same for RDS and Aurora. Other regions can differ, so look yours up on the price pages below. Read replicas and standby copies pay too. Aurora Serverless pays per capacity unit instead. Dates and prices were read there on 29 December 2026.
 
 ## What that is per month
 
@@ -74,7 +74,7 @@ To be plain about it: the program was tested on made-up bills in the AWS export 
 ## AWS pages
 
 - [ElastiCache versions and dates](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-versions.html), [charges](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-charges.html), [prices](https://aws.amazon.com/elasticache/pricing/)
-- [RDS for PostgreSQL dates](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html), [Aurora PostgreSQL dates](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html), [charges](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-charges.html), [prices](https://aws.amazon.com/rds/postgresql/pricing/)
+- [RDS for PostgreSQL dates](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html), [Aurora PostgreSQL dates](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html), [charges](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-charges.html), [RDS prices](https://aws.amazon.com/rds/postgresql/pricing/), [Aurora prices](https://aws.amazon.com/rds/aurora/pricing/)
 - [EKS dates](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html), [prices](https://aws.amazon.com/eks/pricing/)
 
 Bin Chang. Written and tested with an AI tool, on 29 December 2026.
