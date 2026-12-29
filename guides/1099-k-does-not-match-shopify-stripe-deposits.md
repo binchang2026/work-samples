@@ -27,7 +27,11 @@ If your own list ends at the same number as your bank statement, the form is exp
 | **Stripe** | the day the money became available in your Stripe balance (`available_on`), since tax year 2023 | A card charged on 30 December can be on next year's form |
 | **Shopify Payments** | the day the transaction posted, in UTC | A sale at 8 pm in New York on 31 December is already 1 January |
 
-Your order report uses the day of the order, in your own time zone. That is why single months can be off by a few sales although nothing is wrong. Sources: [Stripe](https://support.stripe.com/questions/1099-k-forms-issued-by-stripe-reconciliation-report), [Shopify](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/tax-reporting).
+Your order report uses the day of the order, in your own time zone. That is why single months can be off by a few sales although nothing is wrong.
+
+Make a list of the sales that change year and give it to your tax preparer. It is short, and it matters: in 2023 [a Stripe seller](https://ttlc.intuit.com/community/get-your-taxes-done-using-turbotax-6/stripe-payments-order-on-vs-available-on-dates-amend-vs-schedule-c-25105) asked about amending a fifth return in a row because of these dates.
+
+Sources: [Stripe](https://support.stripe.com/questions/1099-k-forms-issued-by-stripe-reconciliation-report), [Shopify](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/tax-reporting).
 
 ## Shopify: check the form in ten minutes
 

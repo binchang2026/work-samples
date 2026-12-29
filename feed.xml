@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 22:53:37 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 22:54:18 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -206,7 +206,9 @@ done
 </tr>
 </tbody>
 </table>
-<p>Your order report uses the day of the order, in your own time zone. That is why single months can be off by a few sales although nothing is wrong. Sources: <a href="https://support.stripe.com/questions/1099-k-forms-issued-by-stripe-reconciliation-report">Stripe</a>, <a href="https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/tax-reporting">Shopify</a>.</p>
+<p>Your order report uses the day of the order, in your own time zone. That is why single months can be off by a few sales although nothing is wrong.</p>
+<p>Make a list of the sales that change year and give it to your tax preparer. It is short, and it matters: in 2023 <a href="https://ttlc.intuit.com/community/get-your-taxes-done-using-turbotax-6/stripe-payments-order-on-vs-available-on-dates-amend-vs-schedule-c-25105">a Stripe seller</a> asked about amending a fifth return in a row because of these dates.</p>
+<p>Sources: <a href="https://support.stripe.com/questions/1099-k-forms-issued-by-stripe-reconciliation-report">Stripe</a>, <a href="https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-states/tax-reporting">Shopify</a>.</p>
 <h2>Shopify: check the form in ten minutes</h2>
 <ol>
 <li>Finance &gt; Payouts &gt; View transactions &gt; Export. Choose <strong>1099-K Transactions</strong> and the whole year.</li>
