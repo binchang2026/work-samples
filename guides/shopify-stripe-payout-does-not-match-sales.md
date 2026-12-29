@@ -72,6 +72,8 @@ A year brings cases that one month mostly does not. Each of them looks like a mi
 | Every payout adds up to zero | The file has a row of the type `payout`, with a minus. Leave those rows out |
 | Sales look too low | A bill paid from the balance, a reserve or an adjustment is mixed in. Sales are the rows of the type `charge` |
 
+**PayPal is different.** Money stays in your PayPal balance until you, or an automatic sweep, move it. A withdrawal does not belong to certain orders, so ask only one thing: did each withdrawal reach the bank? In the activity download, filter the Type column for General Withdrawal or Transfer to Bank, leave out the pending ones, and look for each amount in the bank file. If the same amount comes back as a plus a few days later, the bank sent it back.
+
 Payouts are not your revenue. Shopify writes the same about its own [activity report](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report), which gives you the starting and the ending balance for any 12 months. Give that PDF to your accountant together with your list.
 
 The menu names are from [Shopify's help page on payouts](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details), read on 29 December 2026.
