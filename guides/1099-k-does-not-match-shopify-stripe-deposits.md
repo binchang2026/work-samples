@@ -16,6 +16,8 @@ What you can do is walk from one number to the other, line by line, until nothin
 | Sales of late December 2025, paid out in January 2026 | +147.49 |
 | **Payouts that reached the bank in 2026** | **33,983.51** |
 
+[The same table as an Excel file](https://binchang2026.github.io/work-samples/1099-k-to-bank-sample.xlsx), with the twelve months next to the form.
+
 If your own list ends at the same number as your bank statement, the form is explained. If it does not, the rest is what you need to look for.
 
 ## The part most people miss: which day counts
