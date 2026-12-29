@@ -39,6 +39,8 @@ The payment company often gets your number with something added: 1001 becomes SH
 
 A payout that Shopify calls paid still has to arrive. Match each payout to one bank deposit. That is a separate check, and it finds a different kind of mistake.
 
+First, make sure the file is from the bank. The list you get from Payouts > Export in Stripe has a date and an amount on every row, so it looks like a bank statement. So does an account exported from QuickBooks or Xero. Match your payouts against one of those and everything agrees, because you are comparing Stripe with Stripe. Money that never arrived stays hidden.
+
 Look at how your bank writes its export before you match anything. These four go wrong quietly:
 
 | In the bank file | What happens |
@@ -49,6 +51,14 @@ Look at how your bank writes its export before you match anything. These four go
 | The sender is in its own column, not in the description | You search for "Stripe" and find nothing |
 
 If the file has a running balance, use it as the test: the balance before, plus the amount, must give the balance after, row by row. When it does, you have the right column and the right signs.
+
+### If you use Stripe
+
+The file to match is Reports > Payout reconciliation > Itemized. [Stripe's own page](https://docs.stripe.com/reports/payout-reconciliation) explains three things about it that look like missing money:
+
+- **Instant and manual payouts are not in it.** It covers automatic payouts only. If a Stripe deposit in your bank has no payout in the file, get the full list from Payouts > Export and look there.
+- **A failed payout is in a section of its own**, Failed payouts. The column `retried_payout_id` names the payout that sent the money again. Your bank may show the first one coming in and going back out.
+- **The date is not the day it reached the bank.** `automatic_payout_effective_at` is the day the money left your Stripe balance. The deposit can be a few days later, after a weekend or a holiday.
 
 ## A whole year at once, for the tax return
 

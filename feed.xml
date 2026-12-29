@@ -592,6 +592,7 @@ class SaleOrderLine(models.Model):
 </ul>
 <h2>Then check the bank</h2>
 <p>A payout that Shopify calls paid still has to arrive. Match each payout to one bank deposit. That is a separate check, and it finds a different kind of mistake.</p>
+<p>First, make sure the file is from the bank. The list you get from Payouts &gt; Export in Stripe has a date and an amount on every row, so it looks like a bank statement. So does an account exported from QuickBooks or Xero. Match your payouts against one of those and everything agrees, because you are comparing Stripe with Stripe. Money that never arrived stays hidden.</p>
 <p>Look at how your bank writes its export before you match anything. These four go wrong quietly:</p>
 <table>
 <thead>
@@ -620,6 +621,13 @@ class SaleOrderLine(models.Model):
 </tbody>
 </table>
 <p>If the file has a running balance, use it as the test: the balance before, plus the amount, must give the balance after, row by row. When it does, you have the right column and the right signs.</p>
+<h3>If you use Stripe</h3>
+<p>The file to match is Reports &gt; Payout reconciliation &gt; Itemized. <a href="https://docs.stripe.com/reports/payout-reconciliation">Stripe's own page</a> explains three things about it that look like missing money:</p>
+<ul>
+<li><strong>Instant and manual payouts are not in it.</strong> It covers automatic payouts only. If a Stripe deposit in your bank has no payout in the file, get the full list from Payouts &gt; Export and look there.</li>
+<li><strong>A failed payout is in a section of its own</strong>, Failed payouts. The column <code>retried_payout_id</code> names the payout that sent the money again. Your bank may show the first one coming in and going back out.</li>
+<li><strong>The date is not the day it reached the bank.</strong> <code>automatic_payout_effective_at</code> is the day the money left your Stripe balance. The deposit can be a few days later, after a weekend or a holiday.</li>
+</ul>
 <h2>A whole year at once, for the tax return</h2>
 <p>No app is needed for a one-time clean-up. You need three files:</p>
 <ol>
