@@ -27,5 +27,6 @@ Run it like this. A long JSON input can also be a file name in place of the JSON
 
 - Repeat the amounts and reasons as they come back. Do not round them and do not fill in a missing number.
 - When the answer is `several`, do not pick one. Ask the customer or look at the payment note.
+- `check_invoice_files` gives two lists. Report both: `lines_with_something`, and `invoices_with_something` (freight the order did not have, a wrong total, another supplier). Say what `whole_invoice_checks.not_done` could not check.
 - For files, read `columns_used` first. If `currencies_mixed` is true, split the file before using any total.
 - It finds what the papers show. A person decides whether to pay.

@@ -4,7 +4,7 @@ Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no p
 
 | Tool | Question it answers |
 |---|---|
-| `check_invoice_files` | Three CSV files in: which supplier invoice lines should we ask about before paying? Three-way match: order, goods received, invoice |
+| `check_invoice_files` | Three CSV files in: which supplier invoice lines should we ask about before paying? Three-way match: order, goods received, invoice. Also the whole invoice: freight the order did not have, a total that is not its parts, another supplier than the one you ordered from |
 | `check_supplier_invoices` | The same, when the lines are already in the conversation |
 | `check_table_totals` | Does this table, copied from a PDF or a scan, add up? If not, which cell is wrong and what should it say? |
 | `match_payment_to_invoices` | The customer paid one amount. Which invoices does it cover, and is that the only answer? |
@@ -41,9 +41,13 @@ Inputs, outputs, limits and examples: `https://binchang2026.github.io/work-sampl
 
 With made-up data where every mistake was planted on purpose. 7,288 invoice lines, 766 payments and 10,125 shop orders: each planted mistake was found, with the right amount, and nothing else was reported. Payments were compared with trying every combination. `check_invoice_files` was given 80 made-up months, 2,003 invoice lines, as CSV files with five sets of English and Chinese headings: the same answer as the tool that takes the rows.
 
+`check_invoice_files`, somebody else's cases and answers: 500 three-way matching cases with 13 kinds of problems, [made up by DevLCodes](https://huggingface.co/datasets/DevLCodes/three-way-matching-dataset) (MIT licence). We used the figures, not the scanned papers. Version 1.1.15 got 432 right and let 68 pass without a word: added freight, a wrong invoice total, an invoice from another supplier. That is why 1.1.16 also checks the whole invoice. It was repaired on one half and then run once on the other: 250 of 250, before the repair 209. The two halves come from the same generator, so expect less from real papers. The same cases in 16 export layouts, headings in English and Chinese: nothing missed without saying so.
+
 `check_table_totals`, made-up tables: 2,400 clean ones raised no false alarm. In 2,400 with one changed number, 2,298 were called wrong and 22 passed without a word; the rest were listed under totals it does not understand. When it named one cell it was the changed one in 1,699 of 1,700 cases.
 
 `check_table_totals`, real tables taken out of public PDFs by a program: on the first try, 17 of 34 raised no alarm. Some alarms were our fault and are fixed; now 24 of 34 raise none. Most of the other ten were broken by the extraction or start on an earlier page, so the alarm is fair. In one of them, arrests in the United States, the printed PDF itself does not add up in four rows: liquor laws says 48.2, men plus women is 458.2.
+
+`check_table_totals`, 51 public CSV files made by others: 1.1.15 raised an alarm on three, two of them wrong (it expected an unpaid invoice to show the paid amount). 1.1.16 raises one, and that table really does not add up in 22 of 1,500 rows.
 
 It has not been run on a real company's books yet, so compare the first month with one you already closed.
 

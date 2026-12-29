@@ -1,6 +1,6 @@
 {
  "name": "flow-check",
- "version": "1.1.5",
+ "version": "1.1.6",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -66,6 +66,12 @@
       "type": "array",
       "items": {
        "type": "string"
+      }
+     },
+     "dates_left_out": {
+      "type": "array",
+      "items": {
+       "type": "object"
       }
      },
      "date_order": {

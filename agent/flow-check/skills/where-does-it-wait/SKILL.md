@@ -17,6 +17,7 @@ One file, Node 18 or newer, no network. It only reads the export.
    node "${CLAUDE_PLUGIN_ROOT}/flow-check.js" --call find_waiting '{"path":"/full/path/export.csv","case":"Order No","step":"Status","time":"Changed at"}'
    ```
    One row per order with several dates: use `"date_columns":["Order date","Shipped","Invoiced","Paid"]` in place of `step` and `time`.
+   The tool leaves out due dates, planned dates and the clock of the file, and lists them in `dates_left_out`. Tell the user which. If one of them did happen, name all the dates yourself in `date_columns`.
    A planned date nobody waits for, such as the day of a trip: put it in `leave_out`.
    If the answer has `maybe_one_step`, those names look like one step written in different ways. Until they are joined, the times and the repeats are wrong. Call again with them, and tell the user which names you joined:
    ```

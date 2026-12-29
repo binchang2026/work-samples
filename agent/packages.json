@@ -1,7 +1,7 @@
 {
  "publisher": "Bin Chang",
  "contact": "https://binchang2026.github.io/open-old-files/author.html",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "note": "Each file runs on the caller's own computer. No account, no key, no network.",
  "packages": [
   {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.15",
+   "version": "1.1.16",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "48692ac7433b0442d3f876351aed58a4574d3ec0afade821b74fac9fbd40fcab",
+   "file_sha256": "8c58f99e3f442674aa6b21d3860e4d2df09813b03b1ce7747bf5aab1b18f4c9f",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -62,12 +62,12 @@
     {
      "name": "check_supplier_invoices",
      "what": "Compare supplier invoice lines with purchase orders and goods received, and say which money to ask about before paying: price too high, more than ordered, not received yet, billed twice, unknown order, wrong arithmetic. Every questioned cent gets one reason.",
-     "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It finds what the papers show; a person decides whether to pay."
+     "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It sees lines only: freight, the invoice total and who sent the invoice are checked by check_invoice_files, not here. It finds what the papers show; a person decides whether to pay."
     },
     {
      "name": "check_invoice_files",
      "what": "The same three-way match as check_supplier_invoices, straight from CSV exports: purchase orders, goods received (optional) and supplier invoices. Nothing has to be typed over. Finds the columns by their headings in English or Chinese, also for exports from ERPNext, Odoo, Dolibarr, Tryton and Taiwanese systems.",
-     "limits": "Check columns_used first. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay."
+     "limits": "Check columns_used first. Report both lists: lines_with_something, and invoices_with_something (freight the order did not have, a wrong total, another supplier; the 200 largest are listed); ask_before_paying at the top is the lines only. whole_invoice_checks says what could not be checked. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay."
     },
     {
      "name": "check_table_totals",
@@ -119,11 +119,11 @@
   {
    "name": "flow-check",
    "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
-   "version": "1.1.5",
+   "version": "1.1.6",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "f25abec57de2d3e3fc36d3948ee4a7600bc410dc733fbaacbdaccbb2421eed3d",
+   "file_sha256": "ee846af207ada35379a384aca3c7beb334ecee53acae7e914535509ddc4b7e79",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {
@@ -206,11 +206,11 @@
   {
    "name": "pay-days",
    "what": "How long suppliers wait for their money and why, UK payment practices figures",
-   "version": "0.2.4",
+   "version": "0.2.5",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/pay-days/pay-days.js",
-   "file_sha256": "55e52c30d009809df9a88959ef603866cc5e75b36e7676d16f1d682a8cabf953",
+   "file_sha256": "ecce1e27df708e7cbf71664f540b6ebced66aaa61646d0de38d53809adb80cf7",
    "schema": "https://binchang2026.github.io/work-samples/agent/pay-days/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/pay-days/",
    "run": {

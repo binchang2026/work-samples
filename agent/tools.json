@@ -1,6 +1,6 @@
 {
  "name": "money-check",
- "version": "1.1.15",
+ "version": "1.1.16",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -13,7 +13,7 @@
    "name": "check_supplier_invoices",
    "title": "Check supplier invoices (three-way match)",
    "description": "Compare supplier invoice lines with purchase orders and goods received, and say which money to ask about before paying: price too high, more than ordered, not received yet, billed twice, unknown order, wrong arithmetic. Every questioned cent gets one reason.",
-   "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It finds what the papers show; a person decides whether to pay.",
+   "limits": "Amounts before tax, one currency. Items must carry the same code on every document. It sees lines only: freight, the invoice total and who sent the invoice are checked by check_invoice_files, not here. It finds what the papers show; a person decides whether to pay.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -491,7 +491,7 @@
    "name": "check_invoice_files",
    "title": "Check supplier invoices from three CSV files",
    "description": "The same three-way match as check_supplier_invoices, straight from CSV exports: purchase orders, goods received (optional) and supplier invoices. Nothing has to be typed over. Finds the columns by their headings in English or Chinese, also for exports from ERPNext, Odoo, Dolibarr, Tryton and Taiwanese systems.",
-   "limits": "Check columns_used first. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay.",
+   "limits": "Check columns_used first. Report both lists: lines_with_something, and invoices_with_something (freight the order did not have, a wrong total, another supplier; the 200 largest are listed); ask_before_paying at the top is the lines only. whole_invoice_checks says what could not be checked. One currency, amounts before tax; in a Chinese file 5% tax on one side only is noticed and taken out (tax_taken_out). A price up to 0.5% above the order passes. Save Excel sheets as CSV first. A person decides whether to pay.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -625,6 +625,119 @@
        "additionalProperties": false
       }
      },
+     "invoices_with_something": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "invoice": {
+         "type": "string"
+        },
+        "order": {
+         "type": "string"
+        },
+        "ask_before_paying": {
+         "type": "number"
+        },
+        "reasons": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "code": {
+            "type": "string"
+           },
+           "reason": {
+            "type": "string"
+           },
+           "amount": {
+            "type": "number"
+           }
+          },
+          "required": [
+           "code",
+           "reason",
+           "amount"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "invoice",
+        "order",
+        "ask_before_paying",
+        "reasons",
+        "note"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "invoices_with_something_count": {
+      "type": "integer"
+     },
+     "whole_invoice_checks": {
+      "type": "object",
+      "properties": {
+       "done": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "not_done": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "what": {
+           "type": "string"
+          },
+          "why": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "what",
+          "why"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "suppliers_spelled_differently": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "on_invoices": {
+           "type": "string"
+          },
+          "on_orders": {
+           "type": "string"
+          },
+          "invoices": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "on_invoices",
+          "on_orders",
+          "invoices"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "done",
+       "not_done",
+       "suppliers_spelled_differently"
+      ],
+      "additionalProperties": false
+     },
      "received_but_not_on_any_order": {
       "type": "integer"
      },
@@ -721,6 +834,9 @@
      "ask_before_paying",
      "by_reason",
      "lines_with_something",
+     "invoices_with_something",
+     "invoices_with_something_count",
+     "whole_invoice_checks",
      "received_but_not_on_any_order",
      "compared_in_another_unit",
      "receipts_were_checked",
