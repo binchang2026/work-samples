@@ -14,6 +14,7 @@ Chinese versions, and four more checks for shops in Taiwan, are [further down](#
 
 ## Guides
 
+- [My 1099-K does not match my Shopify or Stripe deposits](guides/1099-k-does-not-match-shopify-stripe-deposits.md): from the form to the bank, line by line. Which day each company counts, and how to get the list behind the form.
 - [Why does my Shopify or Stripe payout not match my sales?](guides/shopify-stripe-payout-does-not-match-sales.md) How to find the one order nobody paid you for. With a part on doing a whole year at once, without an app.
 - [AWS Extended Support fees that start on 1 February and 1 March 2027](guides/aws-extended-support-fees-february-march-2027.md): ElastiCache Redis 6, PostgreSQL 14, EKS 1.35. What each adds per month, and one script that finds them in every region.
 - Odoo, in the other repository: [state WA becomes Western Australia on import](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md), [one sales order per line](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md), [unit prices with too many decimals](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md).
