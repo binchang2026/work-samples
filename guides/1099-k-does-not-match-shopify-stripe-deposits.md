@@ -64,7 +64,7 @@ Before the form is there, you can work out what it will say. Take Reports > Payo
 
 ## If you let an AI do it
 
-Tell it which day counts. I asked a small language model six times for Box 1a from a Stripe or Shopify export, and it was wrong six times: it added up the sales by the day of the sale. There is a [free check for AI assistants](https://github.com/binchang2026/work-samples/tree/main/agent) that uses the right day. It runs on your computer and sends nothing. Never give an AI the tax number on the form. It is not needed.
+Tell it which day counts. Before the form had arrived, I asked a small language model six times what Box 1a would be, from a Stripe or Shopify export. It was wrong six times: it added up the sales by the day of the sale. With the form next to the export it did much better and found the reason five times out of six. There is a [free check for AI assistants](https://github.com/binchang2026/work-samples/tree/main/agent) that uses the right day. It runs on your computer and sends nothing. Never give an AI the tax number on the form. It is not needed.
 
 ## Still off?
 

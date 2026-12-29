@@ -1,6 +1,6 @@
 ---
 name: check-money-papers
-description: Check supplier invoices against purchase orders and goods received (three-way match), find which open invoices one customer payment covers, find web shop orders that were never paid out by Shopify, Stripe, PayPal or ECPay, test whether a table copied from a PDF or scan adds up and which cell is wrong, or work out what US Form 1099-K from Stripe or Shopify should say and why it does not match the books. Use before someone pays suppliers, books a customer payment, closes a month, or relies on numbers read by OCR or a language model.
+description: Check supplier invoices against purchase orders and goods received (three-way match), find which open invoices one customer payment covers, find web shop orders that were never paid out by Shopify, Stripe, PayPal or ECPay, test whether a table copied from a PDF or scan adds up and which cell is wrong, or check a US Form 1099-K from Stripe or Shopify: is it wrong, what should Box 1a be, why is it not the same as the sales. Use before someone pays suppliers, books a customer payment, closes a month, or relies on numbers read by OCR or a language model.
 ---
 
 # Check the money papers
