@@ -15,6 +15,8 @@ Guide: [AWS Extended Support fees that start on 1 February and 1 March 2027](gui
 
 Guide: [Why does my Shopify or Stripe payout not match my sales?](guides/shopify-stripe-payout-does-not-match-sales.md) How to find the one order nobody paid you for. With a part on doing a whole year at once, without an app.
 
+Guides on Odoo, in the other repository: [state WA becomes Western Australia on import](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md), [one sales order per line](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md), [unit prices with too many decimals](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md). All guides as a feed: [feed.xml](https://binchang2026.github.io/work-samples/feed.xml).
+
 ## 中文：免費的對帳網頁
 
 把 Excel 或 CSV 放進網頁，紅的就是要先問的。檔案不離開你的電腦，不用註冊。

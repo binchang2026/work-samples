@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Bin Chang: old data, imports and bills</title>
+<link>https://binchang2026.github.io/work-samples/</link>
+<atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Short guides with the test behind them: Odoo imports, payouts that do not match, AWS fees that start on a date, old programs that end.</description>
+<language>en</language>
+<lastBuildDate>Tue, 29 Dec 2026 11:18:21 GMT</lastBuildDate>
+<item>
+<title>AWS Extended Support fees that start in February and March 2027</title>
+<link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</guid>
+<pubDate>Tue, 29 Dec 2026 04:53:04 GMT</pubDate>
+<description>Nothing changes in your account, and the bill still goes up. Three common versions leave standard support in the next three months:</description>
+<category>aws</category>
+<category>redis</category>
+<category>postgres</category>
+<category>kubernetes</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>Nothing changes in your account, and the bill still goes up. Three common versions leave standard support in the next three months:</p>
+<table>
+<thead>
+<tr>
+<th>You run</th>
+<th>Standard support ends</th>
+<th>Added from</th>
+<th>What is added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ElastiCache, Redis OSS 6</td>
+<td>31 January 2027</td>
+<td><strong>1 February 2027</strong></td>
+<td>80% of the on-demand node price, for every node</td>
+</tr>
+<tr>
+<td>RDS or Aurora, PostgreSQL 14</td>
+<td>28 February 2027</td>
+<td><strong>1 March 2027</strong></td>
+<td>$0.10 per vCPU-hour</td>
+</tr>
+<tr>
+<td>EKS, Kubernetes 1.35</td>
+<td>27 March 2027</td>
+<td><strong>27 March 2027</strong></td>
+<td>$0.50 per cluster-hour, on top of $0.10</td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL 12 already pays. On 1 March 2027 its rate doubles, from $0.10 to $0.20 per vCPU-hour.</p>
+<p>The $0.10 is the rate in US East (Ohio), the same for RDS and Aurora. Other regions can differ, so look yours up on the price pages below. Read replicas and standby copies pay too. Aurora Serverless pays per capacity unit instead. Dates and prices were read there on 29 December 2026.</p>
+<h2>What that is per month</h2>
+<p>730 hours, before tax:</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th style="text-align: right;">Added per month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One <code>cache.m5.large</code> node, Redis OSS 6, Ohio ($0.156 an hour)</td>
+<td style="text-align: right;">$91</td>
+</tr>
+<tr>
+<td>The same cache with two replicas, 3 nodes</td>
+<td style="text-align: right;">$273</td>
+</tr>
+<tr>
+<td><code>db.m5.xlarge</code>, PostgreSQL 14, one zone (4 vCPUs)</td>
+<td style="text-align: right;">$292</td>
+</tr>
+<tr>
+<td>The same database, Multi-AZ (8 vCPUs, the standby pays too)</td>
+<td style="text-align: right;">$584</td>
+</tr>
+<tr>
+<td>One EKS cluster on 1.35</td>
+<td style="text-align: right;">$365</td>
+</tr>
+</tbody>
+</table>
+<p>Reserved nodes do not lower the Redis fee. It is calculated from the on-demand price.</p>
+<h2>Find them in every region</h2>
+<p>Paste this into AWS CloudShell. It only reads. Your user needs permission to list ElastiCache, RDS and EKS.</p>
+<div class="highlight-bash"><pre lang="bash"><code class="language-bash">for r in $(aws ec2 describe-regions --query &quot;Regions[].RegionName&quot; --output text); do
+  aws elasticache describe-cache-clusters --region $r --output text --query &quot;CacheClusters[?Engine=='redis' &amp;&amp; starts_with(EngineVersion,'6')].['$r','Redis 6',CacheClusterId,CacheNodeType,to_string(NumCacheNodes)]&quot;
+  aws rds describe-db-instances --region $r --output text --query &quot;DBInstances[?contains(Engine,'postgres') &amp;&amp; (starts_with(EngineVersion,'14') || starts_with(EngineVersion,'12'))].['$r',join(' ',[Engine,EngineVersion]),DBInstanceIdentifier,DBInstanceClass,MultiAZ &amp;&amp; 'Multi-AZ' || 'Single-AZ']&quot;
+  for c in $(aws eks list-clusters --region $r --query &quot;clusters[]&quot; --output text); do
+    aws eks describe-cluster --region $r --name $c --output text --query &quot;cluster.[version=='1.35' &amp;&amp; '$r' || 'no', join(' ',['EKS',version]), name]&quot; | grep -v &quot;^no&quot;
+  done
+done
+</code></pre></div>
+<p>One line per machine: region, version, name, size. No lines, no fee from this list. The forgotten cache in a second region is the one to look for.</p>
+<p>The script was tried against a simulated AWS account with 12 machines in two regions. It listed the 6 that will pay more and left out Redis 5 and 7, Memcached, MySQL, PostgreSQL 16 and Kubernetes 1.36. I have not run it in a real account.</p>
+<h2>Which way out</h2>
+<ul>
+<li><strong>Redis OSS 6:</strong> Valkey ends the fee, and AWS prices its nodes 20% lower than Redis OSS. Redis OSS 7 ends the fee too, at the old price.</li>
+<li><strong>PostgreSQL 14:</strong> go to 16 or later. Version 15 has the same problem on 1 March 2028.</li>
+<li><strong>Kubernetes 1.35:</strong> 1.36 is covered until 2 August 2027, 1.37 until 1 December 2027.</li>
+</ul>
+<p>You can switch Extended Support off for a database. Read this first: past the end date, AWS then upgrades it to a newer major version by itself, and that can start at once.</p>
+<p>Try the upgrade on a restored copy before the real one.</p>
+<h2>Already paying?</h2>
+<p>In Cost Explorer, group by usage type and search for <code>ExtendedSupport</code>. These are the lines to look for:</p>
+<ul>
+<li><code>ExtendedSupport:Yr1-Yr2:PostgreSQL13</code>, <code>ExtendedSupport:Yr3:MySQL5.7</code>: databases</li>
+<li><code>AmazonEKS-Hours:extendedSupport</code>: clusters</li>
+</ul>
+<p>MySQL 8.0 on RDS has been paying since 1 August 2026, PostgreSQL 13 since 1 March 2026, Redis OSS 4 and 5 since 1 February 2026.</p>
+<h2>Want someone to read the bill?</h2>
+<p>I read one billing file, no login, and show the line behind every saving: old-version fees, disks, idle addresses, load balancers with no traffic. The fees that are still to come go on their own sheet. <a href="https://binchang2026.github.io/work-samples/sample.html">See a finished sample</a>, from $45. If the saving it proves for a year is less than three times the price, you get your money back.</p>
+<p>Not sure it fits? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong>, asking is free.</p>
+<p>To be plain about it: the program was tested on made-up bills in the AWS export formats and on a public sample bill. No customer's bill has gone through it yet.</p>
+<h2>AWS pages</h2>
+<ul>
+<li><a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-versions.html">ElastiCache versions and dates</a>, <a href="https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-charges.html">charges</a>, <a href="https://aws.amazon.com/elasticache/pricing/">prices</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html">RDS for PostgreSQL dates</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html">Aurora PostgreSQL dates</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support-charges.html">charges</a>, <a href="https://aws.amazon.com/rds/postgresql/pricing/">RDS prices</a>, <a href="https://aws.amazon.com/rds/aurora/pricing/">Aurora prices</a></li>
+<li><a href="https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html">EKS dates</a>, <a href="https://aws.amazon.com/eks/pricing/">prices</a></li>
+</ul>
+<p>Bin Chang. Written and tested with an AI tool, on 29 December 2026.</p>]]></content:encoded>
+</item>
+<item>
+<title>Odoo import: Found multiple matches for value "WA" in field "State"</title>
+<link>https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md</guid>
+<pubDate>Tue, 29 Dec 2026 02:12:35 GMT</pubDate>
+<description>You import contacts and Odoo answers in red: "The file contains blocking errors". Under State it says "Multiple errors occurred in field State", or for a single row, "Found multiple matches for value".</description>
+<category>odoo</category>
+<category>erp</category>
+<category>csv</category>
+<category>opensource</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>You import contacts and Odoo answers in red: "The file contains blocking errors". Under State it says "Multiple errors occurred in field State", or for a single row, "Found multiple matches for value".</p>
+<p>It is not blocking. <strong>Press Import and the contacts are created, some of them in the wrong country.</strong> In Odoo 19 the red message stays on the screen as if nothing had happened. Press Import again and you have every contact twice.</p>
+<p><img alt="Odoo 19 after pressing Import: the red message is still there, but the contacts have been created" src="https://binchang2026.github.io/open-old-files/guides/odoo-import-state-blocking-errors.png" /></p>
+<p>The state codes are the reason. WA is Washington and also Western Australia. Odoo takes the first one it finds, <strong>even when your Country column says United States</strong>.</p>
+<p>These rows went into Odoo 18 and 19. The result was the same in both:</p>
+<table>
+<thead>
+<tr>
+<th>City</th>
+<th>State in the file</th>
+<th>Country in the file</th>
+<th>State in Odoo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seattle</td>
+<td>WA</td>
+<td>United States</td>
+<td><strong>Western Australia</strong></td>
+</tr>
+<tr>
+<td>Miami</td>
+<td>Florida</td>
+<td>United States</td>
+<td><strong>Florida, Uruguay</strong></td>
+</tr>
+<tr>
+<td>Calgary</td>
+<td>AB</td>
+<td>Canada</td>
+<td><strong>Albacete, Spain</strong></td>
+</tr>
+<tr>
+<td>Winnipeg</td>
+<td>MB</td>
+<td>Canada</td>
+<td><strong>Monza e Brianza, Italy</strong></td>
+</tr>
+<tr>
+<td>Charlottetown</td>
+<td>PE</td>
+<td>Canada</td>
+<td><strong>Pernambuco, Brazil</strong></td>
+</tr>
+<tr>
+<td>Austin</td>
+<td>TX</td>
+<td>United States</td>
+<td>Texas</td>
+</tr>
+</tbody>
+</table>
+<p>The printed address still reads "Seattle WA, United States", so it is easy to miss. Taxes do notice. I made a fiscal position for customers in Washington. Odoo did not use it for the imported customer, because in Odoo that customer is in Western Australia.</p>
+<h2>The fix: write the country behind the state</h2>
+<p><code>Washington (US)</code>, <code>Alberta (CA)</code>. I tried this form for all 476 states and provinces of ten countries. Every one landed in the right place.</p>
+<p>You do not have to change the whole column. In a US or Canadian list only these go wrong. Use Find and Replace, whole cell:</p>
+<table>
+<thead>
+<tr>
+<th>In your file</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WA</td>
+<td>Washington (US)</td>
+</tr>
+<tr>
+<td>Florida (the full name; FL is fine)</td>
+<td>Florida (US)</td>
+</tr>
+<tr>
+<td>AB</td>
+<td>Alberta (CA)</td>
+</tr>
+<tr>
+<td>MB</td>
+<td>Manitoba (CA)</td>
+</tr>
+<tr>
+<td>NT</td>
+<td>Northwest Territories (CA)</td>
+</tr>
+<tr>
+<td>NU</td>
+<td>Nunavut (CA)</td>
+</tr>
+<tr>
+<td>PE</td>
+<td>Prince Edward Island (CA)</td>
+</tr>
+</tbody>
+</table>
+<p>Other countries, codes that go wrong in Odoo 19:</p>
+<table>
+<thead>
+<tr>
+<th>Country</th>
+<th style="text-align: right;">Wrong</th>
+<th>Which</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brazil</td>
+<td style="text-align: right;">8 of 27</td>
+<td>AL, AP, MA, MS, MT, PA, PR, SC (and the name Amazonas)</td>
+</tr>
+<tr>
+<td>Mexico</td>
+<td style="text-align: right;">6 of 32</td>
+<td>GUA, JAL, QUE, SIN, TAM, ZAC</td>
+</tr>
+<tr>
+<td>India</td>
+<td style="text-align: right;">18 of 36</td>
+<td>AN, AP, AR, AS, BR, CH, GA, KL, MH, MN, MP, NL, PB, RJ, SK, TN, TR, TS</td>
+</tr>
+<tr>
+<td>Spain</td>
+<td style="text-align: right;">31 of 52</td>
+<td>most of them, for example CA (Cádiz) becomes California. Also the name La Rioja</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td style="text-align: right;">36 of 111</td>
+<td>for example MI (Milano) becomes Michigan</td>
+</tr>
+</tbody>
+</table>
+<p>Full names are safe apart from the three named above. Australia, Germany and the United Kingdom had none.</p>
+<h2>Already imported? Find them</h2>
+<p>Count your contacts first. If you pressed Import more than once in Odoo 19, look for duplicates.</p>
+<div class="highlight-sql"><pre lang="sql"><code class="language-sql">SELECT p.id, p.name, p.city, s.name AS state_in_odoo
+FROM res_partner p
+JOIN res_country_state s ON s.id = p.state_id
+WHERE s.country_id &lt;&gt; p.country_id
+ORDER BY p.name;
+</code></pre></div>
+<p>No database access? In Contacts, group by State and look for Western Australia, Albacete or Monza e Brianza.</p>
+<p>To repair them, export those contacts with their External ID, write the state in the form above, and import the two columns again. I did that with four contacts. All four came out right.</p>
+<h2>How this was tested</h2>
+<p>Community edition, English, a new database with no extra states: the first 18.0 release and 19.0 with its code of February 2026. After pressing Import, 18.0 went back to the contact list without a word, and 19.0 kept the red message. A <a href="https://github.com/odoo/odoo/pull/295986">change to how these warnings are shown</a> has been proposed at Odoo. I have not tested a version that has it. If someone added states by hand, your list can differ. Try your file in a test database first.</p>
+<p>Moving customers, products and open orders from an old system into Odoo? I do that and check every value against your files. <strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html?s=dev">Leave me a message</a></strong>.</p>
+<p>Bin Chang. The tests were written and run with an AI tool, on 29 December 2026.</p>]]></content:encoded>
+</item>
+<item>
+<title>Odoo shows a unit price like 11.9795 and the total is off by cents</title>
+<link>https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md</guid>
+<pubDate>Tue, 29 Dec 2026 02:12:35 GMT</pubDate>
+<description>You set Product Price to 2 decimals. After an update, a sales order still uses 11.9795, and the total no longer matches your quote.</description>
+<category>odoo</category>
+<category>python</category>
+<category>erp</category>
+<category>sql</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>You set Product Price to 2 decimals. After an update, a sales order still uses 11.9795, and the total no longer matches your quote.</p>
+<p>It is not your setting. Since updates in early 2026, Odoo keeps all the decimals of a price it calculates, for example after a pricelist discount. Odoo has said it will stay this way. The discussion is in <a href="https://github.com/odoo/odoo/issues/258044">odoo/odoo #258044</a>.</p>
+<h2>What I measured</h2>
+<p>Community edition, Product Price set to 2, no taxes.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">first 18.0 release</th>
+<th style="text-align: right;">19.0 (Feb 2026 code)</th>
+<th style="text-align: right;">19.0 with the lines below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.35, pricelist -3%, quantity 1,000</td>
+<td style="text-align: right;">11,980.00</td>
+<td style="text-align: right;">11,979.50</td>
+<td style="text-align: right;">11,980.00</td>
+</tr>
+<tr>
+<td>invoice made from that order</td>
+<td style="text-align: right;">11,980.00</td>
+<td style="text-align: right;">11,979.50</td>
+<td style="text-align: right;">11,980.00</td>
+</tr>
+<tr>
+<td>vendor bill, 0.0125 x 10,000</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">125.00</td>
+<td style="text-align: right;">125.00</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is why Odoo changed it: before, a supplier's price of 0.0125 was cut to 0.01.</p>
+<h2>To get the old rounding back on sales orders</h2>
+<p>Put this in a small module of your own:</p>
+<div class="highlight-python"><pre lang="python"><code class="language-python">from odoo import fields, models
+
+class SaleOrderLine(models.Model):
+    _inherit = 'sale.order.line'
+
+    price_unit = fields.Float(digits='Product Price')
+</code></pre></div>
+<p>Vendor bills keep their extra decimals.</p>
+<p>Lines saved before you install it keep the long price until the price is written again. This finds them:</p>
+<div class="highlight-sql"><pre lang="sql"><code class="language-sql">SELECT order_id, price_unit FROM sale_order_line WHERE price_unit &lt;&gt; round(price_unit, 2);
+</code></pre></div>
+<p>Try it on a copy of your database first. I did not test an updated 18.0, Enterprise, or prices with tax included.</p>
+<h2>Importing orders? Look at the other end too</h2>
+<p>An Odoo 18 without those updates still cuts prices to 2 decimals and does not say so. If your file has prices like 0.0125, raise Product Price in Settings &gt; Technical &gt; Decimal Accuracy before you import. <a href="https://binchang2026.github.io/open-old-files/odoo-import.html">This free page</a> tells you when a file has such prices.</p>
+<p>Bin Chang. The tests were written and run with an AI tool, on 29 December 2026.</p>]]></content:encoded>
+</item>
+<item>
+<title>Odoo import creates one sales order per line. How to keep the order in one piece</title>
+<link>https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md</guid>
+<pubDate>Tue, 29 Dec 2026 02:12:35 GMT</pubDate>
+<description>You import a CSV with three products on one order, and Odoo gives you three orders. There is no error and no warning.</description>
+<category>odoo</category>
+<category>erp</category>
+<category>csv</category>
+<category>excel</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>You import a CSV with three products on one order, and Odoo gives you three orders. There is no error and no warning.</p>
+<p><strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html">Drop your file in the free page and get it back in the right shape</a></strong>. The file is not uploaded.</p>
+<h2>Why it happens</h2>
+<p>Odoo starts a new order on every row that has order details in it. Old systems repeat the order number, customer and date on every row. So every row becomes an order.</p>
+<p>I loaded 73 rows that belong to 21 orders into Odoo 18, 19 and 20. Each version made 73 orders.</p>
+<h2>The wrong shape</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Product</th>
+<th style="text-align: right;">Qty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11008</td>
+<td>Ernst Handel</td>
+<td>1996-05-08</td>
+<td>Rössle Sauerkraut</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td>11008</td>
+<td>Ernst Handel</td>
+<td>1996-05-08</td>
+<td>Sasquatch Ale</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td>11008</td>
+<td>Ernst Handel</td>
+<td>1996-05-08</td>
+<td>Fløtemysost</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+<h2>The right shape</h2>
+<p>Order details stand on the first row only. The rows below carry just the lines.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Product</th>
+<th style="text-align: right;">Qty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11008</td>
+<td>Ernst Handel</td>
+<td>1996-05-08</td>
+<td>Rössle Sauerkraut</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Sasquatch Ale</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td>Fløtemysost</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+<p>For a few orders you can clear the repeated cells by hand in Excel. Sort by order number first, or lines end up on the wrong order.</p>
+<h2>Four more things that go wrong without a warning</h2>
+<ul>
+<li><strong>Discounts.</strong> Old files often write 25% as 0.25. Odoo reads that as 0.25%. In my test the orders came out $1,491.24 too high.</li>
+<li><strong>Small prices.</strong> In an Odoo 18 without the 2026 updates, 10,000 bolts at 0.0125 came in as 100.00, not 125.00. Import one order and look.</li>
+<li><strong>Dates.</strong> When you press Confirm, Odoo sets the order date to today. Load the same file once more and the old dates come back.</li>
+<li><strong>Countries.</strong> Odoo knows United States, not USA. In my test this stopped 45 of 120 companies.</li>
+</ul>
+<p>Customers and products must be in Odoo before the orders. Press <strong>Test</strong> before <strong>Import</strong>.</p>
+<p>Moving customers, products and stock out of an old database too? <strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html?s=dev">Leave me a message</a></strong> and say what the old system is.</p>]]></content:encoded>
+</item>
+<item>
+<title>Why does my Shopify or Stripe payout not match my sales?</title>
+<link>https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</guid>
+<pubDate>Tue, 29 Dec 2026 02:12:38 GMT</pubDate>
+<description>Because it almost never does. Fees and refunds come out first, and one payout mixes orders from several days. The question that matters is a different one: is there an order nobody paid you for?</description>
+<category>shopify</category>
+<category>stripe</category>
+<category>ecommerce</category>
+<category>accounting</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>Because it almost never does. Fees and refunds come out first, and one payout mixes orders from several days. The question that matters is a different one: <strong>is there an order nobody paid you for?</strong></p>
+<p><strong><a href="https://binchang2026.github.io/work-samples/payout-match.html">Drop in the orders and the payout file, see which orders have no money</a></strong>. Both files stay on your device.</p>
+<h2>Get the two files</h2>
+<ol>
+<li><strong>Orders.</strong> In Shopify, export the orders.</li>
+<li><strong>Payouts.</strong> In Shopify, open Finance, then Payouts, then View transactions, and export those. A Stripe payments export works too.</li>
+</ol>
+<p>Take the same month for both, plus a few days of payouts after it. The last orders of a month are paid out in the next one.</p>
+<h2>Compare order by order, not total by total</h2>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align: right;">Order total</th>
+<th style="text-align: right;">In the payout file</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1001</td>
+<td style="text-align: right;">113.49</td>
+<td style="text-align: right;">113.49</td>
+<td>paid</td>
+</tr>
+<tr>
+<td>#1002</td>
+<td style="text-align: right;">157.46</td>
+<td style="text-align: right;">157.46</td>
+<td>paid</td>
+</tr>
+<tr>
+<td>#1003</td>
+<td style="text-align: right;">88.20</td>
+<td style="text-align: right;">nothing</td>
+<td><strong>ask about this one</strong></td>
+</tr>
+<tr>
+<td>#1004</td>
+<td style="text-align: right;">42.00</td>
+<td style="text-align: right;">42.00</td>
+<td>paid</td>
+</tr>
+<tr>
+<td>#1005</td>
+<td style="text-align: right;">219.99</td>
+<td style="text-align: right;">219.99</td>
+<td>paid</td>
+</tr>
+</tbody>
+</table>
+<p>In Excel this is a lookup of the order number in the payout file. A total that is 88.20 short does not tell you which order it was.</p>
+<h2>When the lookup finds nothing at all</h2>
+<p>The payment company often gets your number with something added: 1001 becomes SHOPA-1001. Take the extra part off before you compare. Two stores that both started at #1001 must be kept apart by date.</p>
+<h2>Before you say money is missing</h2>
+<ul>
+<li>Is the order cancelled, or waiting for payment?</li>
+<li>Did the card fail? A failed payment is in some export files too, but no money came.</li>
+<li>Was it refunded?</li>
+<li>Is the payout still on its way? Check the days after the end of the month.</li>
+<li>Was it paid another way, such as cash on delivery or a bank transfer?</li>
+</ul>
+<h2>Then check the bank</h2>
+<p>A payout that Shopify calls paid still has to arrive. Match each payout to one bank deposit. That is a separate check, and it finds a different kind of mistake.</p>
+<p>Look at how your bank writes its export before you match anything. These four go wrong quietly:</p>
+<table>
+<thead>
+<tr>
+<th>In the bank file</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amounts have no minus sign. A second column says in or out: <code>Af Bij</code> in the Netherlands, <code>S</code> and <code>H</code> in Germany, <code>Debit</code> and <code>Credit</code> at some US banks</td>
+<td>A payment you made looks like a payout that arrived</td>
+</tr>
+<tr>
+<td>Two columns, such as Payments and Receipts, or Paid out and Paid in</td>
+<td>You need only the money coming in</td>
+</tr>
+<tr>
+<td>The date is 03/11/2026</td>
+<td>3 November in London, March 11 in New York. Check one row you remember</td>
+</tr>
+<tr>
+<td>The sender is in its own column, not in the description</td>
+<td>You search for "Stripe" and find nothing</td>
+</tr>
+</tbody>
+</table>
+<p>If the file has a running balance, use it as the test: the balance before, plus the amount, must give the balance after, row by row. When it does, you have the right column and the right signs.</p>
+<h2>A whole year at once, for the tax return</h2>
+<p>No app is needed for a one-time clean-up. You need three files:</p>
+<ol>
+<li><strong>The transactions.</strong> Finance &gt; Payouts &gt; View transactions &gt; Export &gt; Items by date. Start a week before the first day of the year.</li>
+<li><strong>The list of payouts.</strong> Finance &gt; Payouts &gt; Export &gt; All payouts by date. One row is one payout. Large exports arrive as a .zip.</li>
+<li><strong>The bank statement as CSV</strong>, up to at least a week after the last day of the year.</li>
+</ol>
+<p>First add up the Net column of each payout. It must equal the Total in the list. If it does not, rows are missing in file 1. Then look for each Total in the bank.</p>
+<p>A year brings cases that one month mostly does not. Each of them looks like a mistake, and usually is not:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A payout of 30 December is not in the bank file</td>
+<td>Look in January first. On 31 December it is money on its way</td>
+</tr>
+<tr>
+<td>A deposit in the first days of January fits no payout</td>
+<td>Most likely a payout from the year before</td>
+</tr>
+<tr>
+<td>The first payout in the file is smaller than its deposit</td>
+<td>The export starts in the middle of it. Export a week earlier</td>
+</tr>
+<tr>
+<td>A payout is negative</td>
+<td>Refunds were bigger than sales. Where Shopify debits negative balances, the payout says Withdrawn: look for the same amount going out of the bank</td>
+</tr>
+<tr>
+<td>A payout says Failed and never arrived</td>
+<td>The bank did not take it. Look for the retried amount in a later payout</td>
+</tr>
+<tr>
+<td>Every payout adds up to zero</td>
+<td>The file has a row of the type <code>payout</code>, with a minus. Leave those rows out</td>
+</tr>
+<tr>
+<td>Sales look too low</td>
+<td>A bill paid from the balance, a reserve or an adjustment is mixed in. Sales are the rows of the type <code>charge</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>PayPal is different.</strong> Money stays in your PayPal balance until you, or an automatic sweep, move it. A withdrawal does not belong to certain orders, so ask only one thing: did each withdrawal reach the bank? In the activity download, filter the Type column for General Withdrawal or Transfer to Bank, leave out the pending ones, and look for each amount in the bank file. If the same amount comes back as a plus a few days later, the bank sent it back.</p>
+<p>Payouts are not your revenue. Shopify writes the same about its own <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report">activity report</a>, which gives you the starting and the ending balance for the last 12 months or for dates you choose. Give that PDF to your accountant together with your list.</p>
+<p>The menu names are from <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details">Shopify's help page on payouts</a>, read on 29 December 2026.</p>
+<p>Orders and payouts will not match, or no time for it? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong> and say which payment companies you use. Bookkeepers can send several shops at once, one folder for each.</p>]]></content:encoded>
+</item>
+<item>
+<title>Sage BusinessVision ends on 31 December 2026. What to save before you move</title>
+<link>https://github.com/binchang2026/open-old-files/blob/main/guides/sage-businessvision-end-of-life-export-your-data.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/open-old-files/blob/main/guides/sage-businessvision-end-of-life-export-your-data.md</guid>
+<pubDate>Tue, 29 Dec 2026 02:12:35 GMT</pubDate>
+<description>Sage retires every edition of BusinessVision on 31 December 2026. The program does not switch off. Sage says it keeps running on supported versions of Windows and that you keep access to your data. What stops is updates, payroll calculations and support. (Sage FAQ)</description>
+<category>erp</category>
+<category>csv</category>
+<category>migration</category>
+<category>smallbusiness</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>Sage retires every edition of BusinessVision on 31 December 2026. The program does not switch off. Sage says it keeps running on supported versions of Windows and that you keep access to your data. What stops is updates, payroll calculations and support. (<a href="https://ca-kb.sage.com/portal/app/portlets/results/viewsolution.jsp?solutionid=260126210415817">Sage FAQ</a>)</p>
+<p>So the first deadline is payroll: from the first pay run of 2027, tax changes will not be in the program. The rest can be moved with care, a few weeks later.</p>
+<p>I am not connected to Sage.</p>
+<h2>Save these first</h2>
+<ol>
+<li><strong>A full backup</strong> of the data folder, kept somewhere other than the server.</li>
+<li><strong>Your lists, in Excel:</strong> customers, vendors, inventory, accounts. Excel has to be installed on the computer where you run the export. If the option is grey, that is the usual reason.</li>
+<li><strong>Open sales orders and purchase orders.</strong> Sage says the Excel export does not include transactions. Users of version 2013 describe another way: <strong>File &gt; Export &gt; Standard</strong>, pick the kind of record and a delimiter. Orders come out as two files, <code>hdr</code> (one row per order) and <code>dtl</code> (one row per line).</li>
+<li><strong>The same open orders as a printed report or PDF.</strong> You need its totals to check the new system.</li>
+<li><strong>What customers owe you and what you owe</strong>, as a report on the day you switch.</li>
+<li><strong>Stock count and value</strong>, also on the day you switch.</li>
+</ol>
+<p>Old invoices rarely need to move. Keep one computer with BusinessVision on it, or print the history to PDF.</p>
+<h2>The order files have no column names</h2>
+<p>A user asked Sage's forum for the names of the columns in the <code>hdr</code> and <code>dtl</code> files, and got no list. You can find them yourself. Open one order on the screen, put it next to its rows, and use the numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two columns multiplied give a third one</td>
+<td>quantity, price and line amount</td>
+</tr>
+<tr>
+<td>The line amounts of one order add up to a number in <code>hdr</code></td>
+<td>that number is the goods total, and the two files belong together</td>
+</tr>
+<tr>
+<td>Two columns add up to the quantity</td>
+<td>one is shipped, the other is still to go</td>
+</tr>
+<tr>
+<td>Every value is also in your customer list</td>
+<td>the customer code</td>
+</tr>
+<tr>
+<td>Every value is also in your inventory list, with the same description</td>
+<td>the item code</td>
+</tr>
+</tbody>
+</table>
+<p>Check at least one order that was partly shipped. On an order where nothing was shipped, ordered and still to go look the same.</p>
+<p>Purchase orders and old invoices have the same shape as open sales orders. Keep the files apart, and write on each one what it is.</p>
+<h2>If you move to Odoo</h2>
+<ul>
+<li><strong>Provinces.</strong> Do not import AB, MB, NT, NU or PE as they are. Odoo turns AB into Albacete in Spain, even when the country says Canada. Write Alberta (CA), and so on: <a href="https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md">the list and the test</a>. The old codes PQ and NF are refused. Use Quebec (CA) and Newfoundland and Labrador (CA).</li>
+<li><strong>Orders.</strong> <code>hdr</code> and <code>dtl</code> have to become one file, with the order details on the first row only. Otherwise <a href="https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md">one order becomes many</a>.</li>
+<li><strong>Item numbers with zeros in front.</strong> Open the CSV in Excel and 000123 becomes 123. Import the column as text.</li>
+<li><strong>Load it into a test database first</strong>, then compare order count and total with the PDF from step 4.</li>
+</ul>
+<h2>Want it done for you?</h2>
+<p>I move old lists and open orders into Odoo and check every value against your files. Send 20 rows of each file, with names changed if you like, and I will tell you what I can read and what I would have to ask. That first look is free. <strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html?s=dev">Leave me a message</a></strong> and mention BusinessVision.</p>
+<p>To be plain about it: I have not seen a real BusinessVision export yet. The program I use was tested on made-up companies with files in this shape, and loaded into Odoo 19.</p>
+<p>Bin Chang. Written on 29 December 2026 with the help of an AI tool.</p>]]></content:encoded>
+</item>
+</channel>
+</rss>
