@@ -50,4 +50,30 @@ Look at how your bank writes its export before you match anything. These four go
 
 If the file has a running balance, use it as the test: the balance before, plus the amount, must give the balance after, row by row. When it does, you have the right column and the right signs.
 
-Orders and payouts will not match, or no time for it? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)** and say which payment companies you use.
+## A whole year at once, for the tax return
+
+No app is needed for a one-time clean-up. You need three files:
+
+1. **The transactions.** Finance > Payouts > View transactions > Export > Items by date. Start a week before the first day of the year.
+2. **The list of payouts.** Finance > Payouts > Export > All payouts by date. One row is one payout. Large exports arrive as a .zip.
+3. **The bank statement as CSV**, up to at least a week after the last day of the year.
+
+First add up the Net column of each payout. It must equal the Total in the list. If it does not, rows are missing in file 1. Then look for each Total in the bank.
+
+A year brings cases that one month mostly does not. Each of them looks like a mistake, and usually is not:
+
+| What you see | What it is |
+|---|---|
+| A payout of 30 December is not in the bank file | Look in January first. On 31 December it is money on its way |
+| A deposit in the first days of January fits no payout | Most likely a payout from the year before |
+| The first payout in the file is smaller than its deposit | The export starts in the middle of it. Export a week earlier |
+| A payout is negative | Refunds were bigger than sales. Where Shopify debits negative balances, the payout says Withdrawn: look for the same amount going out of the bank |
+| A payout says Failed and never arrived | The bank did not take it. Look for the retried amount in a later payout |
+| Every payout adds up to zero | The file has a row of the type `payout`, with a minus. Leave those rows out |
+| Sales look too low | A bill paid from the balance, a reserve or an adjustment is mixed in. Sales are the rows of the type `charge` |
+
+Payouts are not your revenue. Shopify writes the same about its own [activity report](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report), which gives you the starting and the ending balance for any 12 months. Give that PDF to your accountant together with your list.
+
+The menu names are from [Shopify's help page on payouts](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details), read on 29 December 2026.
+
+Orders and payouts will not match, or no time for it? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)** and say which payment companies you use. Bookkeepers can send several shops at once, one folder for each.
