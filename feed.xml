@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 14:16:13 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 14:21:29 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -332,7 +332,7 @@ ORDER BY p.name;
   mdb-export -b strip -T '%Y-%m-%d %H:%M:%S' old.mdb &quot;$t&quot; &gt; &quot;$t.csv&quot;
 done
 </code></pre></div>
-<p>I ran this on Ubuntu with mdbtools 1.0.0 and an Access 97 sample database: 9 tables, 4,032 rows, the same count as in my page.</p>
+<p>I ran this on Ubuntu with mdbtools 1.0.0 and an Access 97 sample database: 9 tables, 4,032 rows, the same count as in my page. For an .accdb, put its name in place of <code>old.mdb</code>. mdbtools knows that format too, but I have not run this line on a real .accdb yet, so compare the row counts.</p>
 <p>Two parts of that line matter:</p>
 <ul>
 <li><strong><code>-T</code> writes the year with four digits.</strong> Without it, a birth date came out as <code>12/08/48</code>. Excel reads that as 1948, Python as 2048.</li>
