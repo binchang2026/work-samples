@@ -68,6 +68,8 @@ No app is needed for a one-time clean-up. You need three files:
 2. **The list of payouts.** Finance > Payouts > Export > All payouts by date. One row is one payout. Large exports arrive as a .zip.
 3. **The bank statement as CSV**, up to at least a week after the last day of the year.
 
+If your bank offers CSV for the last few months only, use its PDF statements for the rest. Whatever turns them into rows, test each statement before you use it: the beginning balance, plus every row, must give the ending balance to the cent. If it does not, a row is missing or read wrong. Also check that each statement begins with the amount the one before it ended with. That is how you notice a missing month.
+
 First add up the Net column of each payout. It must equal the Total in the list. If it does not, rows are missing in file 1. Then look for each Total in the bank.
 
 A year brings cases that one month mostly does not. Each of them looks like a mistake, and usually is not:
