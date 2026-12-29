@@ -39,4 +39,15 @@ The payment company often gets your number with something added: 1001 becomes SH
 
 A payout that Shopify calls paid still has to arrive. Match each payout to one bank deposit. That is a separate check, and it finds a different kind of mistake.
 
+Look at how your bank writes its export before you match anything. These four go wrong quietly:
+
+| In the bank file | What happens |
+|---|---|
+| Amounts have no minus sign. A second column says in or out: `Af Bij` in the Netherlands, `S` and `H` in Germany, `Debit` and `Credit` at some US banks | A payment you made looks like a payout that arrived |
+| Two columns, such as Payments and Receipts, or Paid out and Paid in | You need only the money coming in |
+| The date is 03/11/2026 | 3 November in London, March 11 in New York. Check one row you remember |
+| The sender is in its own column, not in the description | You search for "Stripe" and find nothing |
+
+If the file has a running balance, use it as the test: the balance before, plus the amount, must give the balance after, row by row. When it does, you have the right column and the right signs.
+
 Orders and payouts will not match, or no time for it? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)** and say which payment companies you use.
