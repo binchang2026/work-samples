@@ -119,11 +119,11 @@
   {
    "name": "flow-check",
    "what": "Where orders, claims or tickets wait, from a CSV export or XES event log",
-   "version": "1.1.4",
+   "version": "1.1.5",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/flow-check/flow-check.js",
-   "file_sha256": "7c02df31367ec031aa5ad1e7b5fc855e187446cb60c1956b30c4c507b3788859",
+   "file_sha256": "f25abec57de2d3e3fc36d3948ee4a7600bc410dc733fbaacbdaccbb2421eed3d",
    "schema": "https://binchang2026.github.io/work-samples/agent/flow-check/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/flow-check/",
    "run": {
@@ -206,11 +206,11 @@
   {
    "name": "pay-days",
    "what": "How long suppliers wait for their money and why, UK payment practices figures",
-   "version": "0.2.3",
+   "version": "0.2.4",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/pay-days/pay-days.js",
-   "file_sha256": "5827be6a30137480f2fee274ebafcfb40ed087fc2d73b898df968493e7cb18fd",
+   "file_sha256": "55e52c30d009809df9a88959ef603866cc5e75b36e7676d16f1d682a8cabf953",
    "schema": "https://binchang2026.github.io/work-samples/agent/pay-days/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/pay-days/",
    "run": {

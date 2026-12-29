@@ -1,7 +1,7 @@
 {
  "name": "pay-days",
  "displayName": "Days to pay suppliers",
- "version": "0.2.3",
+ "version": "0.2.4",
  "description": "UK payment practices figures, why payments were late, and what another payment run changes. Offline.",
  "author": {
   "name": "Bin Chang",
