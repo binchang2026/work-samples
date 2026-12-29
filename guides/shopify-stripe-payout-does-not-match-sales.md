@@ -39,4 +39,4 @@ The payment company often gets your number with something added: 1001 becomes SH
 
 A payout that Shopify calls paid still has to arrive. Match each payout to one bank deposit. That is a separate check, and it finds a different kind of mistake.
 
-Orders and payouts will not match, or no time for it? Leave a message on the page above and say which payment companies you use.
+Orders and payouts will not match, or no time for it? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)** and say which payment companies you use.
