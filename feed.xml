@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 11:18:21 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 14:16:13 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -281,6 +281,79 @@ ORDER BY p.name;
 <p>Community edition, English, a new database with no extra states: the first 18.0 release and 19.0 with its code of February 2026. After pressing Import, 18.0 went back to the contact list without a word, and 19.0 kept the red message. A <a href="https://github.com/odoo/odoo/pull/295986">change to how these warnings are shown</a> has been proposed at Odoo. I have not tested a version that has it. If someone added states by hand, your list can differ. Try your file in a test database first.</p>
 <p>Moving customers, products and open orders from an old system into Odoo? I do that and check every value against your files. <strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html?s=dev">Leave me a message</a></strong>.</p>
 <p>Bin Chang. The tests were written and run with an AI tool, on 29 December 2026.</p>]]></content:encoded>
+</item>
+<item>
+<title>How to open an .mdb or .accdb file without Microsoft Access</title>
+<link>https://github.com/binchang2026/open-old-files/blob/main/guides/open-mdb-accdb-without-microsoft-access.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/open-old-files/blob/main/guides/open-mdb-accdb-without-microsoft-access.md</guid>
+<pubDate>Tue, 29 Dec 2026 14:16:13 GMT</pubDate>
+<description>It depends on what you need from the file. Most people only want the tables.</description>
+<category>database</category>
+<category>csv</category>
+<category>mac</category>
+<category>linux</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>It depends on what you need from the file. Most people only want the tables.</p>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any computer with a browser, also a Mac or a Chromebook</td>
+<td><strong><a href="https://binchang2026.github.io/open-old-files/mdb.html">Open Old Files</a></strong>, free. The file is not uploaded</td>
+<td>Every table on the screen, Excel or CSV</td>
+</tr>
+<tr>
+<td>Excel on Windows</td>
+<td>Data &gt; Get Data &gt; From Database &gt; From Microsoft Access Database</td>
+<td>Tables and queries in Excel. Excel for the Mac does not list Access as a source (<a href="https://support.microsoft.com/en-us/office/power-query-data-sources-in-excel-versions-e9332067-8e49-46fc-97ff-f2e1bfa0cb16">Microsoft's table</a>)</td>
+</tr>
+<tr>
+<td>Windows, and the file is a program with buttons and forms</td>
+<td><a href="https://support.microsoft.com/en-us/access/download-and-install-microsoft-365-access-runtime">Microsoft 365 Access Runtime</a>, free</td>
+<td>The program runs. You cannot change its design</td>
+</tr>
+<tr>
+<td>Linux or a Mac, and you like the command line</td>
+<td><a href="https://github.com/mdbtools/mdbtools">mdbtools</a>, free</td>
+<td>One CSV for each table, see below</td>
+</tr>
+</tbody>
+</table>
+<p>The first row is my own page. I have not tested the two Microsoft ways myself.</p>
+<h2>All tables to CSV with mdbtools</h2>
+<p>On Ubuntu or Debian, <code>sudo apt install mdbtools</code>. On a Mac with Homebrew, <code>brew install mdbtools</code>. Then, in the folder of the file:</p>
+<div class="highlight-bash"><pre lang="bash"><code class="language-bash">mdb-tables -1 old.mdb | while read -r t; do
+  mdb-export -b strip -T '%Y-%m-%d %H:%M:%S' old.mdb &quot;$t&quot; &gt; &quot;$t.csv&quot;
+done
+</code></pre></div>
+<p>I ran this on Ubuntu with mdbtools 1.0.0 and an Access 97 sample database: 9 tables, 4,032 rows, the same count as in my page.</p>
+<p>Two parts of that line matter:</p>
+<ul>
+<li><strong><code>-T</code> writes the year with four digits.</strong> Without it, a birth date came out as <code>12/08/48</code>. Excel reads that as 1948, Python as 2048.</li>
+<li><strong><code>-b strip</code> leaves pictures out.</strong> Without it, photos land in the CSV as unreadable signs.</li>
+</ul>
+<h2>Before you delete the old file</h2>
+<ol>
+<li><strong>Count the rows</strong> of every table and compare them with what you exported.</li>
+<li><strong>Look at names with accents</strong> and at Chinese, Russian or Greek text. An Access 97 file does not use Unicode, so a program can pick the wrong alphabet. If that happens, <a href="https://binchang2026.github.io/open-old-files/garbled.html">click the line you can read</a>.</li>
+<li><strong>Check for attachments.</strong> In an .accdb, pictures and documents can sit inside a table. A CSV does not carry them. My page has a button, Attached files, that saves them as a ZIP.</li>
+<li><strong>Keep the original.</strong> Forms, reports, macros and code are not in any of these exports.</li>
+</ol>
+<h2>What will not work</h2>
+<ul>
+<li>A file with a password: you need the password first.</li>
+<li>"Unrecognized database format": the file is from a newer Access than yours, or the start of it is damaged. My page looks for the tables anyway and says what it could not read.</li>
+<li>An .mde or .accde file opens the same way. The tables are there, the source code is not.</li>
+</ul>
+<h2>Want it done for you?</h2>
+<p>Many files, damage, or a new system waiting? I convert them and count every record, from $40. The first look at your files costs nothing. <strong><a href="https://binchang2026.github.io/open-old-files/?s=dev">Leave me a message</a></strong> and say which program made them.</p>
+<p>Bin Chang. Written and tested with an AI tool, on 29 December 2026.</p>]]></content:encoded>
 </item>
 <item>
 <title>Odoo shows a unit price like 11.9795 and the total is off by cents</title>
