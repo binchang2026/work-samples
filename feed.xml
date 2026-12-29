@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 22:54:18 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 23:01:24 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -229,6 +229,8 @@ done
 <li>To see which payments are not in your books, look up each <code>payment_id</code> in your own list.</li>
 </ol>
 <p>Before the form is there, you can work out what it will say. Take Reports &gt; Payout reconciliation &gt; Itemized, keep the rows where <code>reporting_category</code> is <code>charge</code>, and add up <code>gross</code> by the month of <code>available_on_utc</code>. Run the report until the middle of January. The sales of the last days of December are paid out in January, and a report that ends on 31 December does not have them.</p>
+<h2>If you let an AI do it</h2>
+<p>Tell it which day counts. I asked a small language model six times for Box 1a from a Stripe or Shopify export, and it was wrong six times: it added up the sales by the day of the sale. There is a <a href="https://github.com/binchang2026/work-samples/tree/main/agent">free check for AI assistants</a> that uses the right day. It runs on your computer and sends nothing. Never give an AI the tax number on the form. It is not needed.</p>
 <h2>Still off?</h2>
 <ul>
 <li><strong>The difference is exactly one order.</strong> Look at Shop Pay Installments first. <a href="https://community.shopify.com/t/1099-k-numbers-not-matching-up/393835">One shop owner</a> found that a single order of $1,520, paid in installments, was on the form and missing from Shopify's own 1099-K report. It was the whole difference.</li>

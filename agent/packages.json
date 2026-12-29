@@ -1,7 +1,7 @@
 {
  "publisher": "Bin Chang",
  "contact": "https://binchang2026.github.io/open-old-files/author.html",
- "updated": "2026-12-30",
+ "updated": "2026-12-27",
  "note": "Each file runs on the caller's own computer. No account, no key, no network.",
  "packages": [
   {
@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.17",
+   "version": "1.1.18",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "d01ba35163af53fb5b4cbb791d9eb6f13bf487055a297027bf6900c5a3d84dfb",
+   "file_sha256": "72028b38c8f010493a7ee799122ed0193fb5d2285f9a62d910c3879e45d9f42a",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
@@ -83,6 +83,11 @@
      "name": "match_payouts_to_orders",
      "what": "Compare a web shop's order export (CSV) with the payment company's payout or transaction export (CSV), such as Shopify, Stripe, PayPal or ECPay. Finds paid orders with no payment, different amounts, double charges, disputes, refunds and high fees, and explains every step from sales to payout.",
      "limits": "CSV only, one file each, up to 50 MB. Columns are found by their names: check columns_used first. Show the person every status in payout_statuses_not_known_counted_as_paid. If currencies_mixed is true the totals mean nothing: split the file. It does not look at the bank account."
+    },
+    {
+     "name": "check_1099k",
+     "what": "US Form 1099-K from Stripe or Shopify Payments: work out Box 1a and the twelve months from the transaction export (CSV), before or after the form arrives, and say where the form differs. Counts each sale on the day the company itself uses, which is not the day of the sale: Stripe goes by available_on, Shopify by the transaction day in UTC. Lists the sales that move to another year, and the refunds, disputes and fees the form does not take off.",
+     "limits": "Give box_1a as the answer, not if_counted_by_day_of_sale. One company and one file at a time, US dollars only. Never ask for the tax number on the form. If the form is off by exactly one order, look at Shop Pay Installments: such an order can be on the form and missing from the export. It does not look at the bank. Arithmetic, not tax advice: the gross on the form is not income."
     }
    ],
    "for_people": "https://binchang2026.github.io/work-samples/"

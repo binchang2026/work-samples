@@ -62,6 +62,10 @@ Use Transaction Date, not Available On. In the Shopify forum [one seller](https:
 
 Before the form is there, you can work out what it will say. Take Reports > Payout reconciliation > Itemized, keep the rows where `reporting_category` is `charge`, and add up `gross` by the month of `available_on_utc`. Run the report until the middle of January. The sales of the last days of December are paid out in January, and a report that ends on 31 December does not have them.
 
+## If you let an AI do it
+
+Tell it which day counts. I asked a small language model six times for Box 1a from a Stripe or Shopify export, and it was wrong six times: it added up the sales by the day of the sale. There is a [free check for AI assistants](https://github.com/binchang2026/work-samples/tree/main/agent) that uses the right day. It runs on your computer and sends nothing. Never give an AI the tax number on the form. It is not needed.
+
 ## Still off?
 
 - **The difference is exactly one order.** Look at Shop Pay Installments first. [One shop owner](https://community.shopify.com/t/1099-k-numbers-not-matching-up/393835) found that a single order of $1,520, paid in installments, was on the form and missing from Shopify's own 1099-K report. It was the whole difference.

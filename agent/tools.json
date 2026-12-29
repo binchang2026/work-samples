@@ -1,6 +1,6 @@
 {
  "name": "money-check",
- "version": "1.1.17",
+ "version": "1.1.18",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -1539,6 +1539,200 @@
      "skipped_order_statuses",
      "payout_statuses_not_known_counted_as_paid",
      "columns_used"
+    ]
+   }
+  },
+  {
+   "name": "check_1099k",
+   "title": "What should Form 1099-K say?",
+   "description": "US Form 1099-K from Stripe or Shopify Payments: work out Box 1a and the twelve months from the transaction export (CSV), before or after the form arrives, and say where the form differs. Counts each sale on the day the company itself uses, which is not the day of the sale: Stripe goes by available_on, Shopify by the transaction day in UTC. Lists the sales that move to another year, and the refunds, disputes and fees the form does not take off.",
+   "limits": "Give box_1a as the answer, not if_counted_by_day_of_sale. One company and one file at a time, US dollars only. Never ask for the tax number on the form. If the form is off by exactly one order, look at Shop Pay Installments: such an order can be on the form and missing from the export. It does not look at the bank. Arithmetic, not tax advice: the gross on the form is not income.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "transactions_csv": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Full path of the export, CSV. Shopify: Finance > Payouts > View transactions > Export. Stripe: Reports > Payout reconciliation > Itemized, up to 15 January of the next year, or the 1099-K transaction log"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Tax year on the form",
+      "minimum": 2023,
+      "maximum": 2100
+     },
+     "box_1a": {
+      "type": "number",
+      "description": "Box 1a on the form. Leave out if the form is not there yet",
+      "minimum": 0,
+      "maximum": 1000000000000
+     },
+     "months": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 12,
+      "maxItems": 12,
+      "description": "Boxes 5a to 5l, January to December"
+     }
+    },
+    "required": [
+     "transactions_csv",
+     "year"
+    ],
+    "additionalProperties": false
+   },
+   "outputSchema": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "company": {
+      "type": "string"
+     },
+     "counted_on": {
+      "type": "string"
+     },
+     "year": {
+      "type": "integer"
+     },
+     "box_1a": {
+      "type": "number"
+     },
+     "sales": {
+      "type": "integer"
+     },
+     "by_month": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "if_counted_by_day_of_sale": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "form_agrees": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "difference": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "months_that_differ": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "month": {
+         "type": "integer"
+        },
+        "on_the_form": {
+         "type": "number"
+        },
+        "in_the_file": {
+         "type": "number"
+        },
+        "difference": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "month",
+        "on_the_form",
+        "in_the_file",
+        "difference"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "sales_that_change_year": {
+      "type": "integer"
+     },
+     "sales_that_change_year_list": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "reference": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number"
+        },
+        "day_of_sale": {
+         "type": "string"
+        },
+        "counted_on": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "reference",
+        "amount",
+        "day_of_sale",
+        "counted_on"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "not_taken_off_the_form": {
+      "type": "object",
+      "properties": {
+       "refunds": {
+        "type": "number"
+       },
+       "disputes": {
+        "type": "number"
+       },
+       "fees": {
+        "type": "number"
+       },
+       "other": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "refunds",
+       "disputes",
+       "fees",
+       "other"
+      ],
+      "additionalProperties": false
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "file",
+     "company",
+     "counted_on",
+     "year",
+     "box_1a",
+     "sales",
+     "by_month",
+     "if_counted_by_day_of_sale",
+     "form_agrees",
+     "difference",
+     "months_that_differ",
+     "sales_that_change_year",
+     "sales_that_change_year_list",
+     "not_taken_off_the_form",
+     "warnings"
     ]
    }
   }

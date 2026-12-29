@@ -8,6 +8,7 @@ Invoice and payout checks an AI agent can call. One file, Node 18 or newer, no p
 | `check_supplier_invoices` | The same, when the lines are already in the conversation |
 | `check_table_totals` | Does this table, copied from a PDF or a scan, add up? If not, which cell is wrong and what should it say? |
 | `match_payment_to_invoices` | The customer paid one amount. Which invoices does it cover, and is that the only answer? |
+| `check_1099k` | What should US Form 1099-K from Stripe or Shopify say, month by month, and why does it not match the books? |
 | `match_payouts_to_orders` | Which web shop orders were never paid out, charged twice, or cost too much in fees? |
 
 ## Use it
@@ -42,6 +43,8 @@ Inputs, outputs, limits and examples: `https://binchang2026.github.io/work-sampl
 With made-up data where every mistake was planted on purpose. 7,288 invoice lines, 766 payments and 10,125 shop orders: each planted mistake was found, with the right amount, and nothing else was reported. Payments were compared with trying every combination. `check_invoice_files` was given 80 made-up months, 2,003 invoice lines, as CSV files with five sets of English and Chinese headings: the same answer as the tool that takes the rows.
 
 `check_invoice_files`, somebody else's cases and answers: 500 three-way matching cases with 13 kinds of problems, [made up by DevLCodes](https://huggingface.co/datasets/DevLCodes/three-way-matching-dataset) (MIT licence). We used the figures, not the scanned papers. Version 1.1.15 got 432 right and let 68 pass without a word: added freight, a wrong invoice total, an invoice from another supplier. That is why 1.1.16 also checks the whole invoice. It was repaired on one half and then run once on the other: 250 of 250, before the repair 209. The two halves come from the same generator, so expect less from real papers. The same cases in 16 export layouts, headings in English and Chinese: nothing missed without saying so.
+
+`check_1099k`: 260 made-up shops, half Stripe, half Shopify, with sales on the evening of 31 December, forms counted by the wrong day, orders missing from the export, typing mistakes and reports that end too early. All months and all differences right, and the same as a second program written separately. The rules come from the help pages of Stripe and Shopify, read on 30 December 2026. No real form has been seen yet. Asked without the tool, a small language model got the amount wrong 6 times out of 6: it added up the sales by the day of the sale.
 
 `check_table_totals`, made-up tables: 2,400 clean ones raised no false alarm. In 2,400 with one changed number, 2,298 were called wrong and 22 passed without a word; the rest were listed under totals it does not understand. When it named one cell it was the changed one in 1,699 of 1,700 cases.
 
