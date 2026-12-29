@@ -1,21 +1,35 @@
-# Work samples
+# Payout reconciliation, supplier invoice check, AWS bill audit
 
-Look at finished work before you order. The companies are made up or public samples, every check is real.
+Free pages that check the money before it moves, and finished samples of the paid work. The files stay on your device.
 
-**[Open the samples](https://binchang2026.github.io/work-samples/)**
+| Question | Drop in | Free page |
+|---|---|---|
+| Which Shopify or Stripe orders were never paid out? How do sales become the payout? | Orders, payout file | [Orders vs payouts](https://binchang2026.github.io/work-samples/payout-match.html) |
+| Did a supplier bill too much, twice, or for goods that never came? (three-way match) | Purchase orders, goods received, invoices | [Supplier invoice check](https://binchang2026.github.io/work-samples/invoice-check.html) |
+| What is in this old .dbf, .mdb, .accdb or Paradox file? | The file | [Open Old Files](https://binchang2026.github.io/open-old-files/) |
 
+So far these pages have only been tested with made-up files, so try a month that you have already checked. If a page cannot read your file, leave a message with 20 rows and I will make it read them, free. Made with an AI tool, Bin Chang is responsible.
+
+Chinese versions, and four more checks for shops in Taiwan, are [further down](#中文免費的對帳網頁).
+
+## Guides
+
+- [Why does my Shopify or Stripe payout not match my sales?](guides/shopify-stripe-payout-does-not-match-sales.md) How to find the one order nobody paid you for. With a part on doing a whole year at once, without an app.
+- [AWS Extended Support fees that start on 1 February and 1 March 2027](guides/aws-extended-support-fees-february-march-2027.md): ElastiCache Redis 6, PostgreSQL 14, EKS 1.35. What each adds per month, and one script that finds them in every region.
+- Odoo, in the other repository: [state WA becomes Western Australia on import](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md), [one sales order per line](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md), [unit prices with too many decimals](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md).
+
+All guides as a feed: [feed.xml](https://binchang2026.github.io/work-samples/feed.xml).
+
+## Finished samples
+
+Look at finished work before you order. The companies are made up or public samples, every check is real. **[Open the samples](https://binchang2026.github.io/work-samples/)**
+
+- **Payouts matched to the bank:** one month of Stripe and Shopify payouts against the bank and the order list. 16 payouts, 1 short, 1 never arrived, every other cent explained. [Open the Excel file](https://binchang2026.github.io/work-samples/payout-check-sample.xlsx)
 - **AWS bill audit:** $1,534 a month proven as waste on a $10,066 bill, each item with the line that proves it.
 - **Old database conversion:** old dBase and Access files, 434,205 cells compared with the originals, 0 differences.
 - **Old data into Odoo:** an old Access file loaded into Odoo 18, 19 and 20. 45 rejected rows down to 0, 2,557 cells read back, 0 differences. [Download the import files](https://binchang2026.github.io/work-samples/odoo-import-sample.zip)
-- **Payouts matched to the bank:** one month of Stripe and Shopify payouts against the bank and the order list. 16 payouts, 1 short, 1 never arrived, every other cent explained. [Open the Excel file](https://binchang2026.github.io/work-samples/payout-check-sample.xlsx)
 
-Free tools: [Orders vs Payouts](https://binchang2026.github.io/work-samples/payout-match.html), which orders were never paid out and how sales become the payout, [Supplier invoice check](https://binchang2026.github.io/work-samples/invoice-check.html), a three-way match of purchase orders, goods received and invoices, and [Open Old Files](https://binchang2026.github.io/open-old-files/)
-
-Guide: [AWS Extended Support fees that start on 1 February and 1 March 2027](guides/aws-extended-support-fees-february-march-2027.md): ElastiCache Redis 6, PostgreSQL 14, EKS 1.35. What each adds per month, and one script that finds them in every region.
-
-Guide: [Why does my Shopify or Stripe payout not match my sales?](guides/shopify-stripe-payout-does-not-match-sales.md) How to find the one order nobody paid you for. With a part on doing a whole year at once, without an app.
-
-Guides on Odoo, in the other repository: [state WA becomes Western Australia on import](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-found-multiple-matches-state.md), [one sales order per line](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-creates-one-sales-order-per-line.md), [unit prices with too many decimals](https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-unit-price-too-many-decimals.md). All guides as a feed: [feed.xml](https://binchang2026.github.io/work-samples/feed.xml).
+Not sure it fits? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)**, asking is free.
 
 ## 中文：免費的對帳網頁
 
