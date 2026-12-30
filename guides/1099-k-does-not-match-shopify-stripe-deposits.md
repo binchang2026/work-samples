@@ -79,6 +79,8 @@ If the form is wrong, the IRS [says](https://www.irs.gov/newsroom/form-1099-k-fa
 
 A form that agrees with Shopify only proves that Shopify agrees with Shopify. It does not show whether every payout arrived. For that you match each payout with one deposit in the bank statement. [How to do that for a whole year, without an app](shopify-stripe-payout-does-not-match-sales.md#a-whole-year-at-once-for-the-tax-return).
 
+**You sell on Amazon too?** There the gap at the end of the year is money that is held until seven days after delivery: [How much did Amazon owe me on December 31?](amazon-deferred-transactions-december-31.md)
+
 ## What this is not
 
 This is arithmetic, not tax advice. Gross on the form is not your income. What goes on the return is a question for your tax preparer, and a table like the one at the top is what they will want to see.

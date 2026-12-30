@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Wed, 30 Dec 2026 02:15:52 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 07:44:54 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -242,6 +242,7 @@ done
 <p>If the form is wrong, the IRS <a href="https://www.irs.gov/newsroom/form-1099-k-faqs-what-to-do-if-you-receive-a-form-1099-k">says</a> to ask the company named on it for a correction, not the IRS. Their page also says what to do if the correction does not come in time.</p>
 <h2>Then look at the bank</h2>
 <p>A form that agrees with Shopify only proves that Shopify agrees with Shopify. It does not show whether every payout arrived. For that you match each payout with one deposit in the bank statement. <a href="https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md#a-whole-year-at-once-for-the-tax-return">How to do that for a whole year, without an app</a>.</p>
+<p><strong>You sell on Amazon too?</strong> There the gap at the end of the year is money that is held until seven days after delivery: <a href="https://github.com/binchang2026/work-samples/blob/main/guides/amazon-deferred-transactions-december-31.md">How much did Amazon owe me on December 31?</a></p>
 <h2>What this is not</h2>
 <p>This is arithmetic, not tax advice. Gross on the form is not your income. What goes on the return is a question for your tax preparer, and a table like the one at the top is what they will want to see.</p>
 <p>A form is due above $20,000 and more than 200 payments, both together (<a href="https://www.irs.gov/pub/irs-pdf/i1099k.pdf">IRS instructions, December 2026</a>). Some states have a lower limit. Without a form you still report your sales.</p>
@@ -249,6 +250,82 @@ done
 <hr />
 <p>No time for it, or a difference that will not go away? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong> and say which payment companies you use. I send back this table for your shop, down to the bank, with every open item listed. Bookkeepers can send several shops at once. Please cover the tax number before you send a form to anyone. I only need the year, Box 1a, Box 3 and the twelve months.</p>
 <p>Written by Bin Chang with the help of AI. The shop in the table is made up.</p>]]></content:encoded>
+</item>
+<item>
+<title>How much did Amazon owe me on December 31? (deferred transactions, DD+7)</title>
+<link>https://github.com/binchang2026/work-samples/blob/main/guides/amazon-deferred-transactions-december-31.md</link>
+<guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/amazon-deferred-transactions-december-31.md</guid>
+<pubDate>Wed, 30 Dec 2026 07:44:54 GMT</pubDate>
+<description>Forgot to download the Deferred transactions report on the last day of the year? You can still get the number. Do not use that report, and do not use the settlement report. Use the Transaction report, with the two columns Amazon added in spring 2026.</description>
+<category>amazon</category>
+<category>ecommerce</category>
+<category>accounting</category>
+<category>excel</category>
+<content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
+<p>Forgot to download the Deferred transactions report on the last day of the year? You can still get the number. Do not use that report, and do not use the settlement report. Use the <strong>Transaction</strong> report, with the two columns Amazon added in spring 2026.</p>
+<p>Amazon holds the money of an order until seven days after delivery. At the end of a month, part of your sales is already yours and not yet paid.</p>
+<h2>Which report has the answer</h2>
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>What it can tell you in January about December 31</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deferred transactions</strong></td>
+<td>Nothing. Amazon calls it <a href="https://developer-docs.amazon.com/sp-api/docs/report-type-values-payment">a point-in-time report</a>: it lists what is held at the moment you ask. An order that has been released since then is not on it</td>
+</tr>
+<tr>
+<td><strong>Settlement report</strong></td>
+<td>Not enough. It only has money that was released. A seller in the <a href="https://sellercentral-europe.amazon.com/seller-forums/discussions/t/2cb80096-e1d9-4e3d-8c8c-538240730bf9">European forum</a> found that <code>posted-date</code> had moved to the day after the hold, so November sales looked like December sales</td>
+</tr>
+<tr>
+<td><strong>Transaction</strong>, unified version</td>
+<td>Everything you need. The date is the day the sale was posted, one new column says deferred or released, and another one says <strong>when</strong> it was released. It is empty while the money is still held</td>
+</tr>
+</tbody>
+</table>
+<p>Amazon announced the new columns for the <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/0046a66f-915a-4aa1-b343-d8f47ffcc4aa">US, Canada, Mexico and Brazil</a> by April 30, 2026, and for the <a href="https://sellercentral-europe.amazon.com/seller-forums/discussions/t/8fe604f7-ecb8-4930-902e-a700f731ee66">UK, nine EU countries, Türkiye, India, Egypt, Saudi Arabia and the UAE</a> by May 31, 2026.</p>
+<h2>Get the report</h2>
+<ol>
+<li>Payments &gt; Reports repository.</li>
+<li>Account type: <strong>All (unified reports)</strong>. Report type: <strong>Transaction</strong>.</li>
+<li>Start on January 1, 2025 or later. Older periods come in the old format, without the two columns. For a December 31 figure, October 1 to today is a good range.</li>
+<li>Request, wait, download.</li>
+</ol>
+<p>The announcement says to pick "All". One seller wrote under it that the choice was greyed out for him. If yours is too, request Standard Orders and look for a column named Transaction Release Date before you go on. Invoiced (B2B) orders can be held much longer and may need a file of their own.</p>
+<h2>The number, in Excel or Google Sheets</h2>
+<p>An amount was held on December 31 if it was <strong>posted on or before that day and released after it, or not yet released</strong>.</p>
+<p>The file starts with a few lines of text above the column names. Say the names are in row 8, <code>date/time</code> is in A, <code>type</code> in C, <code>total</code> in AC, the deferred or released status in AD and <code>Transaction Release Date</code> in AE. Yours can be in other columns, so look first. The dates are text (<code>Dec 3, 2026 10:15:22 AM PST</code>), so turn them into real dates in two free columns.</p>
+<p>In AG9, the day it was posted:</p>
+<pre><code>=DATEVALUE(TRIM(LEFT(A9,FIND(&quot;:&quot;,A9)-3)))
+</code></pre>
+<p>In AH9, the day it was released. A row that is still deferred gets the year 2999. A row with no release date that is not marked deferred, a monthly fee for example, counts as not held:</p>
+<pre><code>=IF(AE9=&quot;&quot;,IF(ISNUMBER(SEARCH(&quot;deferred&quot;,AD9)),DATE(2999,1,1),DATE(1999,1,1)),DATEVALUE(TRIM(LEFT(AE9,FIND(&quot;:&quot;,AE9)-3))))
+</code></pre>
+<p>Copy both down to the last row. Then, in any free cell outside these columns:</p>
+<pre><code>=SUMIFS(AC:AC,AG:AG,&quot;&lt;=&quot;&amp;DATE(2026,12,31),AH:AH,&quot;&gt;&quot;&amp;DATE(2026,12,31),C:C,&quot;&lt;&gt;Transfer&quot;)
+</code></pre>
+<p>That is what Amazon was holding, after its fees. For the sales in it, before fees, use the <code>product sales</code> column in place of AC. For another month end, change the two dates.</p>
+<p>If the two new columns show an error instead of a date, your file writes dates in another way. Fix that first, because SUMIFS skips those rows and does not tell you.</p>
+<h2>What this number leaves out</h2>
+<ul>
+<li><strong>Released, but not yet sent to your bank.</strong> That is a second pile. Look at the statement that was open on December 31.</li>
+<li><strong>Ordered, but not yet shipped.</strong> Amazon posts a sale <a href="https://www.sellerlabs.com/blog/amazon-sale-two-dates-now-three/">around the time it ships</a>. An order from December 30 that shipped on January 2 is a January row.</li>
+<li><strong>An account level reserve.</strong> Amazon can hold that on top. It is not tied to single orders.</li>
+</ul>
+<p>Whether the held money belongs in this year's books depends on how you keep them, cash or accrual. Ask your tax preparer. This page is arithmetic, not tax advice.</p>
+<h2>If you let an AI do it</h2>
+<p>Give it the right file. I gave a small language model a made-up settlement report and asked what Amazon had not paid out by December 31. Three times out of three it said $0.00. The right answer was $1,071.78 on hold. It did mention that the last two days of the month were missing, but not that the file has no held money in it. With the Transaction report of the same shop it was right three times out of three.</p>
+<h2>Every month?</h2>
+<p>Then a formula is the wrong tool. A2X and Link My Books post this entry for you and reverse it the next month. Link My Books <a href="https://linkmybooks.com/amazon-deferred-payments">lists it</a> as an add-on for £15 a month per Amazon account. It starts from the day you switch it on, so the months before that are still a job for the report above. A2X <a href="https://support.a2xaccounting.com/en/articles/13951654-manual-accounting-for-amazon-deferred-transactions">describes the same report</a> for past periods.</p>
+<h2>What I tested, and what I did not</h2>
+<p>I made up 40 shops with the dates in the US format, 26 of them with money still on hold on the day of the download, and the formulas gave the right amount for all 40. I ran them in LibreOffice, not in Excel. I have not seen a real file with the new columns, so the exact column names and their order can differ from this page. The pages linked here were read on December 30, 2026.</p>
+<hr />
+<p>Would you rather have it done once, for one date? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong> and say which country you sell in and which day you need. If your file looks different from this page, tell me the column names and I will correct it. Please do not send customer names or addresses.</p>
+<p>Written by Bin Chang with the help of AI. The shops are made up.</p>]]></content:encoded>
 </item>
 <item>
 <title>Odoo import: Found multiple matches for value "WA" in field "State"</title>
