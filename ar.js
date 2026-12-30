@@ -273,7 +273,7 @@ gone:N=>{const s=N.findIndex(h=>/^((document|doc|order|po|purchase order|invoice
 role(t){const N=t.H.map(X.norm),c=r=>N.filter(h=>r.test(h)).length,b=c(/摘要|存入|支出|提出|轉入|轉出|存款|提款|借方|貸方|附言|^餘額$|帳面餘額|^balance$|credit|debit|deposit|withdraw|paid in|交易(日|時|金額|說明)|借貸|running balance|存摺|帳務日|^提$|^存$/),a=c(/客戶|買方|應收|未收|到期|單據|銷貨|出貨|請款|發票|customer|partner|party|invoice|voucher|due|outstanding/);
   if(c(/扣款|扣抵|扣項|扣除|實付|付款單號|付款日|匯款日|付款通知|remittance|deduction|payment (no|number|date)/)&&!c(/存入|支出|餘額|應收|未收|到期|balance/))return'rem';
   if(c(/支票|(?<!發)票號|票據號碼|cheque|check no/)&&c(/客戶|買方|發票人|開票人|customer/)&&!c(/存入|支出|餘額/))return'chk';
-  if(c(/戶名|匯款人|付款人|帳號|後五碼|末五碼|payer/)&&c(/客戶|customer/)&&!c(/金額|餘額|存入|amount|日期/))return'map';return b>1&&b>=a||!a&&c(/餘額|balance/)&&c(/金額|amount/)?'bank':a?'ar':b?'bank':''},
+  if(c(/戶名|匯款人|付款人|帳號|後五碼|末五碼|payer/)&&c(/客戶|customer/)&&!c(/金額|餘額|存入|amount|日期/))return'map';return b>1&&b>=a||!a&&c(/餘額|balance/)&&c(/金額|amount/)?'bank':a?'ar':b?'bank':/* 只有日期、說明、金額三欄的銀行檔，以前認不得（12/30） */c(/日期|^date$|posting date|posted/)&&c(/^金額$|^amount$/)&&c(/說明|備註|描述|description|memo|details|narrative|particulars/)?'bank':''},
 C:n=>Math.round(n*100),/* 全部用「分」算，不會有小數誤差 */
 /* 月結 60 天：從那個月的月底起算 */
 due(d,t){t=String(t||'');const m=t.match(/(\d{1,3})/);if(!d)return'';const D=new Date(d+'T00:00:00Z');if(/月結|次月|eom|end of month/i.test(t)){const e=new Date(Date.UTC(D.getUTCFullYear(),D.getUTCMonth()+1,0));if(/次月/.test(t)&&m){return new Date(Date.UTC(D.getUTCFullYear(),D.getUTCMonth()+1,+m[1])).toISOString().slice(0,10)}return new Date(+e+(m?+m[1]:0)*864e5).toISOString().slice(0,10)}if(m&&/天|日|net|day/i.test(t))return new Date(+D+ +m[1]*864e5).toISOString().slice(0,10);if(/現金|貨到|即期|cash|receipt|immediate/i.test(t))return d;return''},
