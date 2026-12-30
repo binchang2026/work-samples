@@ -46,11 +46,11 @@
   {
    "name": "money-check",
    "what": "Three-way invoice match, one payment to invoices, shop payouts, does a table add up",
-   "version": "1.1.19",
+   "version": "1.1.20",
    "license": "Free to use. (c) Bin Chang",
    "price": "free",
    "file": "https://binchang2026.github.io/work-samples/agent/money-check.js",
-   "file_sha256": "8c88188237c8d8d7800bf1c9cbf04d7c4c34a014c2fcdd0401fa973f4e3733e9",
+   "file_sha256": "2ad0d8190c611844d0572acc192872f3027f964f7447b0a3406c8c5e8af1f9ae",
    "schema": "https://binchang2026.github.io/work-samples/agent/tools.json",
    "source": "https://github.com/binchang2026/work-samples/tree/main/agent/",
    "run": {
