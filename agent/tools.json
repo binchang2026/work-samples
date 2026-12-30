@@ -1,6 +1,6 @@
 {
  "name": "money-check",
- "version": "1.1.21",
+ "version": "1.1.22",
  "license": "Free to use. (c) Bin Chang",
  "website": "https://binchang2026.github.io/work-samples/",
  "run": {
@@ -1428,6 +1428,12 @@
      "numbers_used_by_two_orders": {
       "type": "integer"
      },
+     "dates_had_no_year_so_these_years_were_assumed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
      "payouts_matched_after_removing_extra_characters": {
       "type": "integer"
      },
@@ -1534,6 +1540,7 @@
      "currencies_mixed",
      "rows_not_read",
      "numbers_used_by_two_orders",
+     "dates_had_no_year_so_these_years_were_assumed",
      "payouts_matched_after_removing_extra_characters",
      "orders_skipped_as_unpaid_or_cancelled",
      "skipped_order_statuses",
