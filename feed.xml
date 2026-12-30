@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:44:54 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 20:01:17 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -711,6 +711,12 @@ class SaleOrderLine(models.Model):
 </tbody>
 </table>
 <p>For a few orders you can clear the repeated cells by hand in Excel. Sort by order number first, or lines end up on the wrong order.</p>
+<h2>Orders from Shopify or WooCommerce</h2>
+<ul>
+<li><strong>Shopify.</strong> The order export has one row per product. The order number is on every row, under <code>Name</code>. A discount on one line stands in its own column, <code>Lineitem discount</code>, and <code>Lineitem price</code> is still the full price.</li>
+<li><strong>WooCommerce.</strong> The free WebToffee export plugin puts each product in one cell, in columns <code>line_item_1</code>, <code>line_item_2</code> and so on: <code>name:Mirrors|product_id:204|sku:MIR|quantity:2|total:60.00</code>. Odoo has no field for that.</li>
+</ul>
+<p>The free page takes both files as they are. It takes the line discount off only when the subtotal of the order proves it, and tells you when it does not. Checked on files I made up in the shape of the real exports, not yet on a shop with thousands of orders.</p>
 <h2>Four more things that go wrong without a warning</h2>
 <ul>
 <li><strong>Discounts.</strong> Old files often write 25% as 0.25. Odoo reads that as 0.25%. In my test the orders came out $1,491.24 too high.</li>
