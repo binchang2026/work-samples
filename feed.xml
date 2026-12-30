@@ -112,7 +112,8 @@ done
 </ul>
 <p>MySQL 8.0 on RDS has been paying since 1 August 2026, PostgreSQL 13 since 1 March 2026, Redis OSS 4 and 5 since 1 February 2026.</p>
 <h2>Want someone to read the bill?</h2>
-<p>I read one billing file, no login, and show the line behind every saving: old-version fees, disks, idle addresses, load balancers with no traffic. The fees that are still to come go on their own sheet. <a href="https://binchang2026.github.io/work-samples/sample.html">See a finished sample</a>, from $45. If the saving it proves for a year is less than three times the price, you get your money back.</p>
+<p>I read one billing file, no login, and show the line behind every saving: old-version fees, disks, idle addresses, load balancers with no traffic. The fees that are still to come go on their own sheet. <a href="https://binchang2026.github.io/work-samples/aws-bill-audit-sample.xlsx">Open the finished Excel report</a> of a made-up company, or <a href="https://binchang2026.github.io/work-samples/sample.html">look at it in the browser</a>. From $45. If the saving it proves for a year is less than three times the price, you get your money back.</p>
+<p><img alt="First page of a sample AWS bill audit: 1,416 dollars a month proven by the bill, with the cause, the number of lines and what to change" src="https://binchang2026.github.io/work-samples/guides/aws-bill-audit-report.png" /></p>
 <p>Not sure it fits? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong>, asking is free.</p>
 <p>To be plain about it: the program was tested on made-up bills in the AWS export formats and on a public sample bill. No customer's bill has gone through it yet.</p>
 <h2>AWS pages</h2>

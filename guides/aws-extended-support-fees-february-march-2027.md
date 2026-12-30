@@ -65,7 +65,9 @@ MySQL 8.0 on RDS has been paying since 1 August 2026, PostgreSQL 13 since 1 Marc
 
 ## Want someone to read the bill?
 
-I read one billing file, no login, and show the line behind every saving: old-version fees, disks, idle addresses, load balancers with no traffic. The fees that are still to come go on their own sheet. [See a finished sample](https://binchang2026.github.io/work-samples/sample.html), from $45. If the saving it proves for a year is less than three times the price, you get your money back.
+I read one billing file, no login, and show the line behind every saving: old-version fees, disks, idle addresses, load balancers with no traffic. The fees that are still to come go on their own sheet. [Open the finished Excel report](https://binchang2026.github.io/work-samples/aws-bill-audit-sample.xlsx) of a made-up company, or [look at it in the browser](https://binchang2026.github.io/work-samples/sample.html). From $45. If the saving it proves for a year is less than three times the price, you get your money back.
+
+![First page of a sample AWS bill audit: 1,416 dollars a month proven by the bill, with the cause, the number of lines and what to change](aws-bill-audit-report.png)
 
 Not sure it fits? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)**, asking is free.
 
