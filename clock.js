@@ -46,20 +46,25 @@ function cols(h,B){const f=(p,no)=>h.findIndex((c,i)=>p.test(c)&&!(no&&no.test(c
 const lab=(r,p)=>{for(let i=0;i<r.length;i++){const m=r[i].match(p);if(m)return m[1]||r.slice(i+1).find(c=>c)||''}return null},LN=/^(?:員工)?姓\s*名\s*[:：]?\s*(.*)$/,LI=/^(?:工號|員工編號|員工代號)\s*[:：]?\s*(.*)$/,LS=/^(?:門市|店別|分店|部門|單位)\s*[:：]?\s*(.*)$/;
 const MANY=/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g,TIMES=/^(?:\s*(?:[01]?\d|2[0-3])[:：][0-5]\d(?::[0-5]\d)?[\s,;、/]*)+$/;
 function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind='',lo=1e9,hi=-1e9,bad=0,rows=0;
-  const nm1=n=>{n=String(n||'').trim();return/[\u4e00-\u9fff]/.test(n)?n.replace(/([\u4e00-\u9fff])[\s\u3000]+(?=[\u4e00-\u9fff])/g,'$1').replace(/^[A-Za-z]{0,3}-?\d{2,8}[\s\-_.]*(?=[\u4e00-\u9fff])/,''):n};
+  const nm1=n=>{n=String(n||'').trim();return/[\u4e00-\u9fff]/.test(n)?n.replace(/([\u4e00-\u9fff])[\s\u3000]+(?=[\u4e00-\u9fff])/g,'$1').replace(/^[A-Za-z]{0,3}-?\d{2,8}[\s\-_.]*(?=[\u4e00-\u9fff]{2})/,''):n};
   const who=(id,name,store)=>{/* Excel 會吃掉工號前面的 0；名字中間的空白、前面黏的代號不算（12/28） */const k=String(id||'').trim().replace(/^0+(?=\d+$)/,'')+'|'+(name=nm1(name));return P[k]??={id:id||'',n:name||id||'?',s:store||'',seg:[],pun:[],plan:0}};
   const see=d=>{if(d<lo)lo=d;if(d>hi)hi=d};
   /* 班表先收著，全部讀完再填。同一個月的班表放了兩份（排班後來改過），同一個人同一天只用新的那份（12/29，X.vers）；以前一天會變成兩班 */
   const RO=[];let vs=[];const fill=()=>{const TS=[...new Set(RO.map(o=>o.T))];if(TS.length>1&&typeof X!=='undefined'&&X.vers){const ids=new Map,v=X.vers(TS.map((T,i)=>({name:(T.file||'班表'+(i+1))+(T.name?'・'+T.name:''),t:T.t,T,R:RO.filter(o=>o.T===T).flatMap(o=>{if(!ids.has(o.w))ids.set(o.w,ids.size);return o.cs.map(x=>({p:ids.get(o.w),x}))})})),()=>({k:r=>r.p+'|'+r.x[1],d:r=>String(1e6+r.x[1]),a:r=>r.x[0],c:r=>[r.x[0]]}));if(v.W.length){vs=v.W;const ok=new Set(v.L.flatMap(f=>f.R.map(r=>r.x)));for(const o of RO)o.cs=o.cs.filter(x=>ok.has(x))}}
-   for(const{w,cs,L}of RO)for(const[c,d]of cs){see(d);if(OFF.test(c))continue;if(TIMES.test(c)){w.plan=0;kind='打卡';for(const m of c.matchAll(/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g))w.pun.push({t:d*DAY+ +m[1]*60+ +m[2],y:''});continue}let q=cell(c);if(!q.length)q=L[c]||L[c.replace(/班$/,'')]||[];if(!q.length){need.add(c);continue}w.seg.push(...q.map(([a,b],i)=>({s:d*DAY+a,e:d*DAY+b,d,j:i>0})))}};
+   for(const{w,cs,L}of RO)for(const[c,d]of cs){see(d);if(OFF.test(c))continue;if(TIMES.test(c)){w.plan=0;kind='打卡';for(const m of c.matchAll(/([01]?\d|2[0-3])[:：]([0-5]\d)(?::[0-5]\d)?/g))w.pun.push({t:d*DAY+ +m[1]*60+ +m[2],y:''});continue}let q=cell(c);if(!q.length)q=L[c]||L[c.replace(/班$/,'')]||[];if(!q.length){need.add(c);continue}w.seg.push(...q.map(([a,b],i)=>({s:d*DAY+a,e:d*DAY+b,d,j:i>0,pl:1})))}};
+  /* 只寫 12/28、沒寫年份的：一月才拿十二月的班表來查，以前一律當成今年，跟打卡檔差一年，整份說沒問題（12/30）。先看上面標題的年月，再看別的檔裡寫了年份的日子（取中間那一天），再看使用者選的月份，都沒有才用離今天最近的 */
+  const FD=[];for(const T of tables){const k=Math.max(1,Math.ceil(T.length/500));for(let i=0;i<T.length;i+=k)for(const c of T[i]){const x=String(c??'').trim();if(/^\d{3,4}\s*[-\/.年]\s*\d{1,2}\s*[-\/.月]\s*\d{1,2}|^20\d{6}(?!\d)/.test(x)){const d=date(x);if(!isNaN(d))FD.push(d)}}}FD.sort((a,b)=>a-b);
+  const mid=FD.length?FD[FD.length>>1]:0,om=opt.month?dnum(+opt.month.slice(0,4),+opt.month.slice(5,7),15):0,mdOf=c=>{const m=String(c||'').match(/^(\d{1,2})\s*[-/.月]\s*(\d{1,2})(?![\d:])/);return m&&[+m[1],+m[2]]};
+  const near=([m,d],ref)=>{const y=ymd(ref)[0];return[y-1,y,y+1].map(q=>dnum(q,m,d)).filter(x=>!isNaN(x)).sort((a,b)=>Math.abs(a-ref)-Math.abs(b-ref))[0]??NaN};
   for(const T of tables){const R=T.map(r=>[...r].map(c=>{c=String(c??'').trim();return/[０-９：]/.test(c)?c.normalize('NFKC'):c}));let best=-1,H=-1;
     /* 班表：一列有 7 格以上連續的日子 */
     let Y=0,M=0;for(const r of R.slice(0,12))for(const c of r){const m=c.match(/(\d{3,4})\s*[年\/.-]\s*(\d{1,2})\s*(月|$|[-\/.]\s*\d)/);if(m&&!Y){Y=+m[1]<1911?+m[1]+1911:+m[1];M=+m[2]}}
+    const ref=Y&&M?dnum(Y,M,15):mid||om;
     if(!Y&&opt.month){Y=+opt.month.slice(0,4);M=+opt.month.slice(5,7)}
-    const dayOf=c=>{const m=c.match(/^(\d{1,2})\s*日?\s*(?:[（(]?[一二三四五六日][）)]?)?$/);if(m&&+m[1]>=1&&+m[1]<=31)return{n:+m[1]};const d=date(c,Y||new Date().getFullYear());return isNaN(d)?null:{d}};
-    let gh=-1;for(let i=0;i<Math.min(R.length,15);i++){let run=0,mx=0,pv=null;for(const c of R[i]){const q=dayOf(c);const v=q&&(q.d??q.n);if(q&&(pv===null||v===pv+1||(q.n===1&&pv>=28))){run++;pv=v}else{run=q?1:0;pv=q?v:null}mx=Math.max(mx,run)}if(mx>=7){gh=i;break}}
+    const dayOf=c=>{const m=c.match(/^(\d{1,2})\s*日?\s*(?:[（(]?[一二三四五六日][）)]?)?$/);if(m&&+m[1]>=1&&+m[1]<=31)return{n:+m[1]};const d=date(c),q=isNaN(d)&&mdOf(c);return q?{q}:isNaN(d)?null:{d}},seq=r=>{let p=null;return r.map(c=>{const x=dayOf(c);if(x&&x.q){x.d=near(x.q,p===null?ref||Math.floor(Date.now()/864e5):p+1);if(isNaN(x.d))return null}if(x&&x.d!==undefined)p=x.d;return x})};
+    let gh=-1;for(let i=0;i<Math.min(R.length,15);i++){let run=0,mx=0,pv=null;for(const q of seq(R[i])){const v=q&&(q.d??q.n);if(q&&(pv===null||v===pv+1||(q.n===1&&pv>=28))){run++;pv=v}else{run=q?1:0;pv=q?v:null}mx=Math.max(mx,run)}if(mx>=7){gh=i;break}}
     if(gh>=0){kind='班表';if(!Y&&R[gh].some(c=>dayOf(c)?.n)){note.push('no-month');continue}
-      const cols=[];let ym=Y,mm=M,pv=0;R[gh].forEach((c,i)=>{const q=dayOf(c);if(!q)return;let d=q.d;if(d===undefined){if(q.n<pv){mm++;if(mm>12){mm=1;ym++}}pv=q.n;d=dnum(ym,mm,q.n)}if(!isNaN(d))cols.push([i,d])});
+      const cols=[];let ym=Y,mm=M,pv=0;seq(R[gh]).forEach((q,i)=>{if(!q)return;let d=q.d;if(d===undefined){if(q.n<pv){mm++;if(mm>12){mm=1;ym++}}pv=q.n;d=dnum(ym,mm,q.n)}if(!isNaN(d))cols.push([i,d])});
       const first=cols[0][0],hd=R[gh].slice(0,first);let ni=hd.findIndex(c=>NM.test(c)),ii=hd.findIndex(c=>ID.test(c)),si=hd.findIndex(c=>ST.test(c));if(ni<0)ni=ii>=0?-1:Math.max(0,first-1);
       const L={...(opt.codes||{})};for(const r of R)for(const c of r){const m=c.match(/^([^\d\s:：=＝]{1,4}|[A-Za-z]\d?)\s*[:：=＝\s]\s*(\d.*)$/);if(m){const q=cell(m[2]);if(q.length&&!L[m[1]])L[m[1]]=q}}
       let ps=T.name||'',q0=null;for(const r of R.slice(gh+1)){const a0=lab(r,LN),b0=lab(r,LI);if(a0!==null||b0!==null){q0={n:a0||'',i:b0||'',s:lab(r,LS)||''};continue}let nm=ni>=0?r[ni]:'',id=ii>=0?r[ii]:'';if(q0){nm=q0.n;id=q0.i;ps=q0.s||ps}if(si>=0&&r[si])ps=r[si];if(!nm&&!id||/合計|總計|人數|備註|說明/.test(nm)||cell(nm).length)continue;const cs=cols.map(([i,d])=>[r[i]||'',d]);if(!cs.some(([c])=>c)||/^[一二三四五六日]$/.test(cs[0][0]))continue;
@@ -77,7 +82,7 @@ function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind=
     if(solo){for(const r of R.slice(0,H))seek(r);if(!cur.n&&!cur.i)cur.n=T.name||String(T.file||'').replace(/\.\w+$/,'')}
     const Y2=Y||(opt.month?+opt.month.slice(0,4):0),pick=r=>di>=0?r[di]:A.length&&B.length?r[A[0]]||r[B[0]]:r[ti],od=order(B0.map(pick));let nm0=0;
     /* 日期只寫「5」或「10/5」的，要從上面的標題或使用者選的月份補年月 */
-    const dt=r=>{const x=pick(r)||'';let d=date(x,Y2,od);if(isNaN(d)){const q=di>=0&&x.match(/^(\d{1,2})\s*日?\s*(?:[（(]?[一二三四五六日][）)]?)?$/);if(q&&+q[1]>0&&+q[1]<32){if(Y&&M)d=dnum(Y,M,+q[1]);else nm0++}else if(!Y2&&/^\d{1,2}\s*[-\/月]\s*\d{1,2}(?![\d:])/.test(x))nm0++}return d};
+    const dt=r=>{const x=pick(r)||'';let d=date(x,0,od);const md=isNaN(d)&&mdOf(x);if(md&&(Y2||mid))d=near(md,ref||om);if(isNaN(d)){const q=di>=0&&x.match(/^(\d{1,2})\s*日?\s*(?:[（(]?[一二三四五六日][）)]?)?$/);if(q&&+q[1]>0&&+q[1]<32){if(Y&&M)d=dnum(Y,M,+q[1]);else nm0++}else if(!Y2&&!mid&&/^\d{1,2}\s*[-\/月]\s*\d{1,2}(?![\d:])/.test(x))nm0++}return d};
     const skip=r=>!r.some(c=>c)||/^(合計|總計|小計)/.test(r[0])||seek(r)||solo&&r.every((c,i)=>c===h0[i]),man=r=>solo?[cur.i,cur.n]:[ii>=0?r[ii]:'',ni>=0?r[ni]:''],at=r=>si>=0?r[si]:cur.s||(solo?'':T.name||'');
     /* 看起來是時間、標題卻認不得的欄，記下來告訴使用者，不要悄悄漏掉 */
     if(!T.set)h.forEach((c,i)=>{if([...A,...B,...Q,bs,be,bi,ti,di].includes(i)||NOT.test(c)||PLAN.test(c)||BK.test(c)||TM.test(c)&&A.length&&B.length)return;const v=B0.map(r=>r[i]).filter(Boolean);if(v.length>B0.length*.5&&v.filter(x=>/^\D{0,3}\d{1,2}[:：]\d\d/.test(x)&&!isNaN(time(x))).length>v.length*.8)left.push(c||`第 ${i+1} 欄`)});
@@ -91,11 +96,15 @@ function read(tables,opt={}){const P={},need=new Set(),note=[],left=[];let kind=
         if(isNaN(d)||!L.length){if(!isNaN(d)&&!x&&!(Q.length&&Q.some(i=>/\d/.test(r[i]))))continue;bad++;continue}rows++;see(d);const w=who(id,nm,at(r));if(L.length>1||Q.length){many(w,d,L);continue}const y=tp>=0?r[tp]:'';w.pun.push({t:d*DAY+L[0],y:IN.test(y)&&!OUT.test(y)?'i':OUT.test(y)?'o':''})}}
     else note.push('no-header');if(nm0&&!note.includes('no-month'))note.push('no-month')}
   fill();for(const w of Object.values(P))if(w.pun.length)w.seg.push(...pair(w.pun));
+  /* 班表和打卡檔一起放：以前同一天算兩次，9 小時變 18 小時，每天都標紅（12/30）。打卡檔蓋到的那幾天只看打卡，後面還沒到的日子才看班表。班表沒寫工號、名字後面多了（店長）的，兩邊同名都只有一個人就當同一個 */
+  let both=0;{const real=x=>!x.pl,dayx=x=>x.d??Math.floor((isNaN(x.s)?x.e:x.s)/DAY);let a=1e9,b=-1e9;const RW=new Map,bn=n=>String(n).replace(/(?<=\S)\s*[（(][^（()）]*[）)]$/,''),RB=new Map;for(const w of Object.values(P)){let t=0;for(const x of w.seg)if(real(x)){const d=dayx(x);if(d<a)a=d;if(d>b)b=d;t=1}const M=t?RW:RB;M.set(bn(w.n),(M.get(bn(w.n))||[]).concat(w))}
+    if(RW.size){for(const[k,w]of Object.entries(P)){if(!w.seg.length||w.seg.some(real))continue;const q=RW.get(bn(w.n));if(q&&q.length===1&&RB.get(bn(w.n)).length===1&&(!w.id||!q[0].id)){q[0].seg.push(...w.seg);q[0].s=q[0].s||w.s;delete P[k]}}
+      let pn=0;for(const w of Object.values(P)){if(w.seg.some(real)){const n=w.seg.length;w.seg=w.seg.filter(x=>real(x)||x.d>b||x.d<a);both+=n-w.seg.length}pn+=w.seg.some(x=>x.pl)}if(both)kind=pn?'打卡，後面的日子看班表':'打卡'}}
   /* 同一段匯出兩次：同一個人同一天、上下班一分不差的是同一筆，只算一次（12/27 髒檔考試：加班費會變四倍） */
   let dup=0;for(const w of Object.values(P)){const K=new Set;w.seg=w.seg.filter(x=>{if(isNaN(x.s)&&isNaN(x.e))return true;const k=x.d+'|'+x.s+'|'+x.e;if(K.has(k)){dup++;return false}K.add(k);return true})}
   /* 同一個時間有兩筆不一樣的班，而且不只一天：多半是兩個人同名、檔案又沒有工號，加班費會被加在一起（12/28） */
   const twin=[];for(const w of Object.values(P)){const G=w.seg.filter(x=>x.e>x.s).sort((a,b)=>a.s-b.s),D2=new Set;for(let i=1;i<G.length;i++)if(G[i].s<G[i-1].e-5)D2.add(G[i].d);if(D2.size>1)twin.push([w.n,D2.size])}
-  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows,dup,vs,twin}}
+  return{P:Object.values(P).filter(w=>w.seg.length||w.plan),lo,hi,kind,need:[...need],note,left,bad,rows,dup,vs,twin,both}}
 /* 一筆一筆的打卡配成上班、下班。漏打的那一筆自己單獨一列，不硬配 */
 function pair(U){U=[...U].sort((a,b)=>a.t-b.t);const p=[];for(const u of U){const z=p[p.length-1];if(z&&u.t-z.t<=3&&(z.y===u.y||!u.y||!z.y)){z.y=z.y||u.y;continue}p.push({...u})}
   const n=p.length,F=Array(n+1).fill(1e9),W=Array(n+1).fill(0);F[0]=0;for(let i=1;i<=n;i++){F[i]=F[i-1]+5;W[i]=1;if(i>1){const a=p[i-2],b=p[i-1],g=b.t-a.t;if(g<=16*60&&a.y!=='o'&&b.y!=='i'){const c=F[i-2]+(((a.t%DAY)+DAY)%DAY<330?.3:0)+(Math.floor(a.t/DAY)!==Math.floor(b.t/DAY)?.1:0)+(g>13*60?.2:0);if(c<F[i]){F[i]=c;W[i]=2}}}}
