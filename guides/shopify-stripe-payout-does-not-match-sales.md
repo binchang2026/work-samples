@@ -92,4 +92,8 @@ Payouts are not your revenue. Shopify writes the same about its own [activity re
 
 The menu names are from [Shopify's help page on payouts](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details), read on 29 December 2026.
 
+I also do this as a job, from $95: orders, payouts and bank in, one Excel file out. [Open a finished one](https://binchang2026.github.io/work-samples/payout-check-sample.xlsx) (made-up shop).
+
+![Sixteen payouts next to their bank lines. Fourteen arrived in full, one is 15.00 short, one never arrived](payouts-next-to-bank-report.png)
+
 Orders and payouts will not match, or no time for it? **[Leave me a message](https://binchang2026.github.io/work-samples/?s=gh)** and say which payment companies you use. Bookkeepers can send several shops at once, one folder for each.

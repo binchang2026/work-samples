@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Tue, 29 Dec 2026 23:10:29 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 02:15:32 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -807,6 +807,8 @@ class SaleOrderLine(models.Model):
 <p><strong>You have a 1099-K and it shows more than your deposits?</strong> That has reasons of its own, and the form counts some sales in another month: <a href="https://github.com/binchang2026/work-samples/blob/main/guides/1099-k-does-not-match-shopify-stripe-deposits.md">My 1099-K does not match my Shopify or Stripe deposits</a>.</p>
 <p>Payouts are not your revenue. Shopify writes the same about its own <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/payouts-activity-report">activity report</a>, which gives you the starting and the ending balance for the last 12 months or for dates you choose. Give that PDF to your accountant together with your list.</p>
 <p>The menu names are from <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details">Shopify's help page on payouts</a>, read on 29 December 2026.</p>
+<p>I also do this as a job, from $95: orders, payouts and bank in, one Excel file out. <a href="https://binchang2026.github.io/work-samples/payout-check-sample.xlsx">Open a finished one</a> (made-up shop).</p>
+<p><img alt="Sixteen payouts next to their bank lines. Fourteen arrived in full, one is 15.00 short, one never arrived" src="https://binchang2026.github.io/work-samples/guides/payouts-next-to-bank-report.png" /></p>
 <p>Orders and payouts will not match, or no time for it? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong> and say which payment companies you use. Bookkeepers can send several shops at once, one folder for each.</p>]]></content:encoded>
 </item>
 <item>
