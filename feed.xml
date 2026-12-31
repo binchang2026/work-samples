@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 02:10:45 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 02:19:21 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -391,7 +391,7 @@ done
 <ol>
 <li>Sales &gt; Orders &gt; Quotations &gt; gear icon &gt; <strong>Import records</strong>. Choose the file and press <strong>Test</strong>.</li>
 <li>Customers or products are missing? Under Customer and under Order Lines / Product, Odoo asks what to do "when a value cannot be matched". Choose <strong>Create new values</strong> in both and press Test again.</li>
-<li>Press <strong>Import</strong>. Look at a few orders now. As long as they are quotations, you can correct the file and import it again.</li>
+<li>Press <strong>Import</strong>. Look at a few orders now. The list shows the creation date, which is today. The order date is inside the order. As long as they are quotations, you can correct the file and import it again.</li>
 <li>Do <strong>not</strong> press Confirm.</li>
 </ol>
 <p>In an empty Odoo, "Create new values" made 6 customers and 5 products from the 24 orders. They have a name and little else: no address, a sales price of 1.00, the default tax, no stock tracking. Two buyers with the same name become one customer. If you want proper records, import your customer and product lists first, with the same names as in the orders.</p>
