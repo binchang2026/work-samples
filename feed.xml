@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 02:01:39 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 02:05:01 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -389,11 +389,12 @@ done
 <p><strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html">Drop the export in this free page</a></strong> and save the file for Odoo. It is not uploaded. The day of each order is kept; the time becomes 12:00. To try it first, take <a href="https://github.com/binchang2026/open-old-files/blob/main/guides/shopify-old-orders-sample.csv">the 24 made-up orders</a>.</p>
 <h2>Step 3. Import them as quotations</h2>
 <ol>
-<li>Customers and products must be in Odoo first, with the same names.</li>
-<li>Sales &gt; Orders &gt; Quotations &gt; gear icon &gt; <strong>Import records</strong>. Choose the file, press <strong>Test</strong>, then <strong>Import</strong>.</li>
-<li>Look at a few orders now. As long as they are quotations, you can correct the file and import it again.</li>
+<li>Sales &gt; Orders &gt; Quotations &gt; gear icon &gt; <strong>Import records</strong>. Choose the file and press <strong>Test</strong>.</li>
+<li>Customers or products are missing? Under Customer and under Order Lines / Product, Odoo asks what to do "when a value cannot be matched". Choose <strong>Create new values</strong> in both and press Test again.</li>
+<li>Press <strong>Import</strong>. Look at a few orders now. As long as they are quotations, you can correct the file and import it again.</li>
 <li>Do <strong>not</strong> press Confirm.</li>
 </ol>
+<p>In an empty Odoo, "Create new values" made 6 customers and 5 products from the 24 orders. They have a name and little else: no address, a sales price of 1.00, the default tax, no stock tracking. Two buyers with the same name become one customer. If you want proper records, import your customer and product lists first, with the same names as in the orders.</p>
 <h2>Step 4. Turn them into past sales</h2>
 <ol>
 <li>Switch on developer mode. Go to Settings &gt; Technical &gt; Actions &gt; <strong>Server Actions</strong> &gt; New.</li>
@@ -836,7 +837,7 @@ class SaleOrderLine(models.Model):
 <li><strong>Deliveries.</strong> Confirm also plans a delivery for every order. For orders that were shipped long ago, <a href="https://github.com/binchang2026/open-old-files/blob/main/guides/odoo-import-past-orders-without-deliveries.md">do this instead</a>.</li>
 <li><strong>Countries.</strong> Odoo knows United States, not USA. In my test this stopped 45 of 120 companies.</li>
 </ul>
-<p>Customers and products must be in Odoo before the orders. Press <strong>Test</strong> before <strong>Import</strong>.</p>
+<p>Press <strong>Test</strong> before <strong>Import</strong>. If a customer or product is not in Odoo yet, choose <strong>Create new values</strong> next to it, or import those lists first.</p>
 <p>Moving customers, products and stock out of an old database too? <strong><a href="https://binchang2026.github.io/open-old-files/odoo-import.html?s=dev">Leave me a message</a></strong> and say what the old system is.</p>]]></content:encoded>
 </item>
 <item>
