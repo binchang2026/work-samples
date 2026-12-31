@@ -46,7 +46,7 @@ function go(n){i=(n+J.E.length)%J.E.length;const e=J.E[i];$('#sub').textContent=
 function note(e){const L=e.L;return[`${e.cu} 您好：`,`對帳時看到下面 ${L.length} 張還沒收到款，麻煩幫忙看一下。`,...L.map((x,k)=>`${k+1}. ${x.no}${x.d?'，'+md(x.d):''}，${yuan(x.o)} 元${x.due?'，'+md(x.due)+' 到期':''}`),`合計 ${yuan(e.a)} 元。`,'如果已經付了，請告訴我匯款的日期和金額，我這邊來查。謝謝。'].join('\n')}
 $('#cp').onclick=async()=>{const t=note(J.E[i]),b=$('#cp');try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='複製好了';setTimeout(()=>b.textContent='複製對帳單',1800)};
 $('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);const DG=['#q','#fq','#mp'];addEventListener('keydown',e=>{if(e.key==='Escape')DG.forEach(d=>$(d).hidden=true);if(DG.every(d=>$(d).hidden)){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)}});
-const say=(t,er)=>{const p=$('#lead');p.textContent=t;p.classList.toggle('er',!!er);p.classList.toggle('lg',t.length>80)};
+const say=(t,er)=>{const p=$('#lead');if(er)t+=mine?'下面還是上一次的結果。':'下面的數字還是範例。';p.textContent=t;p.classList.toggle('er',!!er);p.classList.toggle('lg',t.length>80)};
 const TB=A.table;
 /* 讀檔：CSV、.xlsx（每一張工作表都看）、裝成 .xls 的網頁、zip */
 const clean=A=>A.map(r=>r.map(c=>String(c??'').replace(/^\ufeff/,'')));

@@ -49,7 +49,7 @@ const NOTE={hi:(s,n)=>`${s} 您好：\n付款前，有 ${n} 件想先請您確�
 function note(s){const A=J.E.filter(e=>e.row===s&&e.c==='r');return[NOTE.hi(s,A.length),...A.map((e,k)=>NOTE.row(e,k+1)),NOTE.by].join('\n')}
 $('#cp').onclick=async()=>{const t=note(J.E[i].row),b=$('#cp');try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent=NOTE.ok;setTimeout(()=>b.textContent=NOTE.b,1800)};
 $('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);addEventListener('keydown',e=>{if(e.key==='Escape')$('#q').hidden=$('#fq').hidden=$('#mp').hidden=true;if($('#q').hidden&&$('#fq').hidden&&$('#mp').hidden){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)}});
-const say=(t,er)=>{const p=$('#lead');p.textContent=t;p.classList.toggle('er',!!er);p.classList.toggle('lg',t.length>90)};
+const say=(t,er)=>{const p=$('#lead');if(er)t+=mine?'下面還是上一次的結果。':'下面的數字還是範例。';p.textContent=t;p.classList.toggle('er',!!er);p.classList.toggle('lg',t.length>90)};
 /* 讀檔：CSV、.xlsx（每一張工作表都看）、裝成 .xls 的網頁、zip */
 const clean=A=>A.map(r=>r.map(c=>String(c??'').replace(/^\ufeff/,'')));
 async function read(f){const ab=await f.arrayBuffer(),u=new Uint8Array(ab);if(u[0]===0x25&&u[1]===0x50)throw f.name+' 是 PDF。這一頁先收 Excel 和 CSV；PDF、掃描、手機照片按「幫我們對」，我們讀。';if(u[0]===0xff&&u[1]===0xd8||u[0]===0x89&&u[1]===0x50)throw f.name+' 是照片。照片、掃描、PDF 按「幫我們對」，我們讀。';if(u[0]===0xd0&&u[1]===0xcf)throw f.name+' 是舊的 .xls，請先用 Excel 另存成 .xlsx。';
