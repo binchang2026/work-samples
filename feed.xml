@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 01:50:27 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 01:50:40 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -379,7 +379,7 @@ done
 </tr>
 </tbody>
 </table>
-<p>The second row surprised me, because other guides tell you to do it. Odoo's import screen does not offer the Status field for sales orders. It skips the column and the orders stay quotations. Invoice Status is skipped too.</p>
+<p>The second row surprised me, because the first guide I found tells you to do it. Odoo's import screen does not offer the Status field for sales orders. It skips the column and the orders stay quotations. Invoice Status is skipped too.</p>
 <h2>Step 1. Get all the orders out of the shop</h2>
 <p><strong>Shopify.</strong> Orders &gt; <strong>Export</strong> &gt; <strong>Orders by date</strong>, plain CSV. Shopify sends the file by email. <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">Its help page</a> gives no limit on how old the orders can be.</p>
 <p>The 60 days are a rule for apps. An app sees only <a href="https://shopify.dev/docs/api/usage/access-scopes">orders created within the last 60 days</a> unless it also has the permission <code>read_all_orders</code>. If your connector uses an app that you created in your own Shopify organization, you can add that permission yourself, and Shopify does not have to approve it. The app of another company needs Shopify's approval. If your connector can do it, use the connector. The file is for when it cannot.</p>
