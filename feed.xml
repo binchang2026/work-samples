@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Thu, 31 Dec 2026 02:05:01 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 02:10:45 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -426,7 +426,8 @@ orders.order_line.write({'invoice_status': 'invoiced'})
 <h2>What this does not do</h2>
 <ul>
 <li><strong>Your books do not change.</strong> These are orders, not invoices. Revenue of past years belongs in the opening balance.</li>
-<li>Cancelled and refunded orders count as sales if they are in the file. Filter them out in Shopify before you export. In the file, that status stands only on the first row of an order, so deleting rows in Excel leaves the rest of the order behind.</li>
+<li>Cancelled and refunded orders count as sales if they are in the file. The free page finds them in a Shopify or WooCommerce file. Press <strong>Leave out</strong> before you save. Do not delete the rows in Excel: a Shopify file has the status only on the first row of an order, and the rest of the order stays behind.</li>
+<li>An order with a part of the money given back goes in with its full amount.</li>
 <li>Shipping charges and coupons for a whole order are not carried over. The free page names what it did not use, and your totals differ by that amount.</li>
 <li>Payments are not carried over.</li>
 <li><strong>Tax comes from the product in Odoo, not from the shop's file.</strong> A new product gets your company's default sales tax, 15% in my test, so an order that had no tax in the shop can show some. The totals before tax are right.</li>
