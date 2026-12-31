@@ -11,7 +11,7 @@
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
 <guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</guid>
-<pubDate>Tue, 29 Dec 2026 07:59:54 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 08:19:00 GMT</pubDate>
 <description>Nothing changes in your account, and the bill still goes up. Three common versions leave standard support in the next three months:</description>
 <category>aws</category>
 <category>redis</category>
@@ -845,7 +845,7 @@ class SaleOrderLine(models.Model):
 <title>Why does my Shopify or Stripe payout not match my sales?</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</link>
 <guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</guid>
-<pubDate>Tue, 29 Dec 2026 07:59:54 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 08:19:00 GMT</pubDate>
 <description>Because it almost never does. Fees and refunds come out first, and one payout mixes orders from several days. The question that matters is a different one: is there an order nobody paid you for?</description>
 <category>shopify</category>
 <category>stripe</category>
