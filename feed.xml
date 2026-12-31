@@ -11,7 +11,7 @@
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
 <guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</guid>
-<pubDate>Tue, 29 Dec 2026 10:53:39 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 11:07:26 GMT</pubDate>
 <description>Nothing changes in your account, and the bill still goes up. Three common versions leave standard support in the next three months:</description>
 <category>aws</category>
 <category>redis</category>
@@ -263,7 +263,7 @@ done
 <category>excel</category>
 <content:encoded><![CDATA[<p><em>I had an AI tool write this and run the tests in it. I am responsible for what it says. If something is wrong, tell me and I will fix it. Bin Chang</em></p>
 <p>Forgot to download the Deferred transactions report on the last day of the year? You can still get the number. Do not use that report, and do not use the settlement report. Use the <strong>Transaction</strong> report, with the two columns Amazon added in spring 2026.</p>
-<p>Amazon holds the money of an order until seven days after delivery. At the end of a month, part of your sales is already yours and not yet paid.</p>
+<p>Amazon holds the money of an order until seven days after delivery. Without valid tracking it counts from the <a href="https://ngunza.com/blog/amazon-dd7-reserve">latest estimated delivery date</a>, so the wait is longer. Business orders on invoice stay held until the buyer pays, <a href="https://docs.sellerlegend.com/knowledgebase/amazon-deferred-transactions-and-the-7-day-rolling-window/">often 30 to 45 days</a> after the order. At the end of a month, part of your sales is already yours and not yet paid.</p>
 <h2>Which report has the answer</h2>
 <table>
 <thead>
@@ -322,7 +322,7 @@ done
 <h2>Every month?</h2>
 <p>Then a formula is the wrong tool. A2X and Link My Books post this entry for you and reverse it the next month. Link My Books <a href="https://linkmybooks.com/amazon-deferred-payments">lists it</a> as an add-on for £15 a month per Amazon account. It starts from the day you switch it on, so the months before that are still a job for the report above. A2X <a href="https://support.a2xaccounting.com/en/articles/13951654-manual-accounting-for-amazon-deferred-transactions">describes the same report</a> for past periods.</p>
 <h2>What I tested, and what I did not</h2>
-<p>I made up 40 shops with the dates in the US format, 26 of them with money still on hold on the day of the download, and the formulas gave the right amount for all 40. I ran them in LibreOffice, not in Excel. I have not seen a real file with the new columns, so the exact column names and their order can differ from this page. The pages linked here were read on December 30, 2026.</p>
+<p>I made up 40 shops with the dates in the US format, 26 of them with money still on hold on the day of the download, and the formulas gave the right amount for all 40. I ran them in LibreOffice, not in Excel. I have not seen a real file with the new columns, so the exact column names and their order can differ from this page. The pages linked here were read on December 30, 2026 and January 1, 2027.</p>
 <hr />
 <p>Would you rather have it done once, for one date? <strong><a href="https://binchang2026.github.io/work-samples/?s=dev">Leave me a message</a></strong> and say which country you sell in and which day you need. If your file looks different from this page, tell me the column names and I will correct it. Please do not send customer names or addresses.</p>
 <p>Written by Bin Chang with the help of AI. The shops are made up.</p>]]></content:encoded>
@@ -845,7 +845,7 @@ class SaleOrderLine(models.Model):
 <title>Why does my Shopify or Stripe payout not match my sales?</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</link>
 <guid isPermaLink="true">https://github.com/binchang2026/work-samples/blob/main/guides/shopify-stripe-payout-does-not-match-sales.md</guid>
-<pubDate>Tue, 29 Dec 2026 10:53:39 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 11:07:26 GMT</pubDate>
 <description>Because it almost never does. Fees and refunds come out first, and one payout mixes orders from several days. The question that matters is a different one: is there an order nobody paid you for?</description>
 <category>shopify</category>
 <category>stripe</category>

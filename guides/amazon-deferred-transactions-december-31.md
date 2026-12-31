@@ -2,7 +2,7 @@
 
 Forgot to download the Deferred transactions report on the last day of the year? You can still get the number. Do not use that report, and do not use the settlement report. Use the **Transaction** report, with the two columns Amazon added in spring 2026.
 
-Amazon holds the money of an order until seven days after delivery. At the end of a month, part of your sales is already yours and not yet paid.
+Amazon holds the money of an order until seven days after delivery. Without valid tracking it counts from the [latest estimated delivery date](https://ngunza.com/blog/amazon-dd7-reserve), so the wait is longer. Business orders on invoice stay held until the buyer pays, [often 30 to 45 days](https://docs.sellerlegend.com/knowledgebase/amazon-deferred-transactions-and-the-7-day-rolling-window/) after the order. At the end of a month, part of your sales is already yours and not yet paid.
 
 ## Which report has the answer
 
@@ -69,7 +69,7 @@ Then a formula is the wrong tool. A2X and Link My Books post this entry for you 
 
 ## What I tested, and what I did not
 
-I made up 40 shops with the dates in the US format, 26 of them with money still on hold on the day of the download, and the formulas gave the right amount for all 40. I ran them in LibreOffice, not in Excel. I have not seen a real file with the new columns, so the exact column names and their order can differ from this page. The pages linked here were read on December 30, 2026.
+I made up 40 shops with the dates in the US format, 26 of them with money still on hold on the day of the download, and the formulas gave the right amount for all 40. I ran them in LibreOffice, not in Excel. I have not seen a real file with the new columns, so the exact column names and their order can differ from this page. The pages linked here were read on December 30, 2026 and January 1, 2027.
 
 ---
 
