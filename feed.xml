@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Fri, 01 Jan 2027 07:48:16 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:57:58 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -655,6 +655,13 @@ done
 <li><strong><code>-T</code> writes the year with four digits.</strong> Without it, a birth date came out as <code>12/08/48</code>. Excel reads that as 1948, Python as 2048.</li>
 <li><strong><code>-b strip</code> leaves pictures out.</strong> Without it, photos land in the CSV as unreadable signs.</li>
 </ul>
+<h2>"Cannot open a database created with a previous version of your application"</h2>
+<p>Newer Access says this when the file comes from Access 97 or earlier. People also quote it as "created with an older version of the application". Microsoft's own help article about it (2755119) is gone: on 1 January 2027 the link led to a page that says the content is retired.</p>
+<ul>
+<li><strong>You only want the tables.</strong> Drop the file on <a href="https://binchang2026.github.io/open-old-files/mdb.html">my page</a>, or use the mdbtools line above. Both read the Access 97 sample I tested, all 4,032 rows.</li>
+<li><strong>You need the forms and reports too.</strong> Then an older Access has to convert the file first. An answer on <a href="https://learn.microsoft.com/en-us/answers/questions/5028978/error-cannot-open-a-database-created-with-a-previo">Microsoft's forum</a> gives the steps for Access 2003: Tools &gt; Database Utilities &gt; Convert Database &gt; to Access 2002-2003 file format. Then open the new file in your Access and save it as .accdb. I have not tried this myself.</li>
+<li><strong>The file is older than Access 97.</strong> An Access expert on <a href="https://techcommunity.microsoft.com/discussions/access/cannot-open-a-database-created-with-an-older-version-of-the-application/3754499">another Microsoft forum</a> says files from Access 95, 2.0 and 1.0 need an earlier Access than 2007. My page starts at Access 97, so it will not read those either.</li>
+</ul>
 <h2>Before you delete the old file</h2>
 <ol>
 <li><strong>Count the rows</strong> of every table and compare them with what you exported.</li>
@@ -670,7 +677,7 @@ done
 </ul>
 <h2>Want it done for you?</h2>
 <p>Many files, damage, or a new system waiting? I convert them and count every record, from $40. The first look at your files costs nothing. <strong><a href="https://binchang2026.github.io/open-old-files/?s=dev">Leave me a message</a></strong> and say which program made them.</p>
-<p>Bin Chang. Written and tested with an AI tool, on 29 December 2026.</p>]]></content:encoded>
+<p>Bin Chang. Written and tested with an AI tool, on 29 December 2026. The part about the "previous version" message was added on 1 January 2027.</p>]]></content:encoded>
 </item>
 <item>
 <title>Odoo shows a unit price like 11.9795 and the total is off by cents</title>
