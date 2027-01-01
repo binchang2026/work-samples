@@ -57,7 +57,7 @@ If the two new columns show an error instead of a date, your file writes dates i
 - **Ordered, but not yet shipped.** Amazon posts a sale [around the time it ships](https://www.sellerlabs.com/blog/amazon-sale-two-dates-now-three/). An order from December 30 that shipped on January 2 is a January row.
 - **An account level reserve.** Amazon can hold that on top. It is not tied to single orders.
 
-Whether the held money belongs in this year's books depends on how you keep them, cash or accrual. Ask your tax preparer. This page is arithmetic, not tax advice.
+Whether the held money belongs in the old year's books depends on how you keep them, cash or accrual. Ask your tax preparer. This page is arithmetic, not tax advice.
 
 ## If you let an AI do it
 
