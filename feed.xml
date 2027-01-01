@@ -6,7 +6,7 @@
 <atom:link href="https://binchang2026.github.io/work-samples/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Short guides with the test behind them: Odoo imports, payouts and 1099-K forms that do not match, AWS fees that start on a date, old programs that end.</description>
 <language>en</language>
-<lastBuildDate>Fri, 01 Jan 2027 07:57:58 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:58:23 GMT</lastBuildDate>
 <item>
 <title>AWS Extended Support fees that start in February and March 2027</title>
 <link>https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md</link>
@@ -1038,6 +1038,7 @@ class SaleOrderLine(models.Model):
 <li><strong>What customers owe you and what you owe</strong>, as a report on the day you switch.</li>
 <li><strong>Stock count and value</strong>, also on the day you switch.</li>
 </ol>
+<p>Export from inside the program while it still opens. Its own data files (.ism and .idx) are not something my page or my tools can read.</p>
 <p>Old invoices rarely need to move. Keep one computer with BusinessVision on it, or print the history to PDF.</p>
 <h2>The order files have no column names</h2>
 <p>A user asked Sage's forum for the names of the columns in the <code>hdr</code> and <code>dtl</code> files, and got no list. You can find them yourself. Open one order on the screen, put it next to its rows, and use the numbers:</p>
