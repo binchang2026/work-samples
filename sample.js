@@ -1,7 +1,7 @@
 const G7='https://www.fiverr.com/binchang_ie/build-an-excel-production-planner-where-you-enter-each-job-only-once',G2='https://www.fiverr.com/binchang_ie/clean-supplier-product-lists-into-one-import-ready-excel-sheet';
 {let en=/[?&]en\b/.test(location.search)||store.get('en',true),P=[1,1],sub=0,wx=50,ans=[0,0,0],fx=0,after=0;
 const t=(z,e)=>en?e:z,pg=$('#pg'),A=D.a,B=D.b,O=D.o;
-const small=()=>matchMedia('(max-width:820px) and (orientation:portrait),(max-height:500px) and (orientation:landscape)').matches;
+const small=()=>matchMedia('(max-width:820px) and (orientation:portrait),(max-width:1000px) and (min-height:501px),(max-height:500px) and (orientation:landscape)').matches;
 const tab=n=>{pg.dataset.t=n;$$('.tb button').forEach((b,k)=>b.setAttribute('aria-selected',k==n))};$$('.tb button').forEach(b=>b.onclick=()=>tab(b.dataset.i));
 const go=(a,b)=>{const h=`#p${a}-${b}`;if(location.hash===h)route();else location.hash=h};
 const NAV=()=>[['7-2',t('AWS 帳單','AWS bill'),[t('結果','Result'),t('九項浪費','9 leaks'),t('自己重算','Recheck'),t('三個問題','3 answers')]],['2-10',t('舊資料庫','Old database'),[t('結果','Result'),t('筆數對帳','Counts'),t('61 個毛病','61 issues'),t('欄位對照','Fields')]],['2-8',t('搬進 Odoo','Move into Odoo'),[t('結果','Result'),t('11 個檔','11 files'),t('五個陷阱','5 traps'),t('對帳','Proof')]]];
