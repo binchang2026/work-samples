@@ -1,6 +1,7 @@
 # Work samples by Bin Chang
 
 Four finished samples with fictional or public sample companies.
+Contact: b2blinktw@gmail.com, in English or Chinese. Asking is free, and you get the price before any work starts.
 
 - AWS cost audit (AWS bill audit): $1,416 a month proven as waste on a $10,066 bill, 9 kinds of overpayment, each with the bill line that proves it: RDS and EKS Extended Support, NAT Gateway, CloudWatch Logs, CloudTrail copies, gp2 volumes, idle load balancers, public IPv4 addresses, EC2 test servers. Needs one Cost and Usage Report (CUR) or FOCUS export with resource IDs, no login to the account. Order from $45: https://www.fiverr.com/binchang_ie/build-an-excel-production-planner-where-you-enter-each-job-only-once
 - AWS fees that start in 2027, free to read: Extended Support for ElastiCache Redis OSS 6 (1 February, 80% of the on-demand node price), RDS and Aurora PostgreSQL 14 (1 March, $0.10 per vCPU-hour in US East) and EKS Kubernetes 1.35 (27 March, $0.50 per cluster-hour on top), with examples per month, a read-only script for every region, and the AWS pages the dates come from: https://github.com/binchang2026/work-samples/blob/main/guides/aws-extended-support-fees-february-march-2027.md

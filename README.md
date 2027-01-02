@@ -97,4 +97,6 @@ How to connect it and how it was tested: [agent/README.md](agent/README.md)
 
 [`agent/run-check/`](agent/run-check/) reads the log of a Claude Code session, an OpenTelemetry trace or a GitHub Actions run and says which step took the time, what failed, which call was asked twice, and what to fix first. Then it compares before and after. One Node file, no packages, no network; what was said in the session never comes back.
 
+Questions, or a job like this? [b2blinktw@gmail.com](mailto:b2blinktw@gmail.com), in English or Chinese. Asking is free, and you get the price before any work starts.
+
 Bin Chang
